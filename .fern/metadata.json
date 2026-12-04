@@ -6,8 +6,8 @@
     "package_name": "streak_crm",
     "client_class_name": "Streak"
   },
-  "originGitCommit": "4598f66d02e33b0f82fbd90dc6cbde703b1ac530",
-  "originGitCommitIsDirty": true,
+  "originGitCommit": "2a53c7f98964a47a82aded0859adcec06493055c",
+  "originGitCommitIsDirty": false,
   "invokedBy": "manual",
-  "sdkVersion": "0.8.3"
+  "sdkVersion": "0.8.4"
 }
