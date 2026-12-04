@@ -6,6 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .colored_icon import ColoredIcon
 from .user_type import UserType
 
 
@@ -85,6 +86,18 @@ class User(UniversalBaseModel):
     URL of the user's Google profile photo, when available.
     """
 
+    avatar_icon: typing_extensions.Annotated[
+        typing.Optional[ColoredIcon],
+        FieldMetadata(alias="avatarIcon"),
+        pydantic.Field(
+            alias="avatarIcon",
+            description="Avatar icon shown instead of a photo. Currently always present for agents; absent for humans.",
+        ),
+    ] = None
+    """
+    Avatar icon shown instead of a photo. Currently always present for agents; absent for humans.
+    """
+
     google_profile_link: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="googleProfileLink"),
@@ -148,37 +161,37 @@ class User(UniversalBaseModel):
     """
 
     security_report_on_teams_pipelines: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="securityReportOnTeamsPipelines"),
         pydantic.Field(
             alias="securityReportOnTeamsPipelines",
             description="Whether security report emails are enabled for the user's team pipelines.",
         ),
-    ] = None
+    ]
     """
     Whether security report emails are enabled for the user's team pipelines.
     """
 
     external_sharing_restriction_on_teams_pipelines: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="externalSharingRestrictionOnTeamsPipelines"),
         pydantic.Field(
             alias="externalSharingRestrictionOnTeamsPipelines",
             description="Whether external sharing is restricted on the user's team pipelines.",
         ),
-    ] = None
+    ]
     """
     Whether external sharing is restricted on the user's team pipelines.
     """
 
     automatically_send_invoice_emails: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="automaticallySendInvoiceEmails"),
         pydantic.Field(
             alias="automaticallySendInvoiceEmails",
             description="Whether invoice emails should be sent automatically for the user's billing context.",
         ),
-    ] = None
+    ]
     """
     Whether invoice emails should be sent automatically for the user's billing context.
     """
@@ -219,12 +232,12 @@ class User(UniversalBaseModel):
     """
 
     wants_task_digest_email: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="wantsTaskDigestEmail"),
         pydantic.Field(
             alias="wantsTaskDigestEmail", description="Whether the user wants to receive task digest emails."
         ),
-    ] = None
+    ]
     """
     Whether the user wants to receive task digest emails.
     """

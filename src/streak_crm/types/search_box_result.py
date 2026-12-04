@@ -26,12 +26,12 @@ class SearchBoxResult(UniversalBaseModel):
     """
 
     last_updated_timestamp: typing_extensions.Annotated[
-        typing.Optional[int],
+        int,
         FieldMetadata(alias="lastUpdatedTimestamp"),
         pydantic.Field(
             alias="lastUpdatedTimestamp", description="Timestamp when the box was last updated, in epoch milliseconds."
         ),
-    ] = None
+    ]
     """
     Timestamp when the box was last updated, in epoch milliseconds.
     """

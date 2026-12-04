@@ -8,19 +8,23 @@ from .user_brief import UserBrief
 
 
 class CommentReactionSummary(UniversalBaseModel):
+    """
+    Comment reactions grouped by emoji.
+    """
+
     emoji: str = pydantic.Field()
     """
     Emoji used for this reaction group.
     """
 
-    count: typing.Optional[int] = pydantic.Field(default=None)
+    count: int = pydantic.Field()
     """
     Number of users who reacted with this emoji.
     """
 
     users: typing.List[UserBrief] = pydantic.Field()
     """
-    Users who reacted with this emoji, ordered by oldest reaction first.
+    Users who reacted with this emoji, ordered by oldest reaction first. A missing user is represented by their key only.
     """
 
     if IS_PYDANTIC_V2:

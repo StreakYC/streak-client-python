@@ -14,7 +14,7 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..types.assignee_input import AssigneeInput
 from ..types.operation_response import OperationResponse
 from ..types.task import Task
-from ..types.task_list_response import TaskListResponse
+from ..types.task_list_response_with_paging import TaskListResponseWithPaging
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -32,7 +32,7 @@ class RawTasksClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[TaskListResponse]:
+    ) -> HttpResponse[TaskListResponseWithPaging]:
         """
         Lists tasks on a box, ordered by creation date.
 
@@ -52,7 +52,7 @@ class RawTasksClient:
 
         Returns
         -------
-        HttpResponse[TaskListResponse]
+        HttpResponse[TaskListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -67,9 +67,9 @@ class RawTasksClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TaskListResponse,
+                    TaskListResponseWithPaging,
                     parse_obj_as(
-                        type_=TaskListResponse,  # type: ignore
+                        type_=TaskListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -181,7 +181,7 @@ class RawTasksClient:
         sort_order: typing.Optional[str] = None,
         user_keys: typing.Optional[typing.Sequence[str]] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[TaskListResponse]:
+    ) -> HttpResponse[TaskListResponseWithPaging]:
         """
         Lists tasks across all pipelines and boxes. By default, returns incomplete tasks assigned to the current user before tomorrow in the user's timezone, which includes today's and overdue tasks. Use userKeys, pipelineKey, includeCompleted, direction, limit, and sortOrder to page through other agenda slices.
 
@@ -210,7 +210,7 @@ class RawTasksClient:
 
         Returns
         -------
-        HttpResponse[TaskListResponse]
+        HttpResponse[TaskListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -229,9 +229,9 @@ class RawTasksClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TaskListResponse,
+                    TaskListResponseWithPaging,
                     parse_obj_as(
-                        type_=TaskListResponse,  # type: ignore
+                        type_=TaskListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -429,7 +429,7 @@ class AsyncRawTasksClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[TaskListResponse]:
+    ) -> AsyncHttpResponse[TaskListResponseWithPaging]:
         """
         Lists tasks on a box, ordered by creation date.
 
@@ -449,7 +449,7 @@ class AsyncRawTasksClient:
 
         Returns
         -------
-        AsyncHttpResponse[TaskListResponse]
+        AsyncHttpResponse[TaskListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -464,9 +464,9 @@ class AsyncRawTasksClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TaskListResponse,
+                    TaskListResponseWithPaging,
                     parse_obj_as(
-                        type_=TaskListResponse,  # type: ignore
+                        type_=TaskListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -578,7 +578,7 @@ class AsyncRawTasksClient:
         sort_order: typing.Optional[str] = None,
         user_keys: typing.Optional[typing.Sequence[str]] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[TaskListResponse]:
+    ) -> AsyncHttpResponse[TaskListResponseWithPaging]:
         """
         Lists tasks across all pipelines and boxes. By default, returns incomplete tasks assigned to the current user before tomorrow in the user's timezone, which includes today's and overdue tasks. Use userKeys, pipelineKey, includeCompleted, direction, limit, and sortOrder to page through other agenda slices.
 
@@ -607,7 +607,7 @@ class AsyncRawTasksClient:
 
         Returns
         -------
-        AsyncHttpResponse[TaskListResponse]
+        AsyncHttpResponse[TaskListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -626,9 +626,9 @@ class AsyncRawTasksClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TaskListResponse,
+                    TaskListResponseWithPaging,
                     parse_obj_as(
-                        type_=TaskListResponse,  # type: ignore
+                        type_=TaskListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

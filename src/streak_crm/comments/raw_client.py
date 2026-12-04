@@ -12,7 +12,7 @@ from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..types.comment import Comment
-from ..types.comment_list_response import CommentListResponse
+from ..types.comment_list_response_with_paging import CommentListResponseWithPaging
 from ..types.comment_mention_body import CommentMentionBody
 from ..types.operation_response import OperationResponse
 from pydantic import ValidationError
@@ -27,7 +27,7 @@ class RawCommentsClient:
 
     def get_comments(
         self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[CommentListResponse]:
+    ) -> HttpResponse[CommentListResponseWithPaging]:
         """
         Lists comments on a box
 
@@ -40,7 +40,7 @@ class RawCommentsClient:
 
         Returns
         -------
-        HttpResponse[CommentListResponse]
+        HttpResponse[CommentListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -51,9 +51,9 @@ class RawCommentsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CommentListResponse,
+                    CommentListResponseWithPaging,
                     parse_obj_as(
-                        type_=CommentListResponse,  # type: ignore
+                        type_=CommentListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -75,6 +75,7 @@ class RawCommentsClient:
         mentions: typing.Optional[typing.Sequence[CommentMentionBody]] = OMIT,
         parent: typing.Optional[str] = OMIT,
         search_for_at_mentions: typing.Optional[bool] = OMIT,
+        disable_notifications: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Comment]:
         """
@@ -96,6 +97,9 @@ class RawCommentsClient:
         search_for_at_mentions : typing.Optional[bool]
             Whether to scan the comment text for unstructured @mentions of users display name, first name or email address.
 
+        disable_notifications : typing.Optional[bool]
+            When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -114,6 +118,7 @@ class RawCommentsClient:
                 ),
                 "parent": parent,
                 "searchForAtMentions": search_for_at_mentions,
+                "disableNotifications": disable_notifications,
             },
             headers={
                 "content-type": "application/json",
@@ -398,7 +403,7 @@ class AsyncRawCommentsClient:
 
     async def get_comments(
         self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[CommentListResponse]:
+    ) -> AsyncHttpResponse[CommentListResponseWithPaging]:
         """
         Lists comments on a box
 
@@ -411,7 +416,7 @@ class AsyncRawCommentsClient:
 
         Returns
         -------
-        AsyncHttpResponse[CommentListResponse]
+        AsyncHttpResponse[CommentListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -422,9 +427,9 @@ class AsyncRawCommentsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CommentListResponse,
+                    CommentListResponseWithPaging,
                     parse_obj_as(
-                        type_=CommentListResponse,  # type: ignore
+                        type_=CommentListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -446,6 +451,7 @@ class AsyncRawCommentsClient:
         mentions: typing.Optional[typing.Sequence[CommentMentionBody]] = OMIT,
         parent: typing.Optional[str] = OMIT,
         search_for_at_mentions: typing.Optional[bool] = OMIT,
+        disable_notifications: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Comment]:
         """
@@ -467,6 +473,9 @@ class AsyncRawCommentsClient:
         search_for_at_mentions : typing.Optional[bool]
             Whether to scan the comment text for unstructured @mentions of users display name, first name or email address.
 
+        disable_notifications : typing.Optional[bool]
+            When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -485,6 +494,7 @@ class AsyncRawCommentsClient:
                 ),
                 "parent": parent,
                 "searchForAtMentions": search_for_at_mentions,
+                "disableNotifications": disable_notifications,
             },
             headers={
                 "content-type": "application/json",

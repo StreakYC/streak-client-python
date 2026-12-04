@@ -169,10 +169,10 @@ class Pipeline(UniversalBaseModel):
     """
 
     box_count: typing_extensions.Annotated[
-        typing.Optional[int],
+        int,
         FieldMetadata(alias="boxCount"),
         pydantic.Field(alias="boxCount", description="Current number of boxes in the pipeline."),
-    ] = None
+    ]
     """
     Current number of boxes in the pipeline.
     """

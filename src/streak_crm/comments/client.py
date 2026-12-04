@@ -5,7 +5,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.comment import Comment
-from ..types.comment_list_response import CommentListResponse
+from ..types.comment_list_response_with_paging import CommentListResponseWithPaging
 from ..types.comment_mention_body import CommentMentionBody
 from ..types.operation_response import OperationResponse
 from .raw_client import AsyncRawCommentsClient, RawCommentsClient
@@ -31,7 +31,7 @@ class CommentsClient:
 
     def get_comments(
         self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> CommentListResponse:
+    ) -> CommentListResponseWithPaging:
         """
         Lists comments on a box
 
@@ -44,7 +44,7 @@ class CommentsClient:
 
         Returns
         -------
-        CommentListResponse
+        CommentListResponseWithPaging
             OK
 
         Examples
@@ -69,6 +69,7 @@ class CommentsClient:
         mentions: typing.Optional[typing.Sequence[CommentMentionBody]] = OMIT,
         parent: typing.Optional[str] = OMIT,
         search_for_at_mentions: typing.Optional[bool] = OMIT,
+        disable_notifications: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Comment:
         """
@@ -89,6 +90,9 @@ class CommentsClient:
 
         search_for_at_mentions : typing.Optional[bool]
             Whether to scan the comment text for unstructured @mentions of users display name, first name or email address.
+
+        disable_notifications : typing.Optional[bool]
+            When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -116,6 +120,7 @@ class CommentsClient:
             mentions=mentions,
             parent=parent,
             search_for_at_mentions=search_for_at_mentions,
+            disable_notifications=disable_notifications,
             request_options=request_options,
         )
         return _response.data
@@ -317,7 +322,7 @@ class AsyncCommentsClient:
 
     async def get_comments(
         self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> CommentListResponse:
+    ) -> CommentListResponseWithPaging:
         """
         Lists comments on a box
 
@@ -330,7 +335,7 @@ class AsyncCommentsClient:
 
         Returns
         -------
-        CommentListResponse
+        CommentListResponseWithPaging
             OK
 
         Examples
@@ -363,6 +368,7 @@ class AsyncCommentsClient:
         mentions: typing.Optional[typing.Sequence[CommentMentionBody]] = OMIT,
         parent: typing.Optional[str] = OMIT,
         search_for_at_mentions: typing.Optional[bool] = OMIT,
+        disable_notifications: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Comment:
         """
@@ -383,6 +389,9 @@ class AsyncCommentsClient:
 
         search_for_at_mentions : typing.Optional[bool]
             Whether to scan the comment text for unstructured @mentions of users display name, first name or email address.
+
+        disable_notifications : typing.Optional[bool]
+            When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -418,6 +427,7 @@ class AsyncCommentsClient:
             mentions=mentions,
             parent=parent,
             search_for_at_mentions=search_for_at_mentions,
+            disable_notifications=disable_notifications,
             request_options=request_options,
         )
         return _response.data

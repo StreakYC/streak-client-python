@@ -2,4 +2,6 @@
 
 import typing
 
-ActivitySourceType = typing.Union[typing.Literal["HUMAN", "SYSTEM_ONBOARDING", "AI_PIPELINE_CREATOR"], typing.Any]
+ActivitySourceType = typing.Union[
+    typing.Literal["HUMAN", "SYSTEM_ONBOARDING", "AI_PIPELINE_CREATOR", "TEMPLATE", "EMAIL_AI"], typing.Any
+]

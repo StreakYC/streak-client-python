@@ -26,19 +26,19 @@ class PipelineStage(UniversalBaseModel):
     """
 
     is_color_from_theme: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="isColorFromTheme"),
         pydantic.Field(alias="isColorFromTheme", description="Whether the color is inherited from the pipeline theme."),
-    ] = None
+    ]
     """
     Whether the color is inherited from the pipeline theme.
     """
 
     box_count: typing_extensions.Annotated[
-        typing.Optional[int],
+        int,
         FieldMetadata(alias="boxCount"),
         pydantic.Field(alias="boxCount", description="Number of boxes currently in this stage."),
-    ] = None
+    ]
     """
     Number of boxes currently in this stage.
     """

@@ -6,28 +6,30 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .task import Task
 
 
-class TaskListResponse(UniversalBaseModel):
+class CommentReaction(UniversalBaseModel):
     """
-    A wrapper for a list of Task(s) that supports paging when available.
-    """
-
-    has_next_page: typing_extensions.Annotated[
-        typing.Optional[bool],
-        FieldMetadata(alias="hasNextPage"),
-        pydantic.Field(
-            alias="hasNextPage", description="Whether there are more Task(s) available after this response."
-        ),
-    ] = None
-    """
-    Whether there are more Task(s) available after this response.
+    An individual emoji reaction to a comment.
     """
 
-    results: typing.List[Task] = pydantic.Field()
+    emoji: str = pydantic.Field()
     """
-    The Task(s) returned by this response.
+    Emoji used for this reaction.
+    """
+
+    timestamp: int = pydantic.Field()
+    """
+    Timestamp of the reaction, in epoch milliseconds.
+    """
+
+    user_key: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="userKey"),
+        pydantic.Field(alias="userKey", description="Key for the user who reacted."),
+    ]
+    """
+    Key for the user who reacted.
     """
 
     if IS_PYDANTIC_V2:

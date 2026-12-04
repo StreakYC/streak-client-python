@@ -335,6 +335,660 @@ client.api_keys.delete_api_key(
 </details>
 
 ## Boxes
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box</a>(...) -> Box</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a box by key, including its custom fields, linked records and activity statistics.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.get_box(
+    box_key="boxKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_box</a>(...) -> Box</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies the supplied properties to a box. Omitted or null properties leave values unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.update_box(
+    box_key="boxKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `typing.Optional[str]` — Box notes. An empty string clears the notes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `typing.Optional[str]` — Stage key in the pipeline. Omit to keep the current or default stage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]` — Custom field values keyed by field key. Null entries leave fields unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assigned_to_sharing_entries:** `typing.Optional[typing.List[AssigneeInput]]` — Users assigned to the box. An empty list removes all assignments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**linked_box_keys:** `typing.Optional[typing.List[str]]` — Linked boxes. An empty list removes all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**follower_keys:** `typing.Optional[typing.List[str]]` — Users following the box. An empty list removes all followers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contacts:** `typing.Optional[typing.List[BoxContactLinkBody]]` — Contacts linked to the box. An empty list removes all contacts.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organizations:** `typing.Optional[typing.List[BoxOrganizationLinkBody]]` — Organizations linked to the box. An empty list removes all organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — Box name. Empty or omitted values leave the name unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pipeline_key:** `typing.Optional[str]` — Destination pipeline key when moving a box.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">delete_box</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a box and all of its contents. Leaves linked boxes, contacts and orgs untouched.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.delete_box(
+    box_key="boxKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_box_fields</a>(...) -> typing.List[BoxField]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the box's custom field values in pipeline field order. Unset values are omitted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.list_box_fields(
+    box_key="boxKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_fields</a>(...) -> typing.List[BoxField]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the supplied custom fields. Null or omitted values clear fields. Date values in this legacy response are epoch-millisecond strings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak, BoxFieldBatchUpdateBody
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.update_fields(
+    box_key="boxKey",
+    request=[
+        BoxFieldBatchUpdateBody(
+            key="key",
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.List[BoxFieldBatchUpdateBody]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box_field</a>(...) -> BoxField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one custom field value from a box. An unset value is omitted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.get_box_field(
+    box_key="boxKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_field</a>(...) -> BoxField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets a custom field value. Omit value or send null to clear the field.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.update_field(
+    box_key="boxKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**value:** `typing.Optional[BoxFieldUpdateBodyValue]` — Field value. Omit or use null to clear the field.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box_markdown</a>(...) -> str</code></summary>
 <dl>
 <dd>
@@ -397,6 +1051,944 @@ client.boxes.get_box_markdown(
 <dd>
 
 **max_tokens:** `typing.Optional[int]` — A token cap for the entire document, counted with OpenAI's o200k_base encoding. It covers the box sections first, then uses the remaining tokens for the timeline. A marker shows where entries were left out. If the box does not fit under the cap, a 400 error shows the minimum it needs. Omit the cap to return the full box.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_recent_boxes</a>(...) -> BoxListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns boxes recently viewed by the current user, most recently viewed first. Only accessible boxes are returned, so permission filtering may reduce the number of results. Limits above 20 are clamped to 20.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.get_recent_boxes()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return. Default: 5, Maximum: 20
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_trending_boxes</a>(...) -> TrendingBoxListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns accessible boxes viewed by teammates in the last seven days, ordered by the number of distinct viewers. The current user's views are excluded. Limits above 20 are clamped to 20.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.get_trending_boxes()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return. Default: 10, Maximum: 20
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_timeline</a>(...) -> BoxTimeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns activity visible to the current user. Items are newest first by default. Replies and attachments are grouped under their parent. Use nextPage alone to continue a page with the same filters and order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.get_timeline(
+    box_key="boxKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**box_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `typing.Optional[GetTimelineRequestDirection]` — Chronological order: Descending (default) or Ascending, case insensitive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filters:** `typing.Optional[str]` — JSON array of activity filters: CALL_LOGS, COMMENTS, FILES, EMAILS, HANGOUTS_CHAT, MEETING_NOTES, CALENDAR_EVENTS, NEWSFEED_BOX_CREATION_MOVE, NEWSFEED_BOX_EDIT, AGENT_RUNS. Omit for all supported activity; an empty array returns none.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**next_page:** `typing.Optional[ComRewardlyMailfooBoxTimelineToken]` — Opaque continuation token returned as nextPage. It preserves the original limit, direction, start, and filters. Send it without those other parameters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return. Default: 100000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_contact_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns accessible boxes linked to a contact. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.list_contact_boxes(
+    contact_key="contactKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**contact_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_organization_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns accessible boxes linked to an organization. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.list_organization_boxes(
+    organization_key="organizationKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organization_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns boxes the current user can read in a pipeline. Omit limit to return all matching boxes. Pagination is applied before permission filtering.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.list_boxes(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assigned_to_key:** `typing.Optional[str]` — Only return boxes assigned to this user. Assigned-only access always limits results to the current user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[ListBoxesRequestSortBy]` — Sort order; defaults to creationTimestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `typing.Optional[str]` — Only return boxes in this stage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return. Maximum: 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">create_box</a>(...) -> Box</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a box in the specified pipeline
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.create_box(
+    pipeline_key="pipelineKey",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — Name of the new box. Must not be empty.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `typing.Optional[str]` — Box notes. An empty string clears the notes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `typing.Optional[str]` — Stage key in the pipeline. Omit to keep the current or default stage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]` — Custom field values keyed by field key. Null entries leave fields unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assigned_to_sharing_entries:** `typing.Optional[typing.List[AssigneeInput]]` — Users assigned to the box. An empty list removes all assignments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**linked_box_keys:** `typing.Optional[typing.List[str]]` — Linked boxes. An empty list removes all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**follower_keys:** `typing.Optional[typing.List[str]]` — Users following the box. An empty list removes all followers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contacts:** `typing.Optional[typing.List[BoxContactLinkBody]]` — Contacts linked to the box. An empty list removes all contacts.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organizations:** `typing.Optional[typing.List[BoxOrganizationLinkBody]]` — Organizations linked to the box. An empty list removes all organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_delete_boxes</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the supplied boxes and their related records. Duplicate keys and missing boxes are ignored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.batch_delete_boxes(
+    pipeline_key="pipelineKey",
+    request=[
+        "string"
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.List[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_get_boxes</a>(...) -> BoxListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns boxes for the supplied keys. Missing or inaccessible boxes are omitted. All boxes must belong to the pipeline in the URL
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.batch_get_boxes(
+    pipeline_key="pipelineKey",
+    request=[
+        "string"
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.List[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_update_boxes</a>(...) -> BoxListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied boxes in a pipeline. Every box must exist and be editable by the current user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak, BoxBatchUpdateBody
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.boxes.batch_update_boxes(
+    pipeline_key="pipelineKey",
+    request=[
+        BoxBatchUpdateBody(
+            box_key="boxKey",
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.List[BoxBatchUpdateBody]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
     
 </dd>
 </dl>
@@ -784,7 +2376,7 @@ client.pipelines.delete_field(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">list_pipelines</a>(...) -> PipelineListResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">list_pipelines</a>(...) -> PipelineListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1616,6 +3208,14 @@ client.users.update_user(
 <dl>
 <dd>
 
+**avatar_icon:** `typing.Optional[ColoredIconBody]` — Avatar icon for agent users.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **automatically_send_invoice_emails:** `typing.Optional[bool]` — Whether invoice emails should be sent automatically.
     
 </dd>
@@ -1652,7 +3252,7 @@ client.users.update_user(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_users_on_team</a>(...) -> UserListResponse</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_users_on_team</a>(...) -> UserListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1725,8 +3325,310 @@ client.users.get_users_on_team(
 </dl>
 </details>
 
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_user_settings</a>() -> UserSettings</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the authenticated user's settings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.users.get_user_settings()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">update_user_settings</a>(...) -> UserSettings</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.users.update_user_settings()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**streak_it:** `typing.Optional[bool]` — Show the Add To Box button on Gmail thread rows.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**list_indicator_type:** `typing.Optional[typing.List[ListIndicator]]` — Information shown in the box indicator on Gmail thread rows.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pixel_tracking_default_on:** `typing.Optional[bool]` — Turn on email tracking by default for new emails.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_auto_complete:** `typing.Optional[bool]` — Autocomplete snippets in compose.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pipeline_shared:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when a pipeline is shared with the user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_box:** `typing.Optional[bool]` — Notify about changes to boxes the user follows or is assigned to. When false, all followedBox* notifications are off.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_box_stage_change:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when a followed box changes stage. Ignored while followedBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_box_new_comment:** `typing.Optional[typing.List[NotificationChannel]]` — Notify about new comments on followed boxes. Ignored while followedBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_assigned_to_me:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when a box or task is assigned to the user. Ignored while followedBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_assigned_to_self:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when the user assigns a box or task to themselves. Ignored while followedBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**followed_box_data_change:** `typing.Optional[typing.List[NotificationChannel]]` — Notify about data changes on followed boxes. Ignored while followedBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_box:** `typing.Optional[bool]` — Notify about changes to all other boxes the user can access. When false, all anyBox* notifications are off.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_box_stage_change:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when any box changes stage. Ignored while anyBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_box_new_comment:** `typing.Optional[typing.List[NotificationChannel]]` — Notify about new comments on any box. Ignored while anyBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_box_data_change:** `typing.Optional[typing.List[NotificationChannel]]` — Notify about data changes on any box. Ignored while anyBox is false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**new_box:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when a new box is created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tasks:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when tasks are due.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tasks_completed:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when others complete tasks the user created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**meetings:** `typing.Optional[typing.List[NotificationChannel]]` — Notify about new call logs and meeting notes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**import_job_status:** `typing.Optional[typing.List[NotificationChannel]]` — Notify when a pipeline import completes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_tracked_thread_read:** `typing.Optional[typing.List[NotificationChannel]]` — Notify the first time a tracked email is read.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_tracked_thread_click:** `typing.Optional[typing.List[NotificationChannel]]` — Notify the first time a tracked email is clicked.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Comments
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">get_comments</a>(...) -> CommentListResponse</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">get_comments</a>(...) -> CommentListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1886,6 +3788,14 @@ client.comments.create_comment(
 <dd>
 
 **search_for_at_mentions:** `typing.Optional[bool]` — Whether to scan the comment text for unstructured @mentions of users display name, first name or email address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**disable_notifications:** `typing.Optional[bool]` — When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified.
     
 </dd>
 </dl>
@@ -2305,7 +4215,7 @@ client.comments.unreact_to_comment(
 </details>
 
 ## Meetings
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">get_meetings</a>(...) -> MeetingListResponse</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">get_meetings</a>(...) -> MeetingListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -2785,7 +4695,7 @@ client.meetings.delete_meeting(
 </details>
 
 ## Tasks
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_tasks_for_box</a>(...) -> TaskListResponse</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_tasks_for_box</a>(...) -> TaskListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -3004,7 +4914,7 @@ client.tasks.create_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_assigned_tasks</a>(...) -> TaskListResponse</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_assigned_tasks</a>(...) -> TaskListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -3883,7 +5793,7 @@ client.contacts.list_contacts(
 <dl>
 <dd>
 
-**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave blank to start from the beginning.
+**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
     
 </dd>
 </dl>
@@ -4077,6 +5987,518 @@ client.contacts.create_contact(
 <dd>
 
 **photo_url:** `typing.Optional[str]` — URL for the contact's photo.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">list_contact_fields</a>(...) -> TeamFieldDefinitions</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the team's custom contact field definitions, indexed by field key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.list_contact_fields(
+    team_key="teamKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">create_contact_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom contact field for a team and assigns its field key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.create_contact_field(
+    team_key="teamKey",
+    name="name",
+    type="TEXT_INPUT",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">get_contact_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one custom contact field definition for a team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.get_contact_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">update_contact_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces a custom contact field definition. Omitted optional properties are cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.update_contact_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+    name="name",
+    type="TEXT_INPUT",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">delete_contact_field</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom contact field definition and schedules its stored values for removal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.delete_contact_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">update_contact_field_value</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets one custom text field value on a contact. An empty string clears its text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.contacts.update_contact_field_value(
+    team_key="teamKey",
+    contact_key="contactKey",
+    field_key="fieldKey",
+    value="value",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldValueUpdateBody` 
     
 </dd>
 </dl>
@@ -4572,7 +6994,7 @@ client.organizations.list_organizations(
 <dl>
 <dd>
 
-**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave blank to start from the beginning.
+**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
     
 </dd>
 </dl>
@@ -4758,6 +7180,1075 @@ client.organizations.create_organization(
 <dd>
 
 **instagram_handle:** `typing.Optional[str]` — Instagram profile handle or URL.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">list_organization_fields</a>(...) -> TeamFieldDefinitions</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the team's custom organization field definitions, indexed by field key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.list_organization_fields(
+    team_key="teamKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">create_organization_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom organization field for a team and assigns its field key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.create_organization_field(
+    team_key="teamKey",
+    name="name",
+    type="TEXT_INPUT",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">get_organization_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one custom organization field definition for a team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.get_organization_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">update_organization_field</a>(...) -> TeamField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces a custom organization field definition. Omitted optional properties are cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.update_organization_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+    name="name",
+    type="TEXT_INPUT",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">delete_organization_field</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom organization field definition and schedules its stored values for removal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.delete_organization_field(
+    team_key="teamKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">update_organization_field_value</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets one custom text field value on an organization. An empty string clears its text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.organizations.update_organization_field_value(
+    team_key="teamKey",
+    organization_key="organizationKey",
+    field_key="fieldKey",
+    value="value",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organization_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFieldValueUpdateBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Snippets
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.list_pipeline_snippets(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">list_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.list_snippets()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**query:** `typing.Optional[str]` — Text to find in snippet names or shortcuts.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">create_snippet</a>(...) -> Snippet</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a personal snippet, or shares it with the specified pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.create_snippet(
+    snippet_name="snippetName",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**snippet_name:** `str` — Snippet name; must be nonblank and at most 499 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_text:** `typing.Optional[str]` — Email body, in the format selected by snippetType.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_type:** `typing.Optional[str]` — Format of the email body; omitted or null uses HTML.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `typing.Optional[str]` — Optional email subject.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_key_shortcut:** `typing.Optional[str]` — Optional insertion shortcut.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pipeline_key:** `typing.Optional[str]` — Pipeline to share the snippet with; omit to create a personal snippet.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">get_snippet</a>(...) -> Snippet</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a personal or shared snippet the user can access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.get_snippet(
+    snippet_key="snippetKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**snippet_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">update_snippet</a>(...) -> Snippet</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.update_snippet(
+    snippet_key="snippetKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**snippet_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_name:** `typing.Optional[str]` — New name; must be nonblank and at most 499 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_text:** `typing.Optional[str]` — New email body; an empty string clears the body.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `typing.Optional[str]` — New email subject; an empty string clears the subject.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snippet_key_shortcut:** `typing.Optional[str]` — New insertion shortcut; an empty string removes the shortcut.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pipeline_key:** `typing.Optional[str]` — Destination pipeline. Sharing a personal snippet also requires partOfPipeline to be true.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**part_of_pipeline:** `typing.Optional[bool]` — False makes a shared snippet personal and requires pipelineKey to be omitted or null. True requires pipelineKey.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">delete_snippet</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a snippet the user has permission to update.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.snippets.delete_snippet(
+    snippet_key="snippetKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**snippet_key:** `str` 
     
 </dd>
 </dl>
@@ -5203,6 +8694,668 @@ client.pipeline_stages.delete_stage(
 </dl>
 </details>
 
+## Webhooks
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hooks_for_pipeline</a>(...) -> WebHookListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists accessible subscriptions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.get_web_hooks_for_pipeline(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook_for_pipeline</a>(...) -> WebHook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Subscribes to a pipeline event. A body scope that conflicts with the URL returns 400.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.create_web_hook_for_pipeline(
+    pipeline_key_="pipelineKey",
+    event="BOX_CREATE",
+    target_url="targetUrl",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `WebHookCreateBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hooks_for_team</a>(...) -> WebHookListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists accessible subscriptions, newest first. Omit limit to return all results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.get_web_hooks_for_team(
+    team_key="teamKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook_for_team</a>(...) -> WebHook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Subscribes to a contact or organization event. A body scope that conflicts with the URL returns 400.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.create_web_hook_for_team(
+    team_key_="teamKey",
+    event="BOX_CREATE",
+    target_url="targetUrl",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `WebHookCreateBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook</a>(...) -> WebHook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Subscribes to an event for one pipeline or team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.create_web_hook(
+    event="BOX_CREATE",
+    target_url="targetUrl",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `WebHookCreateBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hook</a>(...) -> WebHook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a subscription created by the authenticated user, subject to its team or pipeline permissions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.get_web_hook(
+    web_hook_key="webHookKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**web_hook_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">update_web_hook</a>(...) -> WebHook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the destination, token or event. Omitted and null fields remain unchanged; the scope cannot change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.update_web_hook(
+    web_hook_key="webHookKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**web_hook_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**event:** `typing.Optional[str]` — New event; must remain in the same pipeline or team event family.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_url:** `typing.Optional[str]` — New nonempty URL for webhook deliveries.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**token:** `typing.Optional[str]` — New delivery token. An empty string replaces the existing token with an empty value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">delete_web_hook</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an accessible webhook subscription. A missing subscription returns 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.webhooks.delete_web_hook(
+    web_hook_key="webHookKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**web_hook_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Teams
 <details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">create_team</a>(...) -> Team</code></summary>
 <dl>
@@ -5506,7 +9659,7 @@ client.teams.update_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">get_current_user_teams</a>(...) -> TeamListResponse</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">get_current_user_teams</a>(...) -> TeamListResponseWithPaging</code></summary>
 <dl>
 <dd>
 

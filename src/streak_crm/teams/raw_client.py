@@ -14,7 +14,7 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..types.team import Team
 from ..types.team_based_permissions_update import TeamBasedPermissionsUpdate
 from ..types.team_field_settings_update import TeamFieldSettingsUpdate
-from ..types.team_list_response import TeamListResponse
+from ..types.team_list_response_with_paging import TeamListResponseWithPaging
 from ..types.team_member_create import TeamMemberCreate
 from ..types.team_member_update import TeamMemberUpdate
 from pydantic import ValidationError
@@ -245,7 +245,7 @@ class RawTeamsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[TeamListResponse]:
+    ) -> HttpResponse[TeamListResponseWithPaging]:
         """
         Lists the teams the current user belongs to, newest first.
 
@@ -262,7 +262,7 @@ class RawTeamsClient:
 
         Returns
         -------
-        HttpResponse[TeamListResponse]
+        HttpResponse[TeamListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -277,9 +277,9 @@ class RawTeamsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TeamListResponse,
+                    TeamListResponseWithPaging,
                     parse_obj_as(
-                        type_=TeamListResponse,  # type: ignore
+                        type_=TeamListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -518,7 +518,7 @@ class AsyncRawTeamsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[TeamListResponse]:
+    ) -> AsyncHttpResponse[TeamListResponseWithPaging]:
         """
         Lists the teams the current user belongs to, newest first.
 
@@ -535,7 +535,7 @@ class AsyncRawTeamsClient:
 
         Returns
         -------
-        AsyncHttpResponse[TeamListResponse]
+        AsyncHttpResponse[TeamListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -550,9 +550,9 @@ class AsyncRawTeamsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    TeamListResponse,
+                    TeamListResponseWithPaging,
                     parse_obj_as(
-                        type_=TeamListResponse,  # type: ignore
+                        type_=TeamListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

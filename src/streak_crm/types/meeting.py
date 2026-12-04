@@ -10,6 +10,10 @@ from .meeting_type import MeetingType
 
 
 class Meeting(UniversalBaseModel):
+    """
+    A call log or meeting note attached to a box.
+    """
+
     key: str = pydantic.Field()
     """
     Key for this meeting.
@@ -43,10 +47,10 @@ class Meeting(UniversalBaseModel):
     """
 
     is_draft: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="isDraft"),
         pydantic.Field(alias="isDraft", description="Whether this meeting is a draft."),
-    ] = None
+    ]
     """
     Whether this meeting is a draft.
     """
@@ -89,7 +93,7 @@ class Meeting(UniversalBaseModel):
     Meeting start timestamp, in epoch milliseconds.
     """
 
-    duration: typing.Optional[int] = pydantic.Field(default=None)
+    duration: int = pydantic.Field()
     """
     Meeting duration in milliseconds.
     """

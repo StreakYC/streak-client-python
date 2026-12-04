@@ -12,7 +12,7 @@ from ..types.pipeline_field_ai_settings_update import PipelineFieldAiSettingsUpd
 from ..types.pipeline_field_create import PipelineFieldCreate
 from ..types.pipeline_field_dropdown_settings_update import PipelineFieldDropdownSettingsUpdate
 from ..types.pipeline_field_tag_settings_update import PipelineFieldTagSettingsUpdate
-from ..types.pipeline_list_response import PipelineListResponse
+from ..types.pipeline_list_response_with_paging import PipelineListResponseWithPaging
 from ..types.pipeline_permission_set_input import PipelinePermissionSetInput
 from ..types.pipeline_sharing_entry_input import PipelineSharingEntryInput
 from .raw_client import AsyncRawPipelinesClient, RawPipelinesClient
@@ -218,7 +218,7 @@ class PipelinesClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> PipelineListResponse:
+    ) -> PipelineListResponseWithPaging:
         """
         Lists pipelines accessible to the current user.
 
@@ -237,7 +237,7 @@ class PipelinesClient:
 
         Returns
         -------
-        PipelineListResponse
+        PipelineListResponseWithPaging
             OK
 
         Examples
@@ -766,7 +766,7 @@ class AsyncPipelinesClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> PipelineListResponse:
+    ) -> PipelineListResponseWithPaging:
         """
         Lists pipelines accessible to the current user.
 
@@ -785,7 +785,7 @@ class AsyncPipelinesClient:
 
         Returns
         -------
-        PipelineListResponse
+        PipelineListResponseWithPaging
             OK
 
         Examples

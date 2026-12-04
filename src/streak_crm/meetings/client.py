@@ -5,7 +5,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.meeting import Meeting
-from ..types.meeting_list_response import MeetingListResponse
+from ..types.meeting_list_response_with_paging import MeetingListResponseWithPaging
 from ..types.meeting_type import MeetingType
 from ..types.operation_response import OperationResponse
 from .raw_client import AsyncRawMeetingsClient, RawMeetingsClient
@@ -36,7 +36,7 @@ class MeetingsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MeetingListResponse:
+    ) -> MeetingListResponseWithPaging:
         """
         Lists meetings and call logs on a box
 
@@ -55,7 +55,7 @@ class MeetingsClient:
 
         Returns
         -------
-        MeetingListResponse
+        MeetingListResponseWithPaging
             OK
 
         Examples
@@ -295,7 +295,7 @@ class AsyncMeetingsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MeetingListResponse:
+    ) -> MeetingListResponseWithPaging:
         """
         Lists meetings and call logs on a box
 
@@ -314,7 +314,7 @@ class AsyncMeetingsClient:
 
         Returns
         -------
-        MeetingListResponse
+        MeetingListResponseWithPaging
             OK
 
         Examples

@@ -4,7 +4,27 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.assignee_input import AssigneeInput
+from ..types.box import Box
+from ..types.box_batch_update_body import BoxBatchUpdateBody
+from ..types.box_contact_link_body import BoxContactLinkBody
+from ..types.box_field import BoxField
+from ..types.box_field_batch_update_body import BoxFieldBatchUpdateBody
+from ..types.box_field_input import BoxFieldInput
+from ..types.box_list_response import BoxListResponse
+from ..types.box_list_response_with_paging import BoxListResponseWithPaging
+from ..types.box_organization_link_body import BoxOrganizationLinkBody
+from ..types.box_timeline import BoxTimeline
+from ..types.com_rewardly_mailfoo_box_timeline_token import ComRewardlyMailfooBoxTimelineToken
+from ..types.operation_response import OperationResponse
+from ..types.trending_box_list_response import TrendingBoxListResponse
 from .raw_client import AsyncRawBoxesClient, RawBoxesClient
+from .types.box_field_update_body_value import BoxFieldUpdateBodyValue
+from .types.get_timeline_request_direction import GetTimelineRequestDirection
+from .types.list_boxes_request_sort_by import ListBoxesRequestSortBy
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class BoxesClient:
@@ -21,6 +41,324 @@ class BoxesClient:
         RawBoxesClient
         """
         return self._raw_client
+
+    def get_box(self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None) -> Box:
+        """
+        Returns a box by key, including its custom fields, linked records and activity statistics.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.get_box(
+            box_key="boxKey",
+        )
+        """
+        _response = self._raw_client.get_box(box_key, request_options=request_options)
+        return _response.data
+
+    def update_box(
+        self,
+        box_key: str,
+        *,
+        override_validator: typing.Optional[bool] = None,
+        notes: typing.Optional[str] = OMIT,
+        stage_key: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
+        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
+        organizations: typing.Optional[typing.Sequence[BoxOrganizationLinkBody]] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        pipeline_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Box:
+        """
+        Applies the supplied properties to a box. Omitted or null properties leave values unchanged.
+
+        Parameters
+        ----------
+        box_key : str
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        notes : typing.Optional[str]
+            Box notes. An empty string clears the notes.
+
+        stage_key : typing.Optional[str]
+            Stage key in the pipeline. Omit to keep the current or default stage.
+
+        fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
+            Custom field values keyed by field key. Null entries leave fields unchanged.
+
+        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
+            Users assigned to the box. An empty list removes all assignments.
+
+        linked_box_keys : typing.Optional[typing.Sequence[str]]
+            Linked boxes. An empty list removes all links.
+
+        follower_keys : typing.Optional[typing.Sequence[str]]
+            Users following the box. An empty list removes all followers.
+
+        contacts : typing.Optional[typing.Sequence[BoxContactLinkBody]]
+            Contacts linked to the box. An empty list removes all contacts.
+
+        organizations : typing.Optional[typing.Sequence[BoxOrganizationLinkBody]]
+            Organizations linked to the box. An empty list removes all organizations.
+
+        name : typing.Optional[str]
+            Box name. Empty or omitted values leave the name unchanged.
+
+        pipeline_key : typing.Optional[str]
+            Destination pipeline key when moving a box.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.update_box(
+            box_key="boxKey",
+        )
+        """
+        _response = self._raw_client.update_box(
+            box_key,
+            override_validator=override_validator,
+            notes=notes,
+            stage_key=stage_key,
+            fields=fields,
+            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            linked_box_keys=linked_box_keys,
+            follower_keys=follower_keys,
+            contacts=contacts,
+            organizations=organizations,
+            name=name,
+            pipeline_key=pipeline_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_box(self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None) -> OperationResponse:
+        """
+        Deletes a box and all of its contents. Leaves linked boxes, contacts and orgs untouched.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.delete_box(
+            box_key="boxKey",
+        )
+        """
+        _response = self._raw_client.delete_box(box_key, request_options=request_options)
+        return _response.data
+
+    def list_box_fields(
+        self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.List[BoxField]:
+        """
+        Returns the box's custom field values in pipeline field order. Unset values are omitted.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[BoxField]
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.list_box_fields(
+            box_key="boxKey",
+        )
+        """
+        _response = self._raw_client.list_box_fields(box_key, request_options=request_options)
+        return _response.data
+
+    def update_fields(
+        self,
+        box_key: str,
+        *,
+        request: typing.Sequence[BoxFieldBatchUpdateBody],
+        override_validator: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[BoxField]:
+        """
+        Sets the supplied custom fields. Null or omitted values clear fields. Date values in this legacy response are epoch-millisecond strings.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request : typing.Sequence[BoxFieldBatchUpdateBody]
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[BoxField]
+            OK
+
+        Examples
+        --------
+        from streak_crm import BoxFieldBatchUpdateBody, Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.update_fields(
+            box_key="boxKey",
+            request=[
+                BoxFieldBatchUpdateBody(
+                    key="key",
+                )
+            ],
+        )
+        """
+        _response = self._raw_client.update_fields(
+            box_key, request=request, override_validator=override_validator, request_options=request_options
+        )
+        return _response.data
+
+    def get_box_field(
+        self, box_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> BoxField:
+        """
+        Returns one custom field value from a box. An unset value is omitted.
+
+        Parameters
+        ----------
+        box_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxField
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.get_box_field(
+            box_key="boxKey",
+            field_key="fieldKey",
+        )
+        """
+        _response = self._raw_client.get_box_field(box_key, field_key, request_options=request_options)
+        return _response.data
+
+    def update_field(
+        self,
+        box_key: str,
+        field_key: str,
+        *,
+        override_validator: typing.Optional[bool] = None,
+        value: typing.Optional[BoxFieldUpdateBodyValue] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxField:
+        """
+        Sets a custom field value. Omit value or send null to clear the field.
+
+        Parameters
+        ----------
+        box_key : str
+
+        field_key : str
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        value : typing.Optional[BoxFieldUpdateBodyValue]
+            Field value. Omit or use null to clear the field.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxField
+            Updated field value.
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.update_field(
+            box_key="boxKey",
+            field_key="fieldKey",
+        )
+        """
+        _response = self._raw_client.update_field(
+            box_key, field_key, override_validator=override_validator, value=value, request_options=request_options
+        )
+        return _response.data
 
     def get_box_markdown(
         self,
@@ -61,6 +399,485 @@ class BoxesClient:
         _response = self._raw_client.get_box_markdown(box_key, max_tokens=max_tokens, request_options=request_options)
         return _response.data
 
+    def get_recent_boxes(
+        self, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> BoxListResponse:
+        """
+        Returns boxes recently viewed by the current user, most recently viewed first. Only accessible boxes are returned, so permission filtering may reduce the number of results. Limits above 20 are clamped to 20.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Number of items to return. Default: 5, Maximum: 20
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.get_recent_boxes()
+        """
+        _response = self._raw_client.get_recent_boxes(limit=limit, request_options=request_options)
+        return _response.data
+
+    def get_trending_boxes(
+        self, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> TrendingBoxListResponse:
+        """
+        Returns accessible boxes viewed by teammates in the last seven days, ordered by the number of distinct viewers. The current user's views are excluded. Limits above 20 are clamped to 20.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Number of items to return. Default: 10, Maximum: 20
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TrendingBoxListResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.get_trending_boxes()
+        """
+        _response = self._raw_client.get_trending_boxes(limit=limit, request_options=request_options)
+        return _response.data
+
+    def get_timeline(
+        self,
+        box_key: str,
+        *,
+        direction: typing.Optional[GetTimelineRequestDirection] = None,
+        filters: typing.Optional[str] = None,
+        next_page: typing.Optional[ComRewardlyMailfooBoxTimelineToken] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxTimeline:
+        """
+        Returns activity visible to the current user. Items are newest first by default. Replies and attachments are grouped under their parent. Use nextPage alone to continue a page with the same filters and order.
+
+        Parameters
+        ----------
+        box_key : str
+
+        direction : typing.Optional[GetTimelineRequestDirection]
+            Chronological order: Descending (default) or Ascending, case insensitive.
+
+        filters : typing.Optional[str]
+            JSON array of activity filters: CALL_LOGS, COMMENTS, FILES, EMAILS, HANGOUTS_CHAT, MEETING_NOTES, CALENDAR_EVENTS, NEWSFEED_BOX_CREATION_MOVE, NEWSFEED_BOX_EDIT, AGENT_RUNS. Omit for all supported activity; an empty array returns none.
+
+        next_page : typing.Optional[ComRewardlyMailfooBoxTimelineToken]
+            Opaque continuation token returned as nextPage. It preserves the original limit, direction, start, and filters. Send it without those other parameters.
+
+        limit : typing.Optional[int]
+            Number of items to return. Default: 100000
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxTimeline
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.get_timeline(
+            box_key="boxKey",
+        )
+        """
+        _response = self._raw_client.get_timeline(
+            box_key,
+            direction=direction,
+            filters=filters,
+            next_page=next_page,
+            limit=limit,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def list_contact_boxes(
+        self,
+        contact_key: str,
+        *,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns accessible boxes linked to a contact. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+
+        Parameters
+        ----------
+        contact_key : str
+
+        cursor : typing.Optional[str]
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.list_contact_boxes(
+            contact_key="contactKey",
+        )
+        """
+        _response = self._raw_client.list_contact_boxes(contact_key, cursor=cursor, request_options=request_options)
+        return _response.data
+
+    def list_organization_boxes(
+        self,
+        organization_key: str,
+        *,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns accessible boxes linked to an organization. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+
+        Parameters
+        ----------
+        organization_key : str
+
+        cursor : typing.Optional[str]
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.list_organization_boxes(
+            organization_key="organizationKey",
+        )
+        """
+        _response = self._raw_client.list_organization_boxes(
+            organization_key, cursor=cursor, request_options=request_options
+        )
+        return _response.data
+
+    def list_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        assigned_to_key: typing.Optional[str] = None,
+        sort_by: typing.Optional[ListBoxesRequestSortBy] = None,
+        stage_key: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns boxes the current user can read in a pipeline. Omit limit to return all matching boxes. Pagination is applied before permission filtering.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        assigned_to_key : typing.Optional[str]
+            Only return boxes assigned to this user. Assigned-only access always limits results to the current user.
+
+        sort_by : typing.Optional[ListBoxesRequestSortBy]
+            Sort order; defaults to creationTimestamp.
+
+        stage_key : typing.Optional[str]
+            Only return boxes in this stage.
+
+        limit : typing.Optional[int]
+            Number of items to return. Maximum: 1000
+
+        page : typing.Optional[int]
+            Zero-based page number
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.list_boxes(
+            pipeline_key="pipelineKey",
+        )
+        """
+        _response = self._raw_client.list_boxes(
+            pipeline_key,
+            assigned_to_key=assigned_to_key,
+            sort_by=sort_by,
+            stage_key=stage_key,
+            limit=limit,
+            page=page,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def create_box(
+        self,
+        pipeline_key: str,
+        *,
+        name: str,
+        override_validator: typing.Optional[bool] = None,
+        notes: typing.Optional[str] = OMIT,
+        stage_key: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
+        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
+        organizations: typing.Optional[typing.Sequence[BoxOrganizationLinkBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Box:
+        """
+        Creates a box in the specified pipeline
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        name : str
+            Name of the new box. Must not be empty.
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        notes : typing.Optional[str]
+            Box notes. An empty string clears the notes.
+
+        stage_key : typing.Optional[str]
+            Stage key in the pipeline. Omit to keep the current or default stage.
+
+        fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
+            Custom field values keyed by field key. Null entries leave fields unchanged.
+
+        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
+            Users assigned to the box. An empty list removes all assignments.
+
+        linked_box_keys : typing.Optional[typing.Sequence[str]]
+            Linked boxes. An empty list removes all links.
+
+        follower_keys : typing.Optional[typing.Sequence[str]]
+            Users following the box. An empty list removes all followers.
+
+        contacts : typing.Optional[typing.Sequence[BoxContactLinkBody]]
+            Contacts linked to the box. An empty list removes all contacts.
+
+        organizations : typing.Optional[typing.Sequence[BoxOrganizationLinkBody]]
+            Organizations linked to the box. An empty list removes all organizations.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.create_box(
+            pipeline_key="pipelineKey",
+            name="name",
+        )
+        """
+        _response = self._raw_client.create_box(
+            pipeline_key,
+            name=name,
+            override_validator=override_validator,
+            notes=notes,
+            stage_key=stage_key,
+            fields=fields,
+            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            linked_box_keys=linked_box_keys,
+            follower_keys=follower_keys,
+            contacts=contacts,
+            organizations=organizations,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def batch_delete_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[str],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OperationResponse:
+        """
+        Deletes the supplied boxes and their related records. Duplicate keys and missing boxes are ignored.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.batch_delete_boxes(
+            pipeline_key="pipelineKey",
+            request=["string"],
+        )
+        """
+        _response = self._raw_client.batch_delete_boxes(pipeline_key, request=request, request_options=request_options)
+        return _response.data
+
+    def batch_get_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[str],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponse:
+        """
+        Returns boxes for the supplied keys. Missing or inaccessible boxes are omitted. All boxes must belong to the pipeline in the URL
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.batch_get_boxes(
+            pipeline_key="pipelineKey",
+            request=["string"],
+        )
+        """
+        _response = self._raw_client.batch_get_boxes(pipeline_key, request=request, request_options=request_options)
+        return _response.data
+
+    def batch_update_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[BoxBatchUpdateBody],
+        override_validator: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponse:
+        """
+        Updates the supplied boxes in a pipeline. Every box must exist and be editable by the current user.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[BoxBatchUpdateBody]
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import BoxBatchUpdateBody, Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.boxes.batch_update_boxes(
+            pipeline_key="pipelineKey",
+            request=[
+                BoxBatchUpdateBody(
+                    box_key="boxKey",
+                )
+            ],
+        )
+        """
+        _response = self._raw_client.batch_update_boxes(
+            pipeline_key, request=request, override_validator=override_validator, request_options=request_options
+        )
+        return _response.data
+
 
 class AsyncBoxesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -76,6 +893,382 @@ class AsyncBoxesClient:
         AsyncRawBoxesClient
         """
         return self._raw_client
+
+    async def get_box(self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None) -> Box:
+        """
+        Returns a box by key, including its custom fields, linked records and activity statistics.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.get_box(
+                box_key="boxKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_box(box_key, request_options=request_options)
+        return _response.data
+
+    async def update_box(
+        self,
+        box_key: str,
+        *,
+        override_validator: typing.Optional[bool] = None,
+        notes: typing.Optional[str] = OMIT,
+        stage_key: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
+        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
+        organizations: typing.Optional[typing.Sequence[BoxOrganizationLinkBody]] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        pipeline_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Box:
+        """
+        Applies the supplied properties to a box. Omitted or null properties leave values unchanged.
+
+        Parameters
+        ----------
+        box_key : str
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        notes : typing.Optional[str]
+            Box notes. An empty string clears the notes.
+
+        stage_key : typing.Optional[str]
+            Stage key in the pipeline. Omit to keep the current or default stage.
+
+        fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
+            Custom field values keyed by field key. Null entries leave fields unchanged.
+
+        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
+            Users assigned to the box. An empty list removes all assignments.
+
+        linked_box_keys : typing.Optional[typing.Sequence[str]]
+            Linked boxes. An empty list removes all links.
+
+        follower_keys : typing.Optional[typing.Sequence[str]]
+            Users following the box. An empty list removes all followers.
+
+        contacts : typing.Optional[typing.Sequence[BoxContactLinkBody]]
+            Contacts linked to the box. An empty list removes all contacts.
+
+        organizations : typing.Optional[typing.Sequence[BoxOrganizationLinkBody]]
+            Organizations linked to the box. An empty list removes all organizations.
+
+        name : typing.Optional[str]
+            Box name. Empty or omitted values leave the name unchanged.
+
+        pipeline_key : typing.Optional[str]
+            Destination pipeline key when moving a box.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.update_box(
+                box_key="boxKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_box(
+            box_key,
+            override_validator=override_validator,
+            notes=notes,
+            stage_key=stage_key,
+            fields=fields,
+            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            linked_box_keys=linked_box_keys,
+            follower_keys=follower_keys,
+            contacts=contacts,
+            organizations=organizations,
+            name=name,
+            pipeline_key=pipeline_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_box(
+        self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> OperationResponse:
+        """
+        Deletes a box and all of its contents. Leaves linked boxes, contacts and orgs untouched.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.delete_box(
+                box_key="boxKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_box(box_key, request_options=request_options)
+        return _response.data
+
+    async def list_box_fields(
+        self, box_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.List[BoxField]:
+        """
+        Returns the box's custom field values in pipeline field order. Unset values are omitted.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[BoxField]
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.list_box_fields(
+                box_key="boxKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_box_fields(box_key, request_options=request_options)
+        return _response.data
+
+    async def update_fields(
+        self,
+        box_key: str,
+        *,
+        request: typing.Sequence[BoxFieldBatchUpdateBody],
+        override_validator: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[BoxField]:
+        """
+        Sets the supplied custom fields. Null or omitted values clear fields. Date values in this legacy response are epoch-millisecond strings.
+
+        Parameters
+        ----------
+        box_key : str
+
+        request : typing.Sequence[BoxFieldBatchUpdateBody]
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[BoxField]
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak, BoxFieldBatchUpdateBody
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.update_fields(
+                box_key="boxKey",
+                request=[
+                    BoxFieldBatchUpdateBody(
+                        key="key",
+                    )
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_fields(
+            box_key, request=request, override_validator=override_validator, request_options=request_options
+        )
+        return _response.data
+
+    async def get_box_field(
+        self, box_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> BoxField:
+        """
+        Returns one custom field value from a box. An unset value is omitted.
+
+        Parameters
+        ----------
+        box_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxField
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.get_box_field(
+                box_key="boxKey",
+                field_key="fieldKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_box_field(box_key, field_key, request_options=request_options)
+        return _response.data
+
+    async def update_field(
+        self,
+        box_key: str,
+        field_key: str,
+        *,
+        override_validator: typing.Optional[bool] = None,
+        value: typing.Optional[BoxFieldUpdateBodyValue] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxField:
+        """
+        Sets a custom field value. Omit value or send null to clear the field.
+
+        Parameters
+        ----------
+        box_key : str
+
+        field_key : str
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        value : typing.Optional[BoxFieldUpdateBodyValue]
+            Field value. Omit or use null to clear the field.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxField
+            Updated field value.
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.update_field(
+                box_key="boxKey",
+                field_key="fieldKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_field(
+            box_key, field_key, override_validator=override_validator, value=value, request_options=request_options
+        )
+        return _response.data
 
     async def get_box_markdown(
         self,
@@ -123,5 +1316,570 @@ class AsyncBoxesClient:
         """
         _response = await self._raw_client.get_box_markdown(
             box_key, max_tokens=max_tokens, request_options=request_options
+        )
+        return _response.data
+
+    async def get_recent_boxes(
+        self, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> BoxListResponse:
+        """
+        Returns boxes recently viewed by the current user, most recently viewed first. Only accessible boxes are returned, so permission filtering may reduce the number of results. Limits above 20 are clamped to 20.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Number of items to return. Default: 5, Maximum: 20
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.get_recent_boxes()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_recent_boxes(limit=limit, request_options=request_options)
+        return _response.data
+
+    async def get_trending_boxes(
+        self, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> TrendingBoxListResponse:
+        """
+        Returns accessible boxes viewed by teammates in the last seven days, ordered by the number of distinct viewers. The current user's views are excluded. Limits above 20 are clamped to 20.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Number of items to return. Default: 10, Maximum: 20
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TrendingBoxListResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.get_trending_boxes()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_trending_boxes(limit=limit, request_options=request_options)
+        return _response.data
+
+    async def get_timeline(
+        self,
+        box_key: str,
+        *,
+        direction: typing.Optional[GetTimelineRequestDirection] = None,
+        filters: typing.Optional[str] = None,
+        next_page: typing.Optional[ComRewardlyMailfooBoxTimelineToken] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxTimeline:
+        """
+        Returns activity visible to the current user. Items are newest first by default. Replies and attachments are grouped under their parent. Use nextPage alone to continue a page with the same filters and order.
+
+        Parameters
+        ----------
+        box_key : str
+
+        direction : typing.Optional[GetTimelineRequestDirection]
+            Chronological order: Descending (default) or Ascending, case insensitive.
+
+        filters : typing.Optional[str]
+            JSON array of activity filters: CALL_LOGS, COMMENTS, FILES, EMAILS, HANGOUTS_CHAT, MEETING_NOTES, CALENDAR_EVENTS, NEWSFEED_BOX_CREATION_MOVE, NEWSFEED_BOX_EDIT, AGENT_RUNS. Omit for all supported activity; an empty array returns none.
+
+        next_page : typing.Optional[ComRewardlyMailfooBoxTimelineToken]
+            Opaque continuation token returned as nextPage. It preserves the original limit, direction, start, and filters. Send it without those other parameters.
+
+        limit : typing.Optional[int]
+            Number of items to return. Default: 100000
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxTimeline
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.get_timeline(
+                box_key="boxKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_timeline(
+            box_key,
+            direction=direction,
+            filters=filters,
+            next_page=next_page,
+            limit=limit,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def list_contact_boxes(
+        self,
+        contact_key: str,
+        *,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns accessible boxes linked to a contact. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+
+        Parameters
+        ----------
+        contact_key : str
+
+        cursor : typing.Optional[str]
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.list_contact_boxes(
+                contact_key="contactKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_contact_boxes(
+            contact_key, cursor=cursor, request_options=request_options
+        )
+        return _response.data
+
+    async def list_organization_boxes(
+        self,
+        organization_key: str,
+        *,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns accessible boxes linked to an organization. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+
+        Parameters
+        ----------
+        organization_key : str
+
+        cursor : typing.Optional[str]
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.list_organization_boxes(
+                organization_key="organizationKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_organization_boxes(
+            organization_key, cursor=cursor, request_options=request_options
+        )
+        return _response.data
+
+    async def list_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        assigned_to_key: typing.Optional[str] = None,
+        sort_by: typing.Optional[ListBoxesRequestSortBy] = None,
+        stage_key: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponseWithPaging:
+        """
+        Returns boxes the current user can read in a pipeline. Omit limit to return all matching boxes. Pagination is applied before permission filtering.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        assigned_to_key : typing.Optional[str]
+            Only return boxes assigned to this user. Assigned-only access always limits results to the current user.
+
+        sort_by : typing.Optional[ListBoxesRequestSortBy]
+            Sort order; defaults to creationTimestamp.
+
+        stage_key : typing.Optional[str]
+            Only return boxes in this stage.
+
+        limit : typing.Optional[int]
+            Number of items to return. Maximum: 1000
+
+        page : typing.Optional[int]
+            Zero-based page number
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponseWithPaging
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.list_boxes(
+                pipeline_key="pipelineKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_boxes(
+            pipeline_key,
+            assigned_to_key=assigned_to_key,
+            sort_by=sort_by,
+            stage_key=stage_key,
+            limit=limit,
+            page=page,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def create_box(
+        self,
+        pipeline_key: str,
+        *,
+        name: str,
+        override_validator: typing.Optional[bool] = None,
+        notes: typing.Optional[str] = OMIT,
+        stage_key: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
+        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
+        contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
+        organizations: typing.Optional[typing.Sequence[BoxOrganizationLinkBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Box:
+        """
+        Creates a box in the specified pipeline
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        name : str
+            Name of the new box. Must not be empty.
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        notes : typing.Optional[str]
+            Box notes. An empty string clears the notes.
+
+        stage_key : typing.Optional[str]
+            Stage key in the pipeline. Omit to keep the current or default stage.
+
+        fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
+            Custom field values keyed by field key. Null entries leave fields unchanged.
+
+        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
+            Users assigned to the box. An empty list removes all assignments.
+
+        linked_box_keys : typing.Optional[typing.Sequence[str]]
+            Linked boxes. An empty list removes all links.
+
+        follower_keys : typing.Optional[typing.Sequence[str]]
+            Users following the box. An empty list removes all followers.
+
+        contacts : typing.Optional[typing.Sequence[BoxContactLinkBody]]
+            Contacts linked to the box. An empty list removes all contacts.
+
+        organizations : typing.Optional[typing.Sequence[BoxOrganizationLinkBody]]
+            Organizations linked to the box. An empty list removes all organizations.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Box
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.create_box(
+                pipeline_key="pipelineKey",
+                name="name",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_box(
+            pipeline_key,
+            name=name,
+            override_validator=override_validator,
+            notes=notes,
+            stage_key=stage_key,
+            fields=fields,
+            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            linked_box_keys=linked_box_keys,
+            follower_keys=follower_keys,
+            contacts=contacts,
+            organizations=organizations,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def batch_delete_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[str],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OperationResponse:
+        """
+        Deletes the supplied boxes and their related records. Duplicate keys and missing boxes are ignored.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.batch_delete_boxes(
+                pipeline_key="pipelineKey",
+                request=["string"],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.batch_delete_boxes(
+            pipeline_key, request=request, request_options=request_options
+        )
+        return _response.data
+
+    async def batch_get_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[str],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponse:
+        """
+        Returns boxes for the supplied keys. Missing or inaccessible boxes are omitted. All boxes must belong to the pipeline in the URL
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.batch_get_boxes(
+                pipeline_key="pipelineKey",
+                request=["string"],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.batch_get_boxes(
+            pipeline_key, request=request, request_options=request_options
+        )
+        return _response.data
+
+    async def batch_update_boxes(
+        self,
+        pipeline_key: str,
+        *,
+        request: typing.Sequence[BoxBatchUpdateBody],
+        override_validator: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BoxListResponse:
+        """
+        Updates the supplied boxes in a pipeline. Every box must exist and be editable by the current user.
+
+        Parameters
+        ----------
+        pipeline_key : str
+
+        request : typing.Sequence[BoxBatchUpdateBody]
+
+        override_validator : typing.Optional[bool]
+            Override blocking box validation rules when the current user has permission.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BoxListResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak, BoxBatchUpdateBody
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.boxes.batch_update_boxes(
+                pipeline_key="pipelineKey",
+                request=[
+                    BoxBatchUpdateBody(
+                        box_key="boxKey",
+                    )
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.batch_update_boxes(
+            pipeline_key, request=request, override_validator=override_validator, request_options=request_options
         )
         return _response.data

@@ -46,34 +46,34 @@ class Team(UniversalBaseModel):
     """
 
     sharing_restricted_to_team: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="sharingRestrictedToTeam"),
         pydantic.Field(alias="sharingRestrictedToTeam", description="Whether sharing outside the team is restricted."),
-    ] = None
+    ]
     """
     Whether sharing outside the team is restricted.
     """
 
     automatically_approve_join_requests: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="automaticallyApproveJoinRequests"),
         pydantic.Field(
             alias="automaticallyApproveJoinRequests",
             description="Whether requests to join the team are approved automatically.",
         ),
-    ] = None
+    ]
     """
     Whether requests to join the team are approved automatically.
     """
 
     automatically_send_invoice_emails: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="automaticallySendInvoiceEmails"),
         pydantic.Field(
             alias="automaticallySendInvoiceEmails",
             description="Whether invoice emails are sent automatically for this team.",
         ),
-    ] = None
+    ]
     """
     Whether invoice emails are sent automatically for this team.
     """

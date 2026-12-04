@@ -9,6 +9,10 @@ from ..core.serialization import FieldMetadata
 
 
 class CommentMention(UniversalBaseModel):
+    """
+    A user mention within comment text.
+    """
+
     user_key: typing_extensions.Annotated[
         str, FieldMetadata(alias="userKey"), pydantic.Field(alias="userKey", description="Key for the mentioned user.")
     ]
@@ -16,12 +20,12 @@ class CommentMention(UniversalBaseModel):
     Key for the mentioned user.
     """
 
-    offset: typing.Optional[int] = pydantic.Field(default=None)
+    offset: int = pydantic.Field()
     """
     Zero-based character offset where the mention starts.
     """
 
-    length: typing.Optional[int] = pydantic.Field(default=None)
+    length: int = pydantic.Field()
     """
     Character length of the mention.
     """

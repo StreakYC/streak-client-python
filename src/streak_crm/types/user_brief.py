@@ -9,6 +9,10 @@ from ..core.serialization import FieldMetadata
 
 
 class UserBrief(UniversalBaseModel):
+    """
+    Basic identity and profile details for a user.
+    """
+
     user_key: typing_extensions.Annotated[
         str, FieldMetadata(alias="userKey"), pydantic.Field(alias="userKey", description="Key for this user.")
     ]

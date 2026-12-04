@@ -10,8 +10,13 @@ from ..core.jsonable_encoder import encode_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
+from ..types.colored_icon_body import ColoredIconBody
+from ..types.list_indicator import ListIndicator
+from ..types.notification_channel import NotificationChannel
 from ..types.user import User
-from ..types.user_list_response import UserListResponse
+from ..types.user_list_response_with_paging import UserListResponseWithPaging
+from ..types.user_settings import UserSettings
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -107,6 +112,7 @@ class RawUsersClient:
         timezone_id: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
         customer_specified_invoice_data: typing.Optional[str] = OMIT,
@@ -127,6 +133,9 @@ class RawUsersClient:
 
         last_name : typing.Optional[str]
             Family name for the user.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for agent users.
 
         automatically_send_invoice_emails : typing.Optional[bool]
             Whether invoice emails should be sent automatically.
@@ -152,6 +161,9 @@ class RawUsersClient:
                 "timezoneId": timezone_id,
                 "firstName": first_name,
                 "lastName": last_name,
+                "avatarIcon": convert_and_respect_annotation_metadata(
+                    object_=avatar_icon, annotation=typing.Optional[ColoredIconBody], direction="write"
+                ),
                 "automaticallySendInvoiceEmails": automatically_send_invoice_emails,
                 "emailsToSendInvoiceTo": emails_to_send_invoice_to,
                 "customerSpecifiedInvoiceData": customer_specified_invoice_data,
@@ -183,7 +195,7 @@ class RawUsersClient:
 
     def get_users_on_team(
         self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[UserListResponse]:
+    ) -> HttpResponse[UserListResponseWithPaging]:
         """
         Returns all the users on a single team including archived users, payer only users, agents, owners and regular members.
 
@@ -196,7 +208,7 @@ class RawUsersClient:
 
         Returns
         -------
-        HttpResponse[UserListResponse]
+        HttpResponse[UserListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -207,9 +219,207 @@ class RawUsersClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    UserListResponse,
+                    UserListResponseWithPaging,
                     parse_obj_as(
-                        type_=UserListResponse,  # type: ignore
+                        type_=UserListResponseWithPaging,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_user_settings(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[UserSettings]:
+        """
+        Returns the authenticated user's settings.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UserSettings]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2/users/me/settings",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UserSettings,
+                    parse_obj_as(
+                        type_=UserSettings,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update_user_settings(
+        self,
+        *,
+        streak_it: typing.Optional[bool] = OMIT,
+        list_indicator_type: typing.Optional[typing.Sequence[ListIndicator]] = OMIT,
+        pixel_tracking_default_on: typing.Optional[bool] = OMIT,
+        snippet_auto_complete: typing.Optional[bool] = OMIT,
+        pipeline_shared: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box: typing.Optional[bool] = OMIT,
+        followed_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_me: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_self: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box: typing.Optional[bool] = OMIT,
+        any_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        new_box: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks_completed: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        meetings: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        import_job_status: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_read: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_click: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UserSettings]:
+        """
+        Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+
+        Parameters
+        ----------
+        streak_it : typing.Optional[bool]
+            Show the Add To Box button on Gmail thread rows.
+
+        list_indicator_type : typing.Optional[typing.Sequence[ListIndicator]]
+            Information shown in the box indicator on Gmail thread rows.
+
+        pixel_tracking_default_on : typing.Optional[bool]
+            Turn on email tracking by default for new emails.
+
+        snippet_auto_complete : typing.Optional[bool]
+            Autocomplete snippets in compose.
+
+        pipeline_shared : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline is shared with the user.
+
+        followed_box : typing.Optional[bool]
+            Notify about changes to boxes the user follows or is assigned to. When false, all followedBox* notifications are off.
+
+        followed_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a followed box changes stage. Ignored while followedBox is false.
+
+        followed_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on followed boxes. Ignored while followedBox is false.
+
+        followed_assigned_to_me : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a box or task is assigned to the user. Ignored while followedBox is false.
+
+        followed_assigned_to_self : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when the user assigns a box or task to themselves. Ignored while followedBox is false.
+
+        followed_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on followed boxes. Ignored while followedBox is false.
+
+        any_box : typing.Optional[bool]
+            Notify about changes to all other boxes the user can access. When false, all anyBox* notifications are off.
+
+        any_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when any box changes stage. Ignored while anyBox is false.
+
+        any_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on any box. Ignored while anyBox is false.
+
+        any_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on any box. Ignored while anyBox is false.
+
+        new_box : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a new box is created.
+
+        tasks : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when tasks are due.
+
+        tasks_completed : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when others complete tasks the user created.
+
+        meetings : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new call logs and meeting notes.
+
+        import_job_status : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline import completes.
+
+        first_tracked_thread_read : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is read.
+
+        first_tracked_thread_click : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is clicked.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UserSettings]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2/users/me/settings",
+            method="POST",
+            json={
+                "streakIt": streak_it,
+                "listIndicatorType": list_indicator_type,
+                "pixelTrackingDefaultOn": pixel_tracking_default_on,
+                "snippetAutoComplete": snippet_auto_complete,
+                "pipelineShared": pipeline_shared,
+                "followedBox": followed_box,
+                "followedBoxStageChange": followed_box_stage_change,
+                "followedBoxNewComment": followed_box_new_comment,
+                "followedAssignedToMe": followed_assigned_to_me,
+                "followedAssignedToSelf": followed_assigned_to_self,
+                "followedBoxDataChange": followed_box_data_change,
+                "anyBox": any_box,
+                "anyBoxStageChange": any_box_stage_change,
+                "anyBoxNewComment": any_box_new_comment,
+                "anyBoxDataChange": any_box_data_change,
+                "newBox": new_box,
+                "tasks": tasks,
+                "tasksCompleted": tasks_completed,
+                "meetings": meetings,
+                "importJobStatus": import_job_status,
+                "firstTrackedThreadRead": first_tracked_thread_read,
+                "firstTrackedThreadClick": first_tracked_thread_click,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UserSettings,
+                    parse_obj_as(
+                        type_=UserSettings,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -317,6 +527,7 @@ class AsyncRawUsersClient:
         timezone_id: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
         customer_specified_invoice_data: typing.Optional[str] = OMIT,
@@ -337,6 +548,9 @@ class AsyncRawUsersClient:
 
         last_name : typing.Optional[str]
             Family name for the user.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for agent users.
 
         automatically_send_invoice_emails : typing.Optional[bool]
             Whether invoice emails should be sent automatically.
@@ -362,6 +576,9 @@ class AsyncRawUsersClient:
                 "timezoneId": timezone_id,
                 "firstName": first_name,
                 "lastName": last_name,
+                "avatarIcon": convert_and_respect_annotation_metadata(
+                    object_=avatar_icon, annotation=typing.Optional[ColoredIconBody], direction="write"
+                ),
                 "automaticallySendInvoiceEmails": automatically_send_invoice_emails,
                 "emailsToSendInvoiceTo": emails_to_send_invoice_to,
                 "customerSpecifiedInvoiceData": customer_specified_invoice_data,
@@ -393,7 +610,7 @@ class AsyncRawUsersClient:
 
     async def get_users_on_team(
         self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[UserListResponse]:
+    ) -> AsyncHttpResponse[UserListResponseWithPaging]:
         """
         Returns all the users on a single team including archived users, payer only users, agents, owners and regular members.
 
@@ -406,7 +623,7 @@ class AsyncRawUsersClient:
 
         Returns
         -------
-        AsyncHttpResponse[UserListResponse]
+        AsyncHttpResponse[UserListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -417,9 +634,207 @@ class AsyncRawUsersClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    UserListResponse,
+                    UserListResponseWithPaging,
                     parse_obj_as(
-                        type_=UserListResponse,  # type: ignore
+                        type_=UserListResponseWithPaging,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_user_settings(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[UserSettings]:
+        """
+        Returns the authenticated user's settings.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UserSettings]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2/users/me/settings",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UserSettings,
+                    parse_obj_as(
+                        type_=UserSettings,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_user_settings(
+        self,
+        *,
+        streak_it: typing.Optional[bool] = OMIT,
+        list_indicator_type: typing.Optional[typing.Sequence[ListIndicator]] = OMIT,
+        pixel_tracking_default_on: typing.Optional[bool] = OMIT,
+        snippet_auto_complete: typing.Optional[bool] = OMIT,
+        pipeline_shared: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box: typing.Optional[bool] = OMIT,
+        followed_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_me: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_self: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box: typing.Optional[bool] = OMIT,
+        any_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        new_box: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks_completed: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        meetings: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        import_job_status: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_read: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_click: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UserSettings]:
+        """
+        Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+
+        Parameters
+        ----------
+        streak_it : typing.Optional[bool]
+            Show the Add To Box button on Gmail thread rows.
+
+        list_indicator_type : typing.Optional[typing.Sequence[ListIndicator]]
+            Information shown in the box indicator on Gmail thread rows.
+
+        pixel_tracking_default_on : typing.Optional[bool]
+            Turn on email tracking by default for new emails.
+
+        snippet_auto_complete : typing.Optional[bool]
+            Autocomplete snippets in compose.
+
+        pipeline_shared : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline is shared with the user.
+
+        followed_box : typing.Optional[bool]
+            Notify about changes to boxes the user follows or is assigned to. When false, all followedBox* notifications are off.
+
+        followed_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a followed box changes stage. Ignored while followedBox is false.
+
+        followed_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on followed boxes. Ignored while followedBox is false.
+
+        followed_assigned_to_me : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a box or task is assigned to the user. Ignored while followedBox is false.
+
+        followed_assigned_to_self : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when the user assigns a box or task to themselves. Ignored while followedBox is false.
+
+        followed_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on followed boxes. Ignored while followedBox is false.
+
+        any_box : typing.Optional[bool]
+            Notify about changes to all other boxes the user can access. When false, all anyBox* notifications are off.
+
+        any_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when any box changes stage. Ignored while anyBox is false.
+
+        any_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on any box. Ignored while anyBox is false.
+
+        any_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on any box. Ignored while anyBox is false.
+
+        new_box : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a new box is created.
+
+        tasks : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when tasks are due.
+
+        tasks_completed : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when others complete tasks the user created.
+
+        meetings : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new call logs and meeting notes.
+
+        import_job_status : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline import completes.
+
+        first_tracked_thread_read : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is read.
+
+        first_tracked_thread_click : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is clicked.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UserSettings]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2/users/me/settings",
+            method="POST",
+            json={
+                "streakIt": streak_it,
+                "listIndicatorType": list_indicator_type,
+                "pixelTrackingDefaultOn": pixel_tracking_default_on,
+                "snippetAutoComplete": snippet_auto_complete,
+                "pipelineShared": pipeline_shared,
+                "followedBox": followed_box,
+                "followedBoxStageChange": followed_box_stage_change,
+                "followedBoxNewComment": followed_box_new_comment,
+                "followedAssignedToMe": followed_assigned_to_me,
+                "followedAssignedToSelf": followed_assigned_to_self,
+                "followedBoxDataChange": followed_box_data_change,
+                "anyBox": any_box,
+                "anyBoxStageChange": any_box_stage_change,
+                "anyBoxNewComment": any_box_new_comment,
+                "anyBoxDataChange": any_box_data_change,
+                "newBox": new_box,
+                "tasks": tasks,
+                "tasksCompleted": tasks_completed,
+                "meetings": meetings,
+                "importJobStatus": import_job_status,
+                "firstTrackedThreadRead": first_tracked_thread_read,
+                "firstTrackedThreadClick": first_tracked_thread_click,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UserSettings,
+                    parse_obj_as(
+                        type_=UserSettings,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

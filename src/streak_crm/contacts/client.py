@@ -8,8 +8,13 @@ from ..types.contact import Contact
 from ..types.contact_key_batch import ContactKeyBatch
 from ..types.contact_link_input import ContactLinkInput
 from ..types.contact_page import ContactPage
+from ..types.field_type import FieldType
 from ..types.operation_response import OperationResponse
 from ..types.organization_link_input import OrganizationLinkInput
+from ..types.team_dropdown_settings_update import TeamDropdownSettingsUpdate
+from ..types.team_field import TeamField
+from ..types.team_field_definitions import TeamFieldDefinitions
+from ..types.team_tag_settings_update import TeamTagSettingsUpdate
 from .raw_client import AsyncRawContactsClient, RawContactsClient
 
 # this is used as the default value for optional parameters
@@ -267,7 +272,7 @@ class ContactsClient:
             Include contacts last saved at or after this epoch-seconds timestamp.
 
         cursor : typing.Optional[str]
-            Cursor returned by the previous response. Omit or leave blank to start from the beginning.
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
 
         limit : typing.Optional[int]
             Maximum number of results to return. Defaults to 100. Values above 1000 are capped.
@@ -403,6 +408,293 @@ class ContactsClient:
             instagram_handle=instagram_handle,
             photo_url=photo_url,
             request_options=request_options,
+        )
+        return _response.data
+
+    def list_contact_fields(
+        self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TeamFieldDefinitions:
+        """
+        Returns the team's custom contact field definitions, indexed by field key.
+
+        Parameters
+        ----------
+        team_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamFieldDefinitions
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.list_contact_fields(
+            team_key="teamKey",
+        )
+        """
+        _response = self._raw_client.list_contact_fields(team_key, request_options=request_options)
+        return _response.data
+
+    def create_contact_field(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        type: FieldType,
+        default_value: typing.Optional[str] = OMIT,
+        dropdown_settings: typing.Optional[TeamDropdownSettingsUpdate] = OMIT,
+        tag_settings: typing.Optional[TeamTagSettingsUpdate] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TeamField:
+        """
+        Creates a custom contact field for a team and assigns its field key.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name for the field. Leading and trailing spaces are removed.
+
+        type : FieldType
+            Data type stored by the field.
+
+        default_value : typing.Optional[str]
+            Default text for the field. Omit to leave the field without a default.
+
+        dropdown_settings : typing.Optional[TeamDropdownSettingsUpdate]
+            Complete dropdown option list, when applicable.
+
+        tag_settings : typing.Optional[TeamTagSettingsUpdate]
+            Complete tag list, when applicable.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.create_contact_field(
+            team_key="teamKey",
+            name="name",
+            type="TEXT_INPUT",
+        )
+        """
+        _response = self._raw_client.create_contact_field(
+            team_key,
+            name=name,
+            type=type,
+            default_value=default_value,
+            dropdown_settings=dropdown_settings,
+            tag_settings=tag_settings,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_contact_field(
+        self, team_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TeamField:
+        """
+        Returns one custom contact field definition for a team.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.get_contact_field(
+            team_key="teamKey",
+            field_key="fieldKey",
+        )
+        """
+        _response = self._raw_client.get_contact_field(team_key, field_key, request_options=request_options)
+        return _response.data
+
+    def update_contact_field(
+        self,
+        team_key: str,
+        field_key: str,
+        *,
+        name: str,
+        type: FieldType,
+        default_value: typing.Optional[str] = OMIT,
+        dropdown_settings: typing.Optional[TeamDropdownSettingsUpdate] = OMIT,
+        tag_settings: typing.Optional[TeamTagSettingsUpdate] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TeamField:
+        """
+        Replaces a custom contact field definition. Omitted optional properties are cleared.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        name : str
+            Display name for the field. Leading and trailing spaces are removed.
+
+        type : FieldType
+            Data type stored by the field.
+
+        default_value : typing.Optional[str]
+            Default text for the field. Omit to leave the field without a default.
+
+        dropdown_settings : typing.Optional[TeamDropdownSettingsUpdate]
+            Complete dropdown option list, when applicable.
+
+        tag_settings : typing.Optional[TeamTagSettingsUpdate]
+            Complete tag list, when applicable.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.update_contact_field(
+            team_key="teamKey",
+            field_key="fieldKey",
+            name="name",
+            type="TEXT_INPUT",
+        )
+        """
+        _response = self._raw_client.update_contact_field(
+            team_key,
+            field_key,
+            name=name,
+            type=type,
+            default_value=default_value,
+            dropdown_settings=dropdown_settings,
+            tag_settings=tag_settings,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_contact_field(
+        self, team_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> OperationResponse:
+        """
+        Deletes a custom contact field definition and schedules its stored values for removal.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.delete_contact_field(
+            team_key="teamKey",
+            field_key="fieldKey",
+        )
+        """
+        _response = self._raw_client.delete_contact_field(team_key, field_key, request_options=request_options)
+        return _response.data
+
+    def update_contact_field_value(
+        self,
+        team_key: str,
+        contact_key: str,
+        field_key: str,
+        *,
+        value: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OperationResponse:
+        """
+        Sets one custom text field value on a contact. An empty string clears its text.
+
+        Parameters
+        ----------
+        team_key : str
+
+        contact_key : str
+
+        field_key : str
+
+        value : str
+            Text to store. Use an empty string to clear the text.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.contacts.update_contact_field_value(
+            team_key="teamKey",
+            contact_key="contactKey",
+            field_key="fieldKey",
+            value="value",
+        )
+        """
+        _response = self._raw_client.update_contact_field_value(
+            team_key, contact_key, field_key, value=value, request_options=request_options
         )
         return _response.data
 
@@ -692,7 +984,7 @@ class AsyncContactsClient:
             Include contacts last saved at or after this epoch-seconds timestamp.
 
         cursor : typing.Optional[str]
-            Cursor returned by the previous response. Omit or leave blank to start from the beginning.
+            Cursor returned by the previous response. Omit or leave empty to start from the beginning.
 
         limit : typing.Optional[int]
             Maximum number of results to return. Defaults to 100. Values above 1000 are capped.
@@ -844,5 +1136,340 @@ class AsyncContactsClient:
             instagram_handle=instagram_handle,
             photo_url=photo_url,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def list_contact_fields(
+        self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TeamFieldDefinitions:
+        """
+        Returns the team's custom contact field definitions, indexed by field key.
+
+        Parameters
+        ----------
+        team_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamFieldDefinitions
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.list_contact_fields(
+                team_key="teamKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_contact_fields(team_key, request_options=request_options)
+        return _response.data
+
+    async def create_contact_field(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        type: FieldType,
+        default_value: typing.Optional[str] = OMIT,
+        dropdown_settings: typing.Optional[TeamDropdownSettingsUpdate] = OMIT,
+        tag_settings: typing.Optional[TeamTagSettingsUpdate] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TeamField:
+        """
+        Creates a custom contact field for a team and assigns its field key.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name for the field. Leading and trailing spaces are removed.
+
+        type : FieldType
+            Data type stored by the field.
+
+        default_value : typing.Optional[str]
+            Default text for the field. Omit to leave the field without a default.
+
+        dropdown_settings : typing.Optional[TeamDropdownSettingsUpdate]
+            Complete dropdown option list, when applicable.
+
+        tag_settings : typing.Optional[TeamTagSettingsUpdate]
+            Complete tag list, when applicable.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.create_contact_field(
+                team_key="teamKey",
+                name="name",
+                type="TEXT_INPUT",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_contact_field(
+            team_key,
+            name=name,
+            type=type,
+            default_value=default_value,
+            dropdown_settings=dropdown_settings,
+            tag_settings=tag_settings,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_contact_field(
+        self, team_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TeamField:
+        """
+        Returns one custom contact field definition for a team.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.get_contact_field(
+                team_key="teamKey",
+                field_key="fieldKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_contact_field(team_key, field_key, request_options=request_options)
+        return _response.data
+
+    async def update_contact_field(
+        self,
+        team_key: str,
+        field_key: str,
+        *,
+        name: str,
+        type: FieldType,
+        default_value: typing.Optional[str] = OMIT,
+        dropdown_settings: typing.Optional[TeamDropdownSettingsUpdate] = OMIT,
+        tag_settings: typing.Optional[TeamTagSettingsUpdate] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TeamField:
+        """
+        Replaces a custom contact field definition. Omitted optional properties are cleared.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        name : str
+            Display name for the field. Leading and trailing spaces are removed.
+
+        type : FieldType
+            Data type stored by the field.
+
+        default_value : typing.Optional[str]
+            Default text for the field. Omit to leave the field without a default.
+
+        dropdown_settings : typing.Optional[TeamDropdownSettingsUpdate]
+            Complete dropdown option list, when applicable.
+
+        tag_settings : typing.Optional[TeamTagSettingsUpdate]
+            Complete tag list, when applicable.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TeamField
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.update_contact_field(
+                team_key="teamKey",
+                field_key="fieldKey",
+                name="name",
+                type="TEXT_INPUT",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_contact_field(
+            team_key,
+            field_key,
+            name=name,
+            type=type,
+            default_value=default_value,
+            dropdown_settings=dropdown_settings,
+            tag_settings=tag_settings,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_contact_field(
+        self, team_key: str, field_key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> OperationResponse:
+        """
+        Deletes a custom contact field definition and schedules its stored values for removal.
+
+        Parameters
+        ----------
+        team_key : str
+
+        field_key : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.delete_contact_field(
+                team_key="teamKey",
+                field_key="fieldKey",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_contact_field(team_key, field_key, request_options=request_options)
+        return _response.data
+
+    async def update_contact_field_value(
+        self,
+        team_key: str,
+        contact_key: str,
+        field_key: str,
+        *,
+        value: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OperationResponse:
+        """
+        Sets one custom text field value on a contact. An empty string clears its text.
+
+        Parameters
+        ----------
+        team_key : str
+
+        contact_key : str
+
+        field_key : str
+
+        value : str
+            Text to store. Use an empty string to clear the text.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OperationResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.contacts.update_contact_field_value(
+                team_key="teamKey",
+                contact_key="contactKey",
+                field_key="fieldKey",
+                value="value",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_contact_field_value(
+            team_key, contact_key, field_key, value=value, request_options=request_options
         )
         return _response.data

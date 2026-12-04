@@ -6,28 +6,25 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .user import User
 
 
-class UserListResponse(UniversalBaseModel):
+class ThreadSenderTimestamp(UniversalBaseModel):
     """
-    A wrapper for a list of User(s) that supports paging when available.
+    A sender and message send time.
     """
 
-    has_next_page: typing_extensions.Annotated[
-        typing.Optional[bool],
-        FieldMetadata(alias="hasNextPage"),
-        pydantic.Field(
-            alias="hasNextPage", description="Whether there are more User(s) available after this response."
-        ),
+    email: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Normalized sender email address.
+    """
+
+    send_timestamp: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="sendTimestamp"),
+        pydantic.Field(alias="sendTimestamp", description="Message send time in epoch milliseconds."),
     ] = None
     """
-    Whether there are more User(s) available after this response.
-    """
-
-    results: typing.List[User] = pydantic.Field()
-    """
-    The User(s) returned by this response.
+    Message send time in epoch milliseconds.
     """
 
     if IS_PYDANTIC_V2:

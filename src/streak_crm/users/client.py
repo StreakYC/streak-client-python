@@ -4,8 +4,12 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.colored_icon_body import ColoredIconBody
+from ..types.list_indicator import ListIndicator
+from ..types.notification_channel import NotificationChannel
 from ..types.user import User
-from ..types.user_list_response import UserListResponse
+from ..types.user_list_response_with_paging import UserListResponseWithPaging
+from ..types.user_settings import UserSettings
 from .raw_client import AsyncRawUsersClient, RawUsersClient
 
 # this is used as the default value for optional parameters
@@ -90,6 +94,7 @@ class UsersClient:
         timezone_id: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
         customer_specified_invoice_data: typing.Optional[str] = OMIT,
@@ -110,6 +115,9 @@ class UsersClient:
 
         last_name : typing.Optional[str]
             Family name for the user.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for agent users.
 
         automatically_send_invoice_emails : typing.Optional[bool]
             Whether invoice emails should be sent automatically.
@@ -144,6 +152,7 @@ class UsersClient:
             timezone_id=timezone_id,
             first_name=first_name,
             last_name=last_name,
+            avatar_icon=avatar_icon,
             automatically_send_invoice_emails=automatically_send_invoice_emails,
             emails_to_send_invoice_to=emails_to_send_invoice_to,
             customer_specified_invoice_data=customer_specified_invoice_data,
@@ -153,7 +162,7 @@ class UsersClient:
 
     def get_users_on_team(
         self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> UserListResponse:
+    ) -> UserListResponseWithPaging:
         """
         Returns all the users on a single team including archived users, payer only users, agents, owners and regular members.
 
@@ -166,7 +175,7 @@ class UsersClient:
 
         Returns
         -------
-        UserListResponse
+        UserListResponseWithPaging
             OK
 
         Examples
@@ -181,6 +190,174 @@ class UsersClient:
         )
         """
         _response = self._raw_client.get_users_on_team(team_key, request_options=request_options)
+        return _response.data
+
+    def get_user_settings(self, *, request_options: typing.Optional[RequestOptions] = None) -> UserSettings:
+        """
+        Returns the authenticated user's settings.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UserSettings
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.users.get_user_settings()
+        """
+        _response = self._raw_client.get_user_settings(request_options=request_options)
+        return _response.data
+
+    def update_user_settings(
+        self,
+        *,
+        streak_it: typing.Optional[bool] = OMIT,
+        list_indicator_type: typing.Optional[typing.Sequence[ListIndicator]] = OMIT,
+        pixel_tracking_default_on: typing.Optional[bool] = OMIT,
+        snippet_auto_complete: typing.Optional[bool] = OMIT,
+        pipeline_shared: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box: typing.Optional[bool] = OMIT,
+        followed_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_me: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_self: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box: typing.Optional[bool] = OMIT,
+        any_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        new_box: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks_completed: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        meetings: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        import_job_status: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_read: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_click: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UserSettings:
+        """
+        Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+
+        Parameters
+        ----------
+        streak_it : typing.Optional[bool]
+            Show the Add To Box button on Gmail thread rows.
+
+        list_indicator_type : typing.Optional[typing.Sequence[ListIndicator]]
+            Information shown in the box indicator on Gmail thread rows.
+
+        pixel_tracking_default_on : typing.Optional[bool]
+            Turn on email tracking by default for new emails.
+
+        snippet_auto_complete : typing.Optional[bool]
+            Autocomplete snippets in compose.
+
+        pipeline_shared : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline is shared with the user.
+
+        followed_box : typing.Optional[bool]
+            Notify about changes to boxes the user follows or is assigned to. When false, all followedBox* notifications are off.
+
+        followed_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a followed box changes stage. Ignored while followedBox is false.
+
+        followed_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on followed boxes. Ignored while followedBox is false.
+
+        followed_assigned_to_me : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a box or task is assigned to the user. Ignored while followedBox is false.
+
+        followed_assigned_to_self : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when the user assigns a box or task to themselves. Ignored while followedBox is false.
+
+        followed_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on followed boxes. Ignored while followedBox is false.
+
+        any_box : typing.Optional[bool]
+            Notify about changes to all other boxes the user can access. When false, all anyBox* notifications are off.
+
+        any_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when any box changes stage. Ignored while anyBox is false.
+
+        any_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on any box. Ignored while anyBox is false.
+
+        any_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on any box. Ignored while anyBox is false.
+
+        new_box : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a new box is created.
+
+        tasks : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when tasks are due.
+
+        tasks_completed : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when others complete tasks the user created.
+
+        meetings : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new call logs and meeting notes.
+
+        import_job_status : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline import completes.
+
+        first_tracked_thread_read : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is read.
+
+        first_tracked_thread_click : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is clicked.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UserSettings
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.users.update_user_settings()
+        """
+        _response = self._raw_client.update_user_settings(
+            streak_it=streak_it,
+            list_indicator_type=list_indicator_type,
+            pixel_tracking_default_on=pixel_tracking_default_on,
+            snippet_auto_complete=snippet_auto_complete,
+            pipeline_shared=pipeline_shared,
+            followed_box=followed_box,
+            followed_box_stage_change=followed_box_stage_change,
+            followed_box_new_comment=followed_box_new_comment,
+            followed_assigned_to_me=followed_assigned_to_me,
+            followed_assigned_to_self=followed_assigned_to_self,
+            followed_box_data_change=followed_box_data_change,
+            any_box=any_box,
+            any_box_stage_change=any_box_stage_change,
+            any_box_new_comment=any_box_new_comment,
+            any_box_data_change=any_box_data_change,
+            new_box=new_box,
+            tasks=tasks,
+            tasks_completed=tasks_completed,
+            meetings=meetings,
+            import_job_status=import_job_status,
+            first_tracked_thread_read=first_tracked_thread_read,
+            first_tracked_thread_click=first_tracked_thread_click,
+            request_options=request_options,
+        )
         return _response.data
 
 
@@ -278,6 +455,7 @@ class AsyncUsersClient:
         timezone_id: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
         customer_specified_invoice_data: typing.Optional[str] = OMIT,
@@ -298,6 +476,9 @@ class AsyncUsersClient:
 
         last_name : typing.Optional[str]
             Family name for the user.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for agent users.
 
         automatically_send_invoice_emails : typing.Optional[bool]
             Whether invoice emails should be sent automatically.
@@ -340,6 +521,7 @@ class AsyncUsersClient:
             timezone_id=timezone_id,
             first_name=first_name,
             last_name=last_name,
+            avatar_icon=avatar_icon,
             automatically_send_invoice_emails=automatically_send_invoice_emails,
             emails_to_send_invoice_to=emails_to_send_invoice_to,
             customer_specified_invoice_data=customer_specified_invoice_data,
@@ -349,7 +531,7 @@ class AsyncUsersClient:
 
     async def get_users_on_team(
         self, team_key: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> UserListResponse:
+    ) -> UserListResponseWithPaging:
         """
         Returns all the users on a single team including archived users, payer only users, agents, owners and regular members.
 
@@ -362,7 +544,7 @@ class AsyncUsersClient:
 
         Returns
         -------
-        UserListResponse
+        UserListResponseWithPaging
             OK
 
         Examples
@@ -385,4 +567,188 @@ class AsyncUsersClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_users_on_team(team_key, request_options=request_options)
+        return _response.data
+
+    async def get_user_settings(self, *, request_options: typing.Optional[RequestOptions] = None) -> UserSettings:
+        """
+        Returns the authenticated user's settings.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UserSettings
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.get_user_settings()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_user_settings(request_options=request_options)
+        return _response.data
+
+    async def update_user_settings(
+        self,
+        *,
+        streak_it: typing.Optional[bool] = OMIT,
+        list_indicator_type: typing.Optional[typing.Sequence[ListIndicator]] = OMIT,
+        pixel_tracking_default_on: typing.Optional[bool] = OMIT,
+        snippet_auto_complete: typing.Optional[bool] = OMIT,
+        pipeline_shared: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box: typing.Optional[bool] = OMIT,
+        followed_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_me: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_assigned_to_self: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        followed_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box: typing.Optional[bool] = OMIT,
+        any_box_stage_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_new_comment: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        any_box_data_change: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        new_box: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        tasks_completed: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        meetings: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        import_job_status: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_read: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        first_tracked_thread_click: typing.Optional[typing.Sequence[NotificationChannel]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UserSettings:
+        """
+        Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+
+        Parameters
+        ----------
+        streak_it : typing.Optional[bool]
+            Show the Add To Box button on Gmail thread rows.
+
+        list_indicator_type : typing.Optional[typing.Sequence[ListIndicator]]
+            Information shown in the box indicator on Gmail thread rows.
+
+        pixel_tracking_default_on : typing.Optional[bool]
+            Turn on email tracking by default for new emails.
+
+        snippet_auto_complete : typing.Optional[bool]
+            Autocomplete snippets in compose.
+
+        pipeline_shared : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline is shared with the user.
+
+        followed_box : typing.Optional[bool]
+            Notify about changes to boxes the user follows or is assigned to. When false, all followedBox* notifications are off.
+
+        followed_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a followed box changes stage. Ignored while followedBox is false.
+
+        followed_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on followed boxes. Ignored while followedBox is false.
+
+        followed_assigned_to_me : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a box or task is assigned to the user. Ignored while followedBox is false.
+
+        followed_assigned_to_self : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when the user assigns a box or task to themselves. Ignored while followedBox is false.
+
+        followed_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on followed boxes. Ignored while followedBox is false.
+
+        any_box : typing.Optional[bool]
+            Notify about changes to all other boxes the user can access. When false, all anyBox* notifications are off.
+
+        any_box_stage_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when any box changes stage. Ignored while anyBox is false.
+
+        any_box_new_comment : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new comments on any box. Ignored while anyBox is false.
+
+        any_box_data_change : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about data changes on any box. Ignored while anyBox is false.
+
+        new_box : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a new box is created.
+
+        tasks : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when tasks are due.
+
+        tasks_completed : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when others complete tasks the user created.
+
+        meetings : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify about new call logs and meeting notes.
+
+        import_job_status : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify when a pipeline import completes.
+
+        first_tracked_thread_read : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is read.
+
+        first_tracked_thread_click : typing.Optional[typing.Sequence[NotificationChannel]]
+            Notify the first time a tracked email is clicked.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UserSettings
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.update_user_settings()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_user_settings(
+            streak_it=streak_it,
+            list_indicator_type=list_indicator_type,
+            pixel_tracking_default_on=pixel_tracking_default_on,
+            snippet_auto_complete=snippet_auto_complete,
+            pipeline_shared=pipeline_shared,
+            followed_box=followed_box,
+            followed_box_stage_change=followed_box_stage_change,
+            followed_box_new_comment=followed_box_new_comment,
+            followed_assigned_to_me=followed_assigned_to_me,
+            followed_assigned_to_self=followed_assigned_to_self,
+            followed_box_data_change=followed_box_data_change,
+            any_box=any_box,
+            any_box_stage_change=any_box_stage_change,
+            any_box_new_comment=any_box_new_comment,
+            any_box_data_change=any_box_data_change,
+            new_box=new_box,
+            tasks=tasks,
+            tasks_completed=tasks_completed,
+            meetings=meetings,
+            import_job_status=import_job_status,
+            first_tracked_thread_read=first_tracked_thread_read,
+            first_tracked_thread_click=first_tracked_thread_click,
+            request_options=request_options,
+        )
         return _response.data

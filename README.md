@@ -1,6 +1,6 @@
 # Streak Python Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FStreakYC%2Fstreak-client-python)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Streak492862%2FPython)
 [![pypi](https://img.shields.io/pypi/v/streak_crm)](https://pypi.python.org/pypi/streak_crm)
 
 The Streak Python library provides convenient access to the Streak APIs from Python.
@@ -27,7 +27,7 @@ pip install streak_crm
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/StreakYC/streak-client-python/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
@@ -40,9 +40,8 @@ client = Streak(
     token="<token>",
 )
 
-client.pipelines.update_field(
-    pipeline_key="pipelineKey",
-    field_key="fieldKey",
+client.boxes.update_box(
+    box_key="boxKey",
 )
 ```
 
@@ -61,9 +60,8 @@ client = AsyncStreak(
 
 
 async def main() -> None:
-    await client.pipelines.update_field(
-        pipeline_key="pipelineKey",
-        field_key="fieldKey",
+    await client.boxes.update_box(
+        box_key="boxKey",
     )
 
 
@@ -79,7 +77,7 @@ will be thrown.
 from streak_crm.core.api_error import ApiError
 
 try:
-    client.pipelines.update_field(...)
+    client.boxes.update_box(...)
 except ApiError as e:
     print(e.status_code)
     print(e.body)
@@ -96,7 +94,7 @@ The `.with_raw_response` property returns a "raw" client that can be used to acc
 from streak_crm import Streak
 
 client = Streak(...)
-response = client.pipelines.with_raw_response.update_field(...)
+response = client.boxes.with_raw_response.update_box(...)
 print(response.headers)  # access the response headers
 print(response.status_code)  # access the response status code
 print(response.data)  # access the underlying object
@@ -127,7 +125,7 @@ Which status codes are retried depends on the `retryStatusCodes` generator confi
 Use the `max_retries` request option to configure this behavior.
 
 ```python
-client.pipelines.update_field(..., request_options={
+client.boxes.update_box(..., request_options={
     "max_retries": 1
 })
 ```
@@ -142,7 +140,7 @@ from streak_crm import Streak
 client = Streak(..., timeout=20.0)
 
 # Override timeout for a specific method
-client.pipelines.update_field(..., request_options={
+client.boxes.update_box(..., request_options={
     "timeout": 1
 })
 ```

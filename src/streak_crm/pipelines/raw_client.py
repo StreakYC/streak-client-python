@@ -19,7 +19,7 @@ from ..types.pipeline_field_ai_settings_update import PipelineFieldAiSettingsUpd
 from ..types.pipeline_field_create import PipelineFieldCreate
 from ..types.pipeline_field_dropdown_settings_update import PipelineFieldDropdownSettingsUpdate
 from ..types.pipeline_field_tag_settings_update import PipelineFieldTagSettingsUpdate
-from ..types.pipeline_list_response import PipelineListResponse
+from ..types.pipeline_list_response_with_paging import PipelineListResponseWithPaging
 from ..types.pipeline_permission_set_input import PipelinePermissionSetInput
 from ..types.pipeline_sharing_entry_input import PipelineSharingEntryInput
 from pydantic import ValidationError
@@ -263,7 +263,7 @@ class RawPipelinesClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[PipelineListResponse]:
+    ) -> HttpResponse[PipelineListResponseWithPaging]:
         """
         Lists pipelines accessible to the current user.
 
@@ -282,7 +282,7 @@ class RawPipelinesClient:
 
         Returns
         -------
-        HttpResponse[PipelineListResponse]
+        HttpResponse[PipelineListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -298,9 +298,9 @@ class RawPipelinesClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    PipelineListResponse,
+                    PipelineListResponseWithPaging,
                     parse_obj_as(
-                        type_=PipelineListResponse,  # type: ignore
+                        type_=PipelineListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -904,7 +904,7 @@ class AsyncRawPipelinesClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[PipelineListResponse]:
+    ) -> AsyncHttpResponse[PipelineListResponseWithPaging]:
         """
         Lists pipelines accessible to the current user.
 
@@ -923,7 +923,7 @@ class AsyncRawPipelinesClient:
 
         Returns
         -------
-        AsyncHttpResponse[PipelineListResponse]
+        AsyncHttpResponse[PipelineListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -939,9 +939,9 @@ class AsyncRawPipelinesClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    PipelineListResponse,
+                    PipelineListResponseWithPaging,
                     parse_obj_as(
-                        type_=PipelineListResponse,  # type: ignore
+                        type_=PipelineListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

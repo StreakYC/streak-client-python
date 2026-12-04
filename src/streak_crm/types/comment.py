@@ -7,10 +7,15 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .comment_mention import CommentMention
+from .comment_reaction import CommentReaction
 from .comment_reaction_summary import CommentReactionSummary
 
 
 class Comment(UniversalBaseModel):
+    """
+    A comment or reply attached to a box.
+    """
+
     key: str = pydantic.Field()
     """
     Key for this comment.
@@ -62,7 +67,7 @@ class Comment(UniversalBaseModel):
     Comment text.
     """
 
-    mentions: typing.Optional[typing.List[CommentMention]] = pydantic.Field(default=None)
+    mentions: typing.List[CommentMention] = pydantic.Field()
     """
     User mentions found in the comment text.
     """
@@ -72,9 +77,14 @@ class Comment(UniversalBaseModel):
     Key for the parent comment, when this comment is a reply.
     """
 
-    children: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    children: typing.List[str] = pydantic.Field()
     """
     Keys for this comment's direct replies.
+    """
+
+    reactions: typing.List[CommentReaction] = pydantic.Field()
+    """
+    Individual emoji reactions, in their stored order.
     """
 
     reaction_summary: typing_extensions.Annotated[

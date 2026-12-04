@@ -22,7 +22,7 @@ class SearchResponse(UniversalBaseModel):
     The query string used for full-text searches. Null when searching by exact box name.
     """
 
-    page: typing.Optional[int] = pydantic.Field(default=None)
+    page: int = pydantic.Field()
     """
     Zero-based page number returned by the search.
     """

@@ -9,25 +9,31 @@ from ..core.serialization import FieldMetadata
 from .pipeline import Pipeline
 
 
-class PipelineListResponse(UniversalBaseModel):
+class PipelineListResponseWithPaging(UniversalBaseModel):
     """
-    A wrapper for a list of Pipeline(s) that supports paging when available.
+    A page of Pipeline(s), with an optional continuation cursor.
     """
 
     has_next_page: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="hasNextPage"),
         pydantic.Field(
-            alias="hasNextPage", description="Whether there are more Pipeline(s) available after this response."
+            alias="hasNextPage",
+            description="Whether another page is available. A page can be empty after permission filtering even when this is true.",
         ),
     ] = None
     """
-    Whether there are more Pipeline(s) available after this response.
+    Whether another page is available. A page can be empty after permission filtering even when this is true.
     """
 
     results: typing.List[Pipeline] = pydantic.Field()
     """
-    The Pipeline(s) returned by this response.
+    The Pipeline(s) returned by this response, in result order.
+    """
+
+    cursor: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Continuation cursor for endpoints that use cursor pagination. Pass it as cursor to request the next page. Omitted for page-number pagination and when no continuation cursor remains.
     """
 
     if IS_PYDANTIC_V2:

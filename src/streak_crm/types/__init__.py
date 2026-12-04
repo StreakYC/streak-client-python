@@ -9,32 +9,103 @@ if typing.TYPE_CHECKING:
     from .action import Action
     from .action_type import ActionType
     from .activity_source_type import ActivitySourceType
+    from .agent_run_brief import AgentRunBrief
+    from .agent_run_output import AgentRunOutput
+    from .agent_run_timeline_entry import AgentRunTimelineEntry
     from .api_key import ApiKey
     from .api_key_type import ApiKeyType
     from .assignee_input import AssigneeInput
+    from .autobox_type import AutoboxType
+    from .autoboxing_source import AutoboxingSource
     from .autofill_source import AutofillSource
+    from .autofill_status_type import AutofillStatusType
+    from .box import Box
+    from .box_autofill_status import BoxAutofillStatus
+    from .box_batch_update_body import BoxBatchUpdateBody
+    from .box_contact_link_body import BoxContactLinkBody
+    from .box_contacts_item import BoxContactsItem
+    from .box_field import BoxField
+    from .box_field_batch_update_body import BoxFieldBatchUpdateBody
+    from .box_field_batch_update_body_value import BoxFieldBatchUpdateBodyValue
+    from .box_field_input import BoxFieldInput
+    from .box_field_value import BoxFieldValue
+    from .box_formula_field import BoxFormulaField
+    from .box_formula_input import BoxFormulaInput
+    from .box_list_response import BoxListResponse
+    from .box_list_response_with_paging import BoxListResponseWithPaging
+    from .box_organization_link_body import BoxOrganizationLinkBody
+    from .box_organizations_item import BoxOrganizationsItem
+    from .box_stage_history_entry import BoxStageHistoryEntry
+    from .box_timeline import BoxTimeline
+    from .box_timeline_entry import (
+        BoxTimelineEntry,
+        BoxTimelineEntry_AgentRun,
+        BoxTimelineEntry_CalendarEvent,
+        BoxTimelineEntry_Comment,
+        BoxTimelineEntry_File,
+        BoxTimelineEntry_HangoutsChat,
+        BoxTimelineEntry_Meeting,
+        BoxTimelineEntry_NewsfeedEntry,
+        BoxTimelineEntry_SharedCalendarEvent,
+        BoxTimelineEntry_SharedDraft,
+        BoxTimelineEntry_Thread,
+    )
+    from .box_violation import BoxViolation
+    from .calculation_status import CalculationStatus
+    from .calendar_event_attachment import CalendarEventAttachment
+    from .calendar_event_attendee import CalendarEventAttendee
+    from .calendar_event_conference_data import CalendarEventConferenceData
+    from .calendar_event_conference_entry_point import CalendarEventConferenceEntryPoint
+    from .calendar_event_conference_solution import CalendarEventConferenceSolution
+    from .calendar_event_conference_solution_key import CalendarEventConferenceSolutionKey
+    from .calendar_event_time import CalendarEventTime
+    from .calendar_event_timeline import CalendarEventTimeline
+    from .calendar_event_timeline_entry import CalendarEventTimelineEntry
+    from .case_sort_by_option import CaseSortByOption
+    from .colored_icon import ColoredIcon
+    from .colored_icon_body import ColoredIconBody
+    from .colored_icon_body_icon import ColoredIconBodyIcon
+    from .colored_icon_name import ColoredIconName
+    from .com_rewardly_mailfoo_box_timeline_token import ComRewardlyMailfooBoxTimelineToken
     from .comment import Comment
-    from .comment_list_response import CommentListResponse
+    from .comment_list_response_with_paging import CommentListResponseWithPaging
     from .comment_mention import CommentMention
     from .comment_mention_body import CommentMentionBody
+    from .comment_reaction import CommentReaction
     from .comment_reaction_body import CommentReactionBody
     from .comment_reaction_summary import CommentReactionSummary
+    from .comment_timeline_entry import CommentTimelineEntry
     from .contact import Contact
     from .contact_key_batch import ContactKeyBatch
     from .contact_link import ContactLink
     from .contact_link_input import ContactLinkInput
     from .contact_page import ContactPage
+    from .directory_field_body import DirectoryFieldBody
+    from .directory_field_value_update_body import DirectoryFieldValueUpdateBody
     from .email_sharing import EmailSharing
     from .field_type import FieldType
+    from .file import File
+    from .file_timeline_entry import FileTimelineEntry
+    from .file_type import FileType
+    from .google_calendar_event import GoogleCalendarEvent
+    from .hangouts_chat_conversation import HangoutsChatConversation
+    from .hangouts_chat_timeline_entry import HangoutsChatTimelineEntry
+    from .invalidation_type import InvalidationType
     from .invite_status import InviteStatus
+    from .list_indicator import ListIndicator
     from .meeting import Meeting
-    from .meeting_list_response import MeetingListResponse
+    from .meeting_list_response_with_paging import MeetingListResponseWithPaging
+    from .meeting_timeline_entry import MeetingTimelineEntry
     from .meeting_type import MeetingType
+    from .newsfeed_entry import NewsfeedEntry
+    from .newsfeed_timeline_entry import NewsfeedTimelineEntry
+    from .notification_channel import NotificationChannel
     from .operation_response import OperationResponse
     from .organization import Organization
     from .organization_link import OrganizationLink
     from .organization_link_input import OrganizationLinkInput
     from .organization_page import OrganizationPage
+    from .participant_role import ParticipantRole
     from .pipeline import Pipeline
     from .pipeline_ai_settings import PipelineAiSettings
     from .pipeline_autofill_source import PipelineAutofillSource
@@ -48,7 +119,7 @@ if typing.TYPE_CHECKING:
     from .pipeline_field_dropdown_settings_update import PipelineFieldDropdownSettingsUpdate
     from .pipeline_field_tag_item_update import PipelineFieldTagItemUpdate
     from .pipeline_field_tag_settings_update import PipelineFieldTagSettingsUpdate
-    from .pipeline_list_response import PipelineListResponse
+    from .pipeline_list_response_with_paging import PipelineListResponseWithPaging
     from .pipeline_permission import PipelinePermission
     from .pipeline_permission_input import PipelinePermissionInput
     from .pipeline_permission_set import PipelinePermissionSet
@@ -66,9 +137,17 @@ if typing.TYPE_CHECKING:
     from .search_organization_result import SearchOrganizationResult
     from .search_response import SearchResponse
     from .search_results import SearchResults
+    from .shared_calendar_event import SharedCalendarEvent
+    from .shared_calendar_event_timeline_entry import SharedCalendarEventTimelineEntry
+    from .shared_draft import SharedDraft
+    from .shared_draft_timeline_entry import SharedDraftTimelineEntry
+    from .snippet import Snippet
+    from .snippet_list_response_with_paging import SnippetListResponseWithPaging
+    from .snippet_type import SnippetType
+    from .status import Status
     from .task import Task
     from .task_action import TaskAction
-    from .task_list_response import TaskListResponse
+    from .task_list_response_with_paging import TaskListResponseWithPaging
     from .task_status import TaskStatus
     from .team import Team
     from .team_acl_entry import TeamAclEntry
@@ -79,51 +158,137 @@ if typing.TYPE_CHECKING:
     from .team_dropdown_settings import TeamDropdownSettings
     from .team_dropdown_settings_update import TeamDropdownSettingsUpdate
     from .team_field import TeamField
+    from .team_field_definitions import TeamFieldDefinitions
     from .team_field_settings import TeamFieldSettings
     from .team_field_settings_update import TeamFieldSettingsUpdate
     from .team_field_update import TeamFieldUpdate
-    from .team_list_response import TeamListResponse
+    from .team_list_response_with_paging import TeamListResponseWithPaging
     from .team_member import TeamMember
     from .team_member_create import TeamMemberCreate
     from .team_member_update import TeamMemberUpdate
     from .team_tag_item import TeamTagItem
     from .team_tag_settings import TeamTagSettings
     from .team_tag_settings_update import TeamTagSettingsUpdate
+    from .thread_autobox import ThreadAutobox
+    from .thread_message_source import ThreadMessageSource
+    from .thread_participant import ThreadParticipant
+    from .thread_sender_timestamp import ThreadSenderTimestamp
+    from .thread_timeline_entry import ThreadTimelineEntry
+    from .touch_point_type import TouchPointType
+    from .trending_box import TrendingBox
+    from .trending_box_list_response import TrendingBoxListResponse
+    from .unified_thread_summary import UnifiedThreadSummary
     from .user import User
     from .user_brief import UserBrief
-    from .user_list_response import UserListResponse
+    from .user_list_response_with_paging import UserListResponseWithPaging
+    from .user_settings import UserSettings
     from .user_type import UserType
+    from .validation_error_type import ValidationErrorType
+    from .visibility import Visibility
+    from .web_hook import WebHook
+    from .web_hook_create_body import WebHookCreateBody
+    from .web_hook_event import WebHookEvent
+    from .web_hook_list_response import WebHookListResponse
     from .workflow_theme import WorkflowTheme
 _dynamic_imports: typing.Dict[str, str] = {
     "Action": ".action",
     "ActionType": ".action_type",
     "ActivitySourceType": ".activity_source_type",
+    "AgentRunBrief": ".agent_run_brief",
+    "AgentRunOutput": ".agent_run_output",
+    "AgentRunTimelineEntry": ".agent_run_timeline_entry",
     "ApiKey": ".api_key",
     "ApiKeyType": ".api_key_type",
     "AssigneeInput": ".assignee_input",
+    "AutoboxType": ".autobox_type",
+    "AutoboxingSource": ".autoboxing_source",
     "AutofillSource": ".autofill_source",
+    "AutofillStatusType": ".autofill_status_type",
+    "Box": ".box",
+    "BoxAutofillStatus": ".box_autofill_status",
+    "BoxBatchUpdateBody": ".box_batch_update_body",
+    "BoxContactLinkBody": ".box_contact_link_body",
+    "BoxContactsItem": ".box_contacts_item",
+    "BoxField": ".box_field",
+    "BoxFieldBatchUpdateBody": ".box_field_batch_update_body",
+    "BoxFieldBatchUpdateBodyValue": ".box_field_batch_update_body_value",
+    "BoxFieldInput": ".box_field_input",
+    "BoxFieldValue": ".box_field_value",
+    "BoxFormulaField": ".box_formula_field",
+    "BoxFormulaInput": ".box_formula_input",
+    "BoxListResponse": ".box_list_response",
+    "BoxListResponseWithPaging": ".box_list_response_with_paging",
+    "BoxOrganizationLinkBody": ".box_organization_link_body",
+    "BoxOrganizationsItem": ".box_organizations_item",
+    "BoxStageHistoryEntry": ".box_stage_history_entry",
+    "BoxTimeline": ".box_timeline",
+    "BoxTimelineEntry": ".box_timeline_entry",
+    "BoxTimelineEntry_AgentRun": ".box_timeline_entry",
+    "BoxTimelineEntry_CalendarEvent": ".box_timeline_entry",
+    "BoxTimelineEntry_Comment": ".box_timeline_entry",
+    "BoxTimelineEntry_File": ".box_timeline_entry",
+    "BoxTimelineEntry_HangoutsChat": ".box_timeline_entry",
+    "BoxTimelineEntry_Meeting": ".box_timeline_entry",
+    "BoxTimelineEntry_NewsfeedEntry": ".box_timeline_entry",
+    "BoxTimelineEntry_SharedCalendarEvent": ".box_timeline_entry",
+    "BoxTimelineEntry_SharedDraft": ".box_timeline_entry",
+    "BoxTimelineEntry_Thread": ".box_timeline_entry",
+    "BoxViolation": ".box_violation",
+    "CalculationStatus": ".calculation_status",
+    "CalendarEventAttachment": ".calendar_event_attachment",
+    "CalendarEventAttendee": ".calendar_event_attendee",
+    "CalendarEventConferenceData": ".calendar_event_conference_data",
+    "CalendarEventConferenceEntryPoint": ".calendar_event_conference_entry_point",
+    "CalendarEventConferenceSolution": ".calendar_event_conference_solution",
+    "CalendarEventConferenceSolutionKey": ".calendar_event_conference_solution_key",
+    "CalendarEventTime": ".calendar_event_time",
+    "CalendarEventTimeline": ".calendar_event_timeline",
+    "CalendarEventTimelineEntry": ".calendar_event_timeline_entry",
+    "CaseSortByOption": ".case_sort_by_option",
+    "ColoredIcon": ".colored_icon",
+    "ColoredIconBody": ".colored_icon_body",
+    "ColoredIconBodyIcon": ".colored_icon_body_icon",
+    "ColoredIconName": ".colored_icon_name",
+    "ComRewardlyMailfooBoxTimelineToken": ".com_rewardly_mailfoo_box_timeline_token",
     "Comment": ".comment",
-    "CommentListResponse": ".comment_list_response",
+    "CommentListResponseWithPaging": ".comment_list_response_with_paging",
     "CommentMention": ".comment_mention",
     "CommentMentionBody": ".comment_mention_body",
+    "CommentReaction": ".comment_reaction",
     "CommentReactionBody": ".comment_reaction_body",
     "CommentReactionSummary": ".comment_reaction_summary",
+    "CommentTimelineEntry": ".comment_timeline_entry",
     "Contact": ".contact",
     "ContactKeyBatch": ".contact_key_batch",
     "ContactLink": ".contact_link",
     "ContactLinkInput": ".contact_link_input",
     "ContactPage": ".contact_page",
+    "DirectoryFieldBody": ".directory_field_body",
+    "DirectoryFieldValueUpdateBody": ".directory_field_value_update_body",
     "EmailSharing": ".email_sharing",
     "FieldType": ".field_type",
+    "File": ".file",
+    "FileTimelineEntry": ".file_timeline_entry",
+    "FileType": ".file_type",
+    "GoogleCalendarEvent": ".google_calendar_event",
+    "HangoutsChatConversation": ".hangouts_chat_conversation",
+    "HangoutsChatTimelineEntry": ".hangouts_chat_timeline_entry",
+    "InvalidationType": ".invalidation_type",
     "InviteStatus": ".invite_status",
+    "ListIndicator": ".list_indicator",
     "Meeting": ".meeting",
-    "MeetingListResponse": ".meeting_list_response",
+    "MeetingListResponseWithPaging": ".meeting_list_response_with_paging",
+    "MeetingTimelineEntry": ".meeting_timeline_entry",
     "MeetingType": ".meeting_type",
+    "NewsfeedEntry": ".newsfeed_entry",
+    "NewsfeedTimelineEntry": ".newsfeed_timeline_entry",
+    "NotificationChannel": ".notification_channel",
     "OperationResponse": ".operation_response",
     "Organization": ".organization",
     "OrganizationLink": ".organization_link",
     "OrganizationLinkInput": ".organization_link_input",
     "OrganizationPage": ".organization_page",
+    "ParticipantRole": ".participant_role",
     "Pipeline": ".pipeline",
     "PipelineAiSettings": ".pipeline_ai_settings",
     "PipelineAutofillSource": ".pipeline_autofill_source",
@@ -137,7 +302,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PipelineFieldDropdownSettingsUpdate": ".pipeline_field_dropdown_settings_update",
     "PipelineFieldTagItemUpdate": ".pipeline_field_tag_item_update",
     "PipelineFieldTagSettingsUpdate": ".pipeline_field_tag_settings_update",
-    "PipelineListResponse": ".pipeline_list_response",
+    "PipelineListResponseWithPaging": ".pipeline_list_response_with_paging",
     "PipelinePermission": ".pipeline_permission",
     "PipelinePermissionInput": ".pipeline_permission_input",
     "PipelinePermissionSet": ".pipeline_permission_set",
@@ -155,9 +320,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SearchOrganizationResult": ".search_organization_result",
     "SearchResponse": ".search_response",
     "SearchResults": ".search_results",
+    "SharedCalendarEvent": ".shared_calendar_event",
+    "SharedCalendarEventTimelineEntry": ".shared_calendar_event_timeline_entry",
+    "SharedDraft": ".shared_draft",
+    "SharedDraftTimelineEntry": ".shared_draft_timeline_entry",
+    "Snippet": ".snippet",
+    "SnippetListResponseWithPaging": ".snippet_list_response_with_paging",
+    "SnippetType": ".snippet_type",
+    "Status": ".status",
     "Task": ".task",
     "TaskAction": ".task_action",
-    "TaskListResponse": ".task_list_response",
+    "TaskListResponseWithPaging": ".task_list_response_with_paging",
     "TaskStatus": ".task_status",
     "Team": ".team",
     "TeamAclEntry": ".team_acl_entry",
@@ -168,20 +341,37 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TeamDropdownSettings": ".team_dropdown_settings",
     "TeamDropdownSettingsUpdate": ".team_dropdown_settings_update",
     "TeamField": ".team_field",
+    "TeamFieldDefinitions": ".team_field_definitions",
     "TeamFieldSettings": ".team_field_settings",
     "TeamFieldSettingsUpdate": ".team_field_settings_update",
     "TeamFieldUpdate": ".team_field_update",
-    "TeamListResponse": ".team_list_response",
+    "TeamListResponseWithPaging": ".team_list_response_with_paging",
     "TeamMember": ".team_member",
     "TeamMemberCreate": ".team_member_create",
     "TeamMemberUpdate": ".team_member_update",
     "TeamTagItem": ".team_tag_item",
     "TeamTagSettings": ".team_tag_settings",
     "TeamTagSettingsUpdate": ".team_tag_settings_update",
+    "ThreadAutobox": ".thread_autobox",
+    "ThreadMessageSource": ".thread_message_source",
+    "ThreadParticipant": ".thread_participant",
+    "ThreadSenderTimestamp": ".thread_sender_timestamp",
+    "ThreadTimelineEntry": ".thread_timeline_entry",
+    "TouchPointType": ".touch_point_type",
+    "TrendingBox": ".trending_box",
+    "TrendingBoxListResponse": ".trending_box_list_response",
+    "UnifiedThreadSummary": ".unified_thread_summary",
     "User": ".user",
     "UserBrief": ".user_brief",
-    "UserListResponse": ".user_list_response",
+    "UserListResponseWithPaging": ".user_list_response_with_paging",
+    "UserSettings": ".user_settings",
     "UserType": ".user_type",
+    "ValidationErrorType": ".validation_error_type",
+    "Visibility": ".visibility",
+    "WebHook": ".web_hook",
+    "WebHookCreateBody": ".web_hook_create_body",
+    "WebHookEvent": ".web_hook_event",
+    "WebHookListResponse": ".web_hook_list_response",
     "WorkflowTheme": ".workflow_theme",
 }
 
@@ -211,32 +401,101 @@ __all__ = [
     "Action",
     "ActionType",
     "ActivitySourceType",
+    "AgentRunBrief",
+    "AgentRunOutput",
+    "AgentRunTimelineEntry",
     "ApiKey",
     "ApiKeyType",
     "AssigneeInput",
+    "AutoboxType",
+    "AutoboxingSource",
     "AutofillSource",
+    "AutofillStatusType",
+    "Box",
+    "BoxAutofillStatus",
+    "BoxBatchUpdateBody",
+    "BoxContactLinkBody",
+    "BoxContactsItem",
+    "BoxField",
+    "BoxFieldBatchUpdateBody",
+    "BoxFieldBatchUpdateBodyValue",
+    "BoxFieldInput",
+    "BoxFieldValue",
+    "BoxFormulaField",
+    "BoxFormulaInput",
+    "BoxListResponse",
+    "BoxListResponseWithPaging",
+    "BoxOrganizationLinkBody",
+    "BoxOrganizationsItem",
+    "BoxStageHistoryEntry",
+    "BoxTimeline",
+    "BoxTimelineEntry",
+    "BoxTimelineEntry_AgentRun",
+    "BoxTimelineEntry_CalendarEvent",
+    "BoxTimelineEntry_Comment",
+    "BoxTimelineEntry_File",
+    "BoxTimelineEntry_HangoutsChat",
+    "BoxTimelineEntry_Meeting",
+    "BoxTimelineEntry_NewsfeedEntry",
+    "BoxTimelineEntry_SharedCalendarEvent",
+    "BoxTimelineEntry_SharedDraft",
+    "BoxTimelineEntry_Thread",
+    "BoxViolation",
+    "CalculationStatus",
+    "CalendarEventAttachment",
+    "CalendarEventAttendee",
+    "CalendarEventConferenceData",
+    "CalendarEventConferenceEntryPoint",
+    "CalendarEventConferenceSolution",
+    "CalendarEventConferenceSolutionKey",
+    "CalendarEventTime",
+    "CalendarEventTimeline",
+    "CalendarEventTimelineEntry",
+    "CaseSortByOption",
+    "ColoredIcon",
+    "ColoredIconBody",
+    "ColoredIconBodyIcon",
+    "ColoredIconName",
+    "ComRewardlyMailfooBoxTimelineToken",
     "Comment",
-    "CommentListResponse",
+    "CommentListResponseWithPaging",
     "CommentMention",
     "CommentMentionBody",
+    "CommentReaction",
     "CommentReactionBody",
     "CommentReactionSummary",
+    "CommentTimelineEntry",
     "Contact",
     "ContactKeyBatch",
     "ContactLink",
     "ContactLinkInput",
     "ContactPage",
+    "DirectoryFieldBody",
+    "DirectoryFieldValueUpdateBody",
     "EmailSharing",
     "FieldType",
+    "File",
+    "FileTimelineEntry",
+    "FileType",
+    "GoogleCalendarEvent",
+    "HangoutsChatConversation",
+    "HangoutsChatTimelineEntry",
+    "InvalidationType",
     "InviteStatus",
+    "ListIndicator",
     "Meeting",
-    "MeetingListResponse",
+    "MeetingListResponseWithPaging",
+    "MeetingTimelineEntry",
     "MeetingType",
+    "NewsfeedEntry",
+    "NewsfeedTimelineEntry",
+    "NotificationChannel",
     "OperationResponse",
     "Organization",
     "OrganizationLink",
     "OrganizationLinkInput",
     "OrganizationPage",
+    "ParticipantRole",
     "Pipeline",
     "PipelineAiSettings",
     "PipelineAutofillSource",
@@ -250,7 +509,7 @@ __all__ = [
     "PipelineFieldDropdownSettingsUpdate",
     "PipelineFieldTagItemUpdate",
     "PipelineFieldTagSettingsUpdate",
-    "PipelineListResponse",
+    "PipelineListResponseWithPaging",
     "PipelinePermission",
     "PipelinePermissionInput",
     "PipelinePermissionSet",
@@ -268,9 +527,17 @@ __all__ = [
     "SearchOrganizationResult",
     "SearchResponse",
     "SearchResults",
+    "SharedCalendarEvent",
+    "SharedCalendarEventTimelineEntry",
+    "SharedDraft",
+    "SharedDraftTimelineEntry",
+    "Snippet",
+    "SnippetListResponseWithPaging",
+    "SnippetType",
+    "Status",
     "Task",
     "TaskAction",
-    "TaskListResponse",
+    "TaskListResponseWithPaging",
     "TaskStatus",
     "Team",
     "TeamAclEntry",
@@ -281,19 +548,36 @@ __all__ = [
     "TeamDropdownSettings",
     "TeamDropdownSettingsUpdate",
     "TeamField",
+    "TeamFieldDefinitions",
     "TeamFieldSettings",
     "TeamFieldSettingsUpdate",
     "TeamFieldUpdate",
-    "TeamListResponse",
+    "TeamListResponseWithPaging",
     "TeamMember",
     "TeamMemberCreate",
     "TeamMemberUpdate",
     "TeamTagItem",
     "TeamTagSettings",
     "TeamTagSettingsUpdate",
+    "ThreadAutobox",
+    "ThreadMessageSource",
+    "ThreadParticipant",
+    "ThreadSenderTimestamp",
+    "ThreadTimelineEntry",
+    "TouchPointType",
+    "TrendingBox",
+    "TrendingBoxListResponse",
+    "UnifiedThreadSummary",
     "User",
     "UserBrief",
-    "UserListResponse",
+    "UserListResponseWithPaging",
+    "UserSettings",
     "UserType",
+    "ValidationErrorType",
+    "Visibility",
+    "WebHook",
+    "WebHookCreateBody",
+    "WebHookEvent",
+    "WebHookListResponse",
     "WorkflowTheme",
 ]

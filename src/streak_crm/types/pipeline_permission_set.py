@@ -16,10 +16,10 @@ class PipelinePermissionSet(UniversalBaseModel):
     """
 
     user_assignable: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="userAssignable"),
         pydantic.Field(alias="userAssignable", description="Whether users may be assigned this permission set."),
-    ] = None
+    ]
     """
     Whether users may be assigned this permission set.
     """

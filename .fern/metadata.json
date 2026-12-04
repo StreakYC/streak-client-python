@@ -1,13 +1,13 @@
 {
-  "cliVersion": "5.140.0",
+  "cliVersion": "5.240.1",
   "generatorName": "fernapi/fern-python-sdk",
   "generatorVersion": "5.34.0",
   "generatorConfig": {
     "package_name": "streak_crm",
     "client_class_name": "Streak"
   },
-  "originGitCommit": "99561f9f896e1035d6c5affa0457d21b5fbf5133",
-  "originGitCommitIsDirty": false,
+  "originGitCommit": "4598f66d02e33b0f82fbd90dc6cbde703b1ac530",
+  "originGitCommitIsDirty": true,
   "invokedBy": "manual",
-  "sdkVersion": "0.8.2"
+  "sdkVersion": "0.8.3"
 }

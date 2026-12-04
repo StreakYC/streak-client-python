@@ -32,12 +32,12 @@ class TeamAclEntry(UniversalBaseModel):
     """
 
     is_read_only: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="isReadOnly"),
         pydantic.Field(
             alias="isReadOnly", description="Whether the permission is fixed and cannot be edited by the requester."
         ),
-    ] = None
+    ]
     """
     Whether the permission is fixed and cannot be edited by the requester.
     """

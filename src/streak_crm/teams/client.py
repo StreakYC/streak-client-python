@@ -7,7 +7,7 @@ from ..core.request_options import RequestOptions
 from ..types.team import Team
 from ..types.team_based_permissions_update import TeamBasedPermissionsUpdate
 from ..types.team_field_settings_update import TeamFieldSettingsUpdate
-from ..types.team_list_response import TeamListResponse
+from ..types.team_list_response_with_paging import TeamListResponseWithPaging
 from ..types.team_member_create import TeamMemberCreate
 from ..types.team_member_update import TeamMemberUpdate
 from .raw_client import AsyncRawTeamsClient, RawTeamsClient
@@ -195,7 +195,7 @@ class TeamsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TeamListResponse:
+    ) -> TeamListResponseWithPaging:
         """
         Lists the teams the current user belongs to, newest first.
 
@@ -212,7 +212,7 @@ class TeamsClient:
 
         Returns
         -------
-        TeamListResponse
+        TeamListResponseWithPaging
             OK
 
         Examples
@@ -431,7 +431,7 @@ class AsyncTeamsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TeamListResponse:
+    ) -> TeamListResponseWithPaging:
         """
         Lists the teams the current user belongs to, newest first.
 
@@ -448,7 +448,7 @@ class AsyncTeamsClient:
 
         Returns
         -------
-        TeamListResponse
+        TeamListResponseWithPaging
             OK
 
         Examples

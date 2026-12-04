@@ -11,7 +11,7 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..types.meeting import Meeting
-from ..types.meeting_list_response import MeetingListResponse
+from ..types.meeting_list_response_with_paging import MeetingListResponseWithPaging
 from ..types.meeting_type import MeetingType
 from ..types.operation_response import OperationResponse
 from pydantic import ValidationError
@@ -31,7 +31,7 @@ class RawMeetingsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[MeetingListResponse]:
+    ) -> HttpResponse[MeetingListResponseWithPaging]:
         """
         Lists meetings and call logs on a box
 
@@ -50,7 +50,7 @@ class RawMeetingsClient:
 
         Returns
         -------
-        HttpResponse[MeetingListResponse]
+        HttpResponse[MeetingListResponseWithPaging]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -65,9 +65,9 @@ class RawMeetingsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    MeetingListResponse,
+                    MeetingListResponseWithPaging,
                     parse_obj_as(
-                        type_=MeetingListResponse,  # type: ignore
+                        type_=MeetingListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -339,7 +339,7 @@ class AsyncRawMeetingsClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[MeetingListResponse]:
+    ) -> AsyncHttpResponse[MeetingListResponseWithPaging]:
         """
         Lists meetings and call logs on a box
 
@@ -358,7 +358,7 @@ class AsyncRawMeetingsClient:
 
         Returns
         -------
-        AsyncHttpResponse[MeetingListResponse]
+        AsyncHttpResponse[MeetingListResponseWithPaging]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -373,9 +373,9 @@ class AsyncRawMeetingsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    MeetingListResponse,
+                    MeetingListResponseWithPaging,
                     parse_obj_as(
-                        type_=MeetingListResponse,  # type: ignore
+                        type_=MeetingListResponseWithPaging,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

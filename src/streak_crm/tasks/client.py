@@ -7,7 +7,7 @@ from ..core.request_options import RequestOptions
 from ..types.assignee_input import AssigneeInput
 from ..types.operation_response import OperationResponse
 from ..types.task import Task
-from ..types.task_list_response import TaskListResponse
+from ..types.task_list_response_with_paging import TaskListResponseWithPaging
 from .raw_client import AsyncRawTasksClient, RawTasksClient
 
 # this is used as the default value for optional parameters
@@ -36,7 +36,7 @@ class TasksClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TaskListResponse:
+    ) -> TaskListResponseWithPaging:
         """
         Lists tasks on a box, ordered by creation date.
 
@@ -56,7 +56,7 @@ class TasksClient:
 
         Returns
         -------
-        TaskListResponse
+        TaskListResponseWithPaging
             OK
 
         Examples
@@ -157,7 +157,7 @@ class TasksClient:
         sort_order: typing.Optional[str] = None,
         user_keys: typing.Optional[typing.Sequence[str]] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TaskListResponse:
+    ) -> TaskListResponseWithPaging:
         """
         Lists tasks across all pipelines and boxes. By default, returns incomplete tasks assigned to the current user before tomorrow in the user's timezone, which includes today's and overdue tasks. Use userKeys, pipelineKey, includeCompleted, direction, limit, and sortOrder to page through other agenda slices.
 
@@ -186,7 +186,7 @@ class TasksClient:
 
         Returns
         -------
-        TaskListResponse
+        TaskListResponseWithPaging
             OK
 
         Examples
@@ -369,7 +369,7 @@ class AsyncTasksClient:
         limit: typing.Optional[int] = None,
         page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TaskListResponse:
+    ) -> TaskListResponseWithPaging:
         """
         Lists tasks on a box, ordered by creation date.
 
@@ -389,7 +389,7 @@ class AsyncTasksClient:
 
         Returns
         -------
-        TaskListResponse
+        TaskListResponseWithPaging
             OK
 
         Examples
@@ -508,7 +508,7 @@ class AsyncTasksClient:
         sort_order: typing.Optional[str] = None,
         user_keys: typing.Optional[typing.Sequence[str]] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> TaskListResponse:
+    ) -> TaskListResponseWithPaging:
         """
         Lists tasks across all pipelines and boxes. By default, returns incomplete tasks assigned to the current user before tomorrow in the user's timezone, which includes today's and overdue tasks. Use userKeys, pipelineKey, includeCompleted, direction, limit, and sortOrder to page through other agenda slices.
 
@@ -537,7 +537,7 @@ class AsyncTasksClient:
 
         Returns
         -------
-        TaskListResponse
+        TaskListResponseWithPaging
             OK
 
         Examples

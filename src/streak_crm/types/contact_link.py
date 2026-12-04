@@ -19,10 +19,10 @@ class ContactLink(UniversalBaseModel):
     """
 
     is_magic_linked: typing_extensions.Annotated[
-        typing.Optional[bool],
+        bool,
         FieldMetadata(alias="isMagicLinked"),
         pydantic.Field(alias="isMagicLinked", description="Whether Streak linked this record automatically."),
-    ] = None
+    ]
     """
     Whether Streak linked this record automatically.
     """
