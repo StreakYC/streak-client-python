@@ -1,5 +1,5 @@
 # Reference
-<details><summary><code>client.<a href="src/streak_crm/client.py">search</a>(...) -> SearchResponse</code></summary>
+<details><summary><code>client.<a href="src/streak_crm/client.py#L141-L201">search</a>(...) -> SearchResponse</code></summary>
 <dl>
 <dd>
 
@@ -111,7 +111,7 @@ client.search()
 </details>
 
 ## API Keys
-<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py">get_api_keys</a>(...) -> typing.List[ApiKey]</code></summary>
+<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py#L27-L63">get_api_keys</a>(...) -> typing.List[ApiKey]</code></summary>
 <dl>
 <dd>
 
@@ -190,7 +190,7 @@ client.api_keys.get_api_keys()
 </dl>
 </details>
 
-<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py">create_api_key</a>(...) -> ApiKey</code></summary>
+<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py#L65-L93">create_api_key</a>(...) -> ApiKey</code></summary>
 <dl>
 <dd>
 
@@ -261,7 +261,7 @@ client.api_keys.create_api_key()
 </dl>
 </details>
 
-<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py">delete_api_key</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.api_keys.<a href="src/streak_crm/api_keys/client.py#L95-L125">delete_api_key</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -335,7 +335,7 @@ client.api_keys.delete_api_key(
 </details>
 
 ## Boxes
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box</a>(...) -> Box</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L45-L73">get_box</a>(...) -> Box</code></summary>
 <dl>
 <dd>
 
@@ -408,7 +408,7 @@ client.boxes.get_box(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_box</a>(...) -> Box</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L75-L166">update_box</a>(...) -> Box</code></summary>
 <dl>
 <dd>
 
@@ -569,7 +569,7 @@ client.boxes.update_box(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">delete_box</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L168-L196">delete_box</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -642,7 +642,7 @@ client.boxes.delete_box(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_box_fields</a>(...) -> typing.List[BoxField]</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L198-L228">list_box_fields</a>(...) -> typing.List[BoxField]</code></summary>
 <dl>
 <dd>
 
@@ -715,7 +715,7 @@ client.boxes.list_box_fields(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_fields</a>(...) -> typing.List[BoxField]</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L230-L277">update_fields</a>(...) -> typing.List[BoxField]</code></summary>
 <dl>
 <dd>
 
@@ -809,7 +809,7 @@ client.boxes.update_fields(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box_field</a>(...) -> BoxField</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L279-L312">get_box_field</a>(...) -> BoxField</code></summary>
 <dl>
 <dd>
 
@@ -891,7 +891,7 @@ client.boxes.get_box_field(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">update_field</a>(...) -> BoxField</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L314-L361">update_field</a>(...) -> BoxField</code></summary>
 <dl>
 <dd>
 
@@ -989,7 +989,7 @@ client.boxes.update_field(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_box_markdown</a>(...) -> str</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L363-L400">get_box_markdown</a>(...) -> str</code></summary>
 <dl>
 <dd>
 
@@ -1070,7 +1070,7 @@ client.boxes.get_box_markdown(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_recent_boxes</a>(...) -> BoxListResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L402-L431">get_recent_boxes</a>(...) -> BoxListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1141,7 +1141,7 @@ client.boxes.get_recent_boxes()
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_trending_boxes</a>(...) -> TrendingBoxListResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L433-L462">get_trending_boxes</a>(...) -> TrendingBoxListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1212,7 +1212,7 @@ client.boxes.get_trending_boxes()
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">get_timeline</a>(...) -> BoxTimeline</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L464-L520">get_timeline</a>(...) -> BoxTimeline</code></summary>
 <dl>
 <dd>
 
@@ -1317,7 +1317,7 @@ client.boxes.get_timeline(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_contact_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L522-L559">list_contact_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1398,7 +1398,7 @@ client.boxes.list_contact_boxes(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_organization_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L561-L600">list_organization_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1479,7 +1479,7 @@ client.boxes.list_organization_boxes(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">list_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L602-L663">list_boxes</a>(...) -> BoxListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -1592,7 +1592,7 @@ client.boxes.list_boxes(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">create_box</a>(...) -> Box</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L665-L752">create_box</a>(...) -> Box</code></summary>
 <dl>
 <dd>
 
@@ -1746,7 +1746,7 @@ client.boxes.create_box(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_delete_boxes</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L754-L791">batch_delete_boxes</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -1830,7 +1830,7 @@ client.boxes.batch_delete_boxes(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_get_boxes</a>(...) -> BoxListResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L793-L830">batch_get_boxes</a>(...) -> BoxListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1914,7 +1914,7 @@ client.boxes.batch_get_boxes(
 </dl>
 </details>
 
-<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py">batch_update_boxes</a>(...) -> BoxListResponse</code></summary>
+<details><summary><code>client.boxes.<a href="src/streak_crm/boxes/client.py#L832-L879">batch_update_boxes</a>(...) -> BoxListResponse</code></summary>
 <dl>
 <dd>
 
@@ -2009,7 +2009,7 @@ client.boxes.batch_update_boxes(
 </details>
 
 ## Pipelines
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">list_fields</a>(...) -> typing.List[PipelineField]</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L39-L69">list_fields</a>(...) -> typing.List[PipelineField]</code></summary>
 <dl>
 <dd>
 
@@ -2082,7 +2082,7 @@ client.pipelines.list_fields(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">get_field</a>(...) -> PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L71-L104">get_field</a>(...) -> PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -2164,7 +2164,7 @@ client.pipelines.get_field(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">update_field</a>(...) -> PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L106-L177">update_field</a>(...) -> PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -2294,7 +2294,7 @@ client.pipelines.update_field(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">delete_field</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L179-L212">delete_field</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -2376,7 +2376,7 @@ client.pipelines.delete_field(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">list_pipelines</a>(...) -> PipelineListResponseWithPaging</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L214-L255">list_pipelines</a>(...) -> PipelineListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -2463,7 +2463,7 @@ client.pipelines.list_pipelines()
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">create_pipeline</a>(...) -> Pipeline</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L257-L336">create_pipeline</a>(...) -> Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -2604,7 +2604,7 @@ client.pipelines.create_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">get_pipeline</a>(...) -> Pipeline</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L338-L366">get_pipeline</a>(...) -> Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -2677,7 +2677,7 @@ client.pipelines.get_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">update_pipeline</a>(...) -> Pipeline</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L368-L454">update_pipeline</a>(...) -> Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -2830,7 +2830,7 @@ client.pipelines.update_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">delete_pipeline</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L456-L486">delete_pipeline</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -2903,7 +2903,7 @@ client.pipelines.delete_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py">create_field</a>(...) -> PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L488-L537">create_field</a>(...) -> PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -2987,7 +2987,7 @@ client.pipelines.create_field(
 </details>
 
 ## Users
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_current_user</a>() -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L34-L58">get_current_user</a>() -> User</code></summary>
 <dl>
 <dd>
 
@@ -3050,7 +3050,7 @@ client.users.get_current_user()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_user</a>(...) -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L60-L88">get_user</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -3123,7 +3123,7 @@ client.users.get_user(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">update_user</a>(...) -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L90-L161">update_user</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -3252,7 +3252,7 @@ client.users.update_user(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_users_on_team</a>(...) -> UserListResponseWithPaging</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L163-L193">get_users_on_team</a>(...) -> UserListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -3325,7 +3325,7 @@ client.users.get_users_on_team(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">get_user_settings</a>() -> UserSettings</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L195-L219">get_user_settings</a>() -> UserSettings</code></summary>
 <dl>
 <dd>
 
@@ -3388,7 +3388,7 @@ client.users.get_user_settings()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py">update_user_settings</a>(...) -> UserSettings</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L221-L361">update_user_settings</a>(...) -> UserSettings</code></summary>
 <dl>
 <dd>
 
@@ -3628,7 +3628,7 @@ client.users.update_user_settings()
 </details>
 
 ## Comments
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">get_comments</a>(...) -> CommentListResponseWithPaging</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L32-L62">get_comments</a>(...) -> CommentListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -3701,7 +3701,7 @@ client.comments.get_comments(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">create_comment</a>(...) -> Comment</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L64-L126">create_comment</a>(...) -> Comment</code></summary>
 <dl>
 <dd>
 
@@ -3815,7 +3815,7 @@ client.comments.create_comment(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">get_comment</a>(...) -> Comment</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L128-L156">get_comment</a>(...) -> Comment</code></summary>
 <dl>
 <dd>
 
@@ -3888,7 +3888,7 @@ client.comments.get_comment(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">update_comment</a>(...) -> Comment</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L158-L201">update_comment</a>(...) -> Comment</code></summary>
 <dl>
 <dd>
 
@@ -3977,7 +3977,7 @@ client.comments.update_comment(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">delete_comment</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L203-L233">delete_comment</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -4050,7 +4050,7 @@ client.comments.delete_comment(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">react_to_comment</a>(...) -> Comment</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L235-L269">react_to_comment</a>(...) -> Comment</code></summary>
 <dl>
 <dd>
 
@@ -4132,7 +4132,7 @@ client.comments.react_to_comment(
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py">unreact_to_comment</a>(...) -> Comment</code></summary>
+<details><summary><code>client.comments.<a href="src/streak_crm/comments/client.py#L271-L305">unreact_to_comment</a>(...) -> Comment</code></summary>
 <dl>
 <dd>
 
@@ -4215,7 +4215,7 @@ client.comments.unreact_to_comment(
 </details>
 
 ## Meetings
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">get_meetings</a>(...) -> MeetingListResponseWithPaging</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py#L32-L73">get_meetings</a>(...) -> MeetingListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -4304,7 +4304,7 @@ client.meetings.get_meetings(
 </dl>
 </details>
 
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">create_meeting</a>(...) -> Meeting</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py#L75-L143">create_meeting</a>(...) -> Meeting</code></summary>
 <dl>
 <dd>
 
@@ -4427,7 +4427,7 @@ client.meetings.create_meeting(
 </dl>
 </details>
 
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">get_meeting</a>(...) -> Meeting</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py#L145-L173">get_meeting</a>(...) -> Meeting</code></summary>
 <dl>
 <dd>
 
@@ -4500,7 +4500,7 @@ client.meetings.get_meeting(
 </dl>
 </details>
 
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">update_meeting</a>(...) -> Meeting</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py#L175-L241">update_meeting</a>(...) -> Meeting</code></summary>
 <dl>
 <dd>
 
@@ -4621,7 +4621,7 @@ client.meetings.update_meeting(
 </dl>
 </details>
 
-<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py">delete_meeting</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.meetings.<a href="src/streak_crm/meetings/client.py#L243-L273">delete_meeting</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -4695,7 +4695,7 @@ client.meetings.delete_meeting(
 </details>
 
 ## Tasks
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_tasks_for_box</a>(...) -> TaskListResponseWithPaging</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L32-L74">get_tasks_for_box</a>(...) -> TaskListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -4784,7 +4784,7 @@ client.tasks.get_tasks_for_box(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">create_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L76-L148">create_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -4914,7 +4914,7 @@ client.tasks.create_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_assigned_tasks</a>(...) -> TaskListResponseWithPaging</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L150-L210">get_assigned_tasks</a>(...) -> TaskListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -5025,7 +5025,7 @@ client.tasks.get_assigned_tasks()
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">get_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L212-L241">get_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -5098,7 +5098,7 @@ client.tasks.get_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">update_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L243-L314">update_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -5227,7 +5227,7 @@ client.tasks.update_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py">delete_task</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.tasks.<a href="src/streak_crm/tasks/client.py#L316-L347">delete_task</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -5301,7 +5301,7 @@ client.tasks.delete_task(
 </details>
 
 ## Contacts
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">get_contacts</a>(...) -> ContactKeyBatch</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L39-L69">get_contacts</a>(...) -> ContactKeyBatch</code></summary>
 <dl>
 <dd>
 
@@ -5376,7 +5376,7 @@ client.contacts.get_contacts(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">get_contact</a>(...) -> Contact</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L71-L100">get_contact</a>(...) -> Contact</code></summary>
 <dl>
 <dd>
 
@@ -5449,7 +5449,7 @@ client.contacts.get_contact(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">update_contact</a>(...) -> Contact</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L102-L219">update_contact</a>(...) -> Contact</code></summary>
 <dl>
 <dd>
 
@@ -5650,7 +5650,7 @@ client.contacts.update_contact(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">delete_contact</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L221-L252">delete_contact</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -5723,7 +5723,7 @@ client.contacts.delete_contact(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">list_contacts</a>(...) -> ContactPage</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L254-L303">list_contacts</a>(...) -> ContactPage</code></summary>
 <dl>
 <dd>
 
@@ -5821,7 +5821,7 @@ client.contacts.list_contacts(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">create_contact</a>(...) -> Contact</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L305-L412">create_contact</a>(...) -> Contact</code></summary>
 <dl>
 <dd>
 
@@ -6006,7 +6006,7 @@ client.contacts.create_contact(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">list_contact_fields</a>(...) -> TeamFieldDefinitions</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L414-L444">list_contact_fields</a>(...) -> TeamFieldDefinitions</code></summary>
 <dl>
 <dd>
 
@@ -6079,7 +6079,7 @@ client.contacts.list_contact_fields(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">create_contact_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L446-L509">create_contact_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -6162,7 +6162,7 @@ client.contacts.create_contact_field(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">get_contact_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L511-L544">get_contact_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -6244,7 +6244,7 @@ client.contacts.get_contact_field(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">update_contact_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L546-L614">update_contact_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -6336,7 +6336,7 @@ client.contacts.update_contact_field(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">delete_contact_field</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L616-L649">delete_contact_field</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -6418,7 +6418,7 @@ client.contacts.delete_contact_field(
 </dl>
 </details>
 
-<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py">update_contact_field_value</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.contacts.<a href="src/streak_crm/contacts/client.py#L651-L699">update_contact_field_value</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -6519,7 +6519,7 @@ client.contacts.update_contact_field_value(
 </details>
 
 ## Organizations
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">get_organizations</a>(...) -> typing.Dict[str, Organization]</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L38-L68">get_organizations</a>(...) -> typing.Dict[str, Organization]</code></summary>
 <dl>
 <dd>
 
@@ -6594,7 +6594,7 @@ client.organizations.get_organizations(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">get_organization</a>(...) -> Organization</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L70-L101">get_organization</a>(...) -> Organization</code></summary>
 <dl>
 <dd>
 
@@ -6667,7 +6667,7 @@ client.organizations.get_organization(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">update_organization</a>(...) -> Organization</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L103-L215">update_organization</a>(...) -> Organization</code></summary>
 <dl>
 <dd>
 
@@ -6860,7 +6860,7 @@ client.organizations.update_organization(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">delete_organization</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L217-L248">delete_organization</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -6933,7 +6933,7 @@ client.organizations.delete_organization(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">list_organizations</a>(...) -> OrganizationPage</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L250-L294">list_organizations</a>(...) -> OrganizationPage</code></summary>
 <dl>
 <dd>
 
@@ -7022,7 +7022,7 @@ client.organizations.list_organizations(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">create_organization</a>(...) -> Organization</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L296-L398">create_organization</a>(...) -> Organization</code></summary>
 <dl>
 <dd>
 
@@ -7199,7 +7199,7 @@ client.organizations.create_organization(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">list_organization_fields</a>(...) -> TeamFieldDefinitions</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L400-L430">list_organization_fields</a>(...) -> TeamFieldDefinitions</code></summary>
 <dl>
 <dd>
 
@@ -7272,7 +7272,7 @@ client.organizations.list_organization_fields(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">create_organization_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L432-L495">create_organization_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -7355,7 +7355,7 @@ client.organizations.create_organization_field(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">get_organization_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L497-L530">get_organization_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -7437,7 +7437,7 @@ client.organizations.get_organization_field(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">update_organization_field</a>(...) -> TeamField</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L532-L600">update_organization_field</a>(...) -> TeamField</code></summary>
 <dl>
 <dd>
 
@@ -7529,7 +7529,7 @@ client.organizations.update_organization_field(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">delete_organization_field</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L602-L635">delete_organization_field</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -7611,7 +7611,7 @@ client.organizations.delete_organization_field(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py">update_organization_field_value</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.organizations.<a href="src/streak_crm/organizations/client.py#L637-L685">update_organization_field_value</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -7712,7 +7712,7 @@ client.organizations.update_organization_field_value(
 </details>
 
 ## Snippets
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L31-L74">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -7801,7 +7801,7 @@ client.snippets.list_pipeline_snippets(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">list_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L76-L116">list_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -7888,7 +7888,7 @@ client.snippets.list_snippets()
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">create_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L118-L180">create_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -8001,7 +8001,7 @@ client.snippets.create_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">get_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L182-L210">get_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -8074,7 +8074,7 @@ client.snippets.get_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">update_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L212-L278">update_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -8195,7 +8195,7 @@ client.snippets.update_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py">delete_snippet</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L280-L310">delete_snippet</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -8269,7 +8269,7 @@ client.snippets.delete_snippet(
 </details>
 
 ## Pipeline Stages
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py">list_stages</a>(...) -> typing.Dict[str, PipelineStage]</code></summary>
+<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L31-L61">list_stages</a>(...) -> typing.Dict[str, PipelineStage]</code></summary>
 <dl>
 <dd>
 
@@ -8342,7 +8342,7 @@ client.pipeline_stages.list_stages(
 </dl>
 </details>
 
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py">create_stage</a>(...) -> PipelineStage</code></summary>
+<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L63-L105">create_stage</a>(...) -> PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -8432,7 +8432,7 @@ client.pipeline_stages.create_stage(
 </dl>
 </details>
 
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py">get_stage</a>(...) -> PipelineStage</code></summary>
+<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L107-L140">get_stage</a>(...) -> PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -8514,7 +8514,7 @@ client.pipeline_stages.get_stage(
 </dl>
 </details>
 
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py">update_stage</a>(...) -> PipelineStage</code></summary>
+<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L142-L189">update_stage</a>(...) -> PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -8612,7 +8612,7 @@ client.pipeline_stages.update_stage(
 </dl>
 </details>
 
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py">delete_stage</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L191-L224">delete_stage</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -8695,7 +8695,7 @@ client.pipeline_stages.delete_stage(
 </details>
 
 ## Webhooks
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hooks_for_pipeline</a>(...) -> WebHookListResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L32-L75">get_web_hooks_for_pipeline</a>(...) -> WebHookListResponse</code></summary>
 <dl>
 <dd>
 
@@ -8784,7 +8784,7 @@ client.webhooks.get_web_hooks_for_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook_for_pipeline</a>(...) -> WebHook</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L77-L140">create_web_hook_for_pipeline</a>(...) -> WebHook</code></summary>
 <dl>
 <dd>
 
@@ -8867,7 +8867,7 @@ client.webhooks.create_web_hook_for_pipeline(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hooks_for_team</a>(...) -> WebHookListResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L142-L185">get_web_hooks_for_team</a>(...) -> WebHookListResponse</code></summary>
 <dl>
 <dd>
 
@@ -8956,7 +8956,7 @@ client.webhooks.get_web_hooks_for_team(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook_for_team</a>(...) -> WebHook</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L187-L250">create_web_hook_for_team</a>(...) -> WebHook</code></summary>
 <dl>
 <dd>
 
@@ -9039,7 +9039,7 @@ client.webhooks.create_web_hook_for_team(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">create_web_hook</a>(...) -> WebHook</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L252-L310">create_web_hook</a>(...) -> WebHook</code></summary>
 <dl>
 <dd>
 
@@ -9113,7 +9113,7 @@ client.webhooks.create_web_hook(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">get_web_hook</a>(...) -> WebHook</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L312-L340">get_web_hook</a>(...) -> WebHook</code></summary>
 <dl>
 <dd>
 
@@ -9186,7 +9186,7 @@ client.webhooks.get_web_hook(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">update_web_hook</a>(...) -> WebHook</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L342-L389">update_web_hook</a>(...) -> WebHook</code></summary>
 <dl>
 <dd>
 
@@ -9283,7 +9283,7 @@ client.webhooks.update_web_hook(
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py">delete_web_hook</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="src/streak_crm/webhooks/client.py#L391-L421">delete_web_hook</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -9357,7 +9357,7 @@ client.webhooks.delete_web_hook(
 </details>
 
 ## Teams
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">create_team</a>(...) -> Team</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L34-L73">create_team</a>(...) -> Team</code></summary>
 <dl>
 <dd>
 
@@ -9441,7 +9441,7 @@ client.teams.create_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">get_team</a>(...) -> Team</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L75-L104">get_team</a>(...) -> Team</code></summary>
 <dl>
 <dd>
 
@@ -9514,7 +9514,7 @@ client.teams.get_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">update_team</a>(...) -> Team</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L106-L190">update_team</a>(...) -> Team</code></summary>
 <dl>
 <dd>
 
@@ -9659,7 +9659,7 @@ client.teams.update_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py">get_current_user_teams</a>(...) -> TeamListResponseWithPaging</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L192-L228">get_current_user_teams</a>(...) -> TeamListResponseWithPaging</code></summary>
 <dl>
 <dd>
 

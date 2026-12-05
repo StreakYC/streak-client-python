@@ -95,7 +95,7 @@ class TestDefaultClientsWithoutAiohttp(unittest.TestCase):
 
             with self.assertRaises(RuntimeError) as ctx:
                 streak_crm._default_clients.DefaultAioHttpClient()
-            self.assertIn("pip install streak_crm[aiohttp]", str(ctx.exception))
+            self.assertIn("pip install streak-crm[aiohttp]", str(ctx.exception))
 
         importlib.reload(streak_crm._default_clients)
 

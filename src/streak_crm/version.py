@@ -1,3 +1,3 @@
 from importlib import metadata
 
-__version__ = metadata.version("streak_crm")
+__version__ = metadata.version("streak-crm")
