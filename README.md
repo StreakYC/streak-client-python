@@ -1,6 +1,6 @@
 # Streak Python Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FStreakYC%2Fstreak-client-python)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Streak492862%2FPython)
 [![pypi](https://img.shields.io/pypi/v/streak-crm)](https://pypi.python.org/pypi/streak-crm)
 
 The Streak Python library provides convenient access to the Streak APIs from Python.
@@ -27,7 +27,7 @@ pip install streak-crm
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/StreakYC/streak-client-python/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
