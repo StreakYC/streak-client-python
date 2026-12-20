@@ -6,6 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .snippet_template import SnippetTemplate
 from .snippet_type import SnippetType
 
 
@@ -31,10 +32,13 @@ class Snippet(UniversalBaseModel):
     snippet_text: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="snippetText"),
-        pydantic.Field(alias="snippetText", description="Email body, interpreted according to snippetType."),
+        pydantic.Field(
+            alias="snippetText",
+            description="Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.",
+        ),
     ] = None
     """
-    Email body, interpreted according to snippetType.
+    Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.
     """
 
     snippet_type: typing_extensions.Annotated[
@@ -48,7 +52,12 @@ class Snippet(UniversalBaseModel):
 
     subject: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional email subject.
+    Original email subject, if set.
+    """
+
+    template: typing.Optional[SnippetTemplate] = pydantic.Field(default=None)
+    """
+    Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.
     """
 
     snippet_key_shortcut: typing_extensions.Annotated[

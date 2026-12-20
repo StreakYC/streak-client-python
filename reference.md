@@ -1001,7 +1001,7 @@ client.boxes.update_field(
 <dl>
 <dd>
 
-Returns the box as one markdown document: an overview, its columns, contacts, organizations, linked boxes, tasks and pipeline, followed by its timeline. Every timestamp is ISO-8601 UTC. The document's structure is best-effort and may change; use the JSON endpoints for a stable contract.
+Returns the box as one markdown document: an overview, its columns, contacts, organizations, linked boxes, tasks and pipeline, followed by its timeline. Email attachments and files in the timeline carry a download link when Streak can serve the file. Drive folders and forms never have one. A Drive link downloads Google Docs, Slides and Drawings as PDF and Google Sheets as XLSX, and returns HTTP 413 for a file larger than 25 MB. Anyone with a link can download the file without signing in, for 48 hours after this response. Every timestamp is ISO-8601 UTC. The document's structure is best-effort and may change; use the JSON endpoints for a stable contract.
 </dd>
 </dl>
 </dd>
@@ -7712,7 +7712,7 @@ client.organizations.update_organization_field_value(
 </details>
 
 ## Snippets
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L31-L74">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L31-L79">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -7724,7 +7724,7 @@ client.organizations.update_organization_field_value(
 <dl>
 <dd>
 
-Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
 </dd>
 </dl>
 </dd>
@@ -7765,7 +7765,15 @@ client.snippets.list_pipeline_snippets(
 <dl>
 <dd>
 
-**pipeline_key:** `str` 
+**pipeline_key:** `str` — Key of the pipeline whose shared templates to list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_template:** `typing.Optional[bool]` — Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.
     
 </dd>
 </dl>
@@ -7801,7 +7809,7 @@ client.snippets.list_pipeline_snippets(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L76-L116">list_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L81-L127">list_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -7813,7 +7821,7 @@ client.snippets.list_pipeline_snippets(
 <dl>
 <dd>
 
-Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
 </dd>
 </dl>
 </dd>
@@ -7852,7 +7860,15 @@ client.snippets.list_snippets()
 <dl>
 <dd>
 
-**query:** `typing.Optional[str]` — Text to find in snippet names or shortcuts.
+**include_template:** `typing.Optional[bool]` — Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `typing.Optional[str]` — Case-insensitive text to find in names, shortcuts, subjects or visible email text. Omit to list snippets newest first.
     
 </dd>
 </dl>
@@ -7888,7 +7904,7 @@ client.snippets.list_snippets()
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L118-L180">create_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L129-L191">create_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -7900,7 +7916,7 @@ client.snippets.list_snippets()
 <dl>
 <dd>
 
-Creates a personal snippet, or shares it with the specified pipeline.
+Saves a reusable email template for Gmail, such as a follow-up or introduction. Give it a name so the user can find it, and optionally a shortcut to insert it while composing. The subject and body can contain variables for personalization. Omit pipelineKey for a personal snippet or supply it to share with that pipeline. Each call creates a separate template and sends no email.
 </dd>
 </dl>
 </dd>
@@ -7949,7 +7965,7 @@ client.snippets.create_snippet(
 <dl>
 <dd>
 
-**snippet_text:** `typing.Optional[str]` — Email body, in the format selected by snippetType.
+**snippet_text:** `typing.Optional[str]` — Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.
     
 </dd>
 </dl>
@@ -7957,7 +7973,7 @@ client.snippets.create_snippet(
 <dl>
 <dd>
 
-**snippet_type:** `typing.Optional[str]` — Format of the email body; omitted or null uses HTML.
+**snippet_type:** `typing.Optional[str]` — Use TEXT for plain text or HTML for markup. Defaults to HTML.
     
 </dd>
 </dl>
@@ -7973,7 +7989,7 @@ client.snippets.create_snippet(
 <dl>
 <dd>
 
-**snippet_key_shortcut:** `typing.Optional[str]` — Optional insertion shortcut.
+**snippet_key_shortcut:** `typing.Optional[str]` — Shortcut to type in Gmail to insert this template. Cannot start with + or @.
     
 </dd>
 </dl>
@@ -8001,7 +8017,7 @@ client.snippets.create_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L182-L210">get_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L193-L221">get_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -8013,7 +8029,7 @@ client.snippets.create_snippet(
 <dl>
 <dd>
 
-Returns a personal or shared snippet the user can access.
+Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
 </dd>
 </dl>
 </dd>
@@ -8074,7 +8090,7 @@ client.snippets.get_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L212-L278">update_snippet</a>(...) -> Snippet</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L223-L289">update_snippet</a>(...) -> Snippet</code></summary>
 <dl>
 <dd>
 
@@ -8086,7 +8102,7 @@ client.snippets.get_snippet(
 <dl>
 <dd>
 
-Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
 </dd>
 </dl>
 </dd>
@@ -8143,7 +8159,7 @@ client.snippets.update_snippet(
 <dl>
 <dd>
 
-**snippet_text:** `typing.Optional[str]` — New email body; an empty string clears the body.
+**snippet_text:** `typing.Optional[str]` — Entire replacement body in the existing snippetType format. An empty string clears it.
     
 </dd>
 </dl>
@@ -8159,7 +8175,7 @@ client.snippets.update_snippet(
 <dl>
 <dd>
 
-**snippet_key_shortcut:** `typing.Optional[str]` — New insertion shortcut; an empty string removes the shortcut.
+**snippet_key_shortcut:** `typing.Optional[str]` — New Gmail shortcut. Cannot start with + or @. An empty string removes it.
     
 </dd>
 </dl>
@@ -8195,7 +8211,7 @@ client.snippets.update_snippet(
 </dl>
 </details>
 
-<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L280-L310">delete_snippet</a>(...) -> OperationResponse</code></summary>
+<details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L291-L322">delete_snippet</a>(...) -> OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -8207,7 +8223,7 @@ client.snippets.update_snippet(
 <dl>
 <dd>
 
-Deletes a snippet the user has permission to update.
+Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
 </dd>
 </dl>
 </dd>
@@ -8248,7 +8264,7 @@ client.snippets.delete_snippet(
 <dl>
 <dd>
 
-**snippet_key:** `str` 
+**snippet_key:** `str` — Key of the saved template to delete.
     
 </dd>
 </dl>
@@ -9514,7 +9530,7 @@ client.teams.get_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L106-L190">update_team</a>(...) -> Team</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L106-L200">update_team</a>(...) -> Team</code></summary>
 <dl>
 <dd>
 
@@ -9591,6 +9607,22 @@ client.teams.update_team(
 <dl>
 <dd>
 
+**api_key_creation_restricted_to_owners:** `typing.Optional[bool]` — Whether only team owners can create API keys.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mcp_access_restricted_to_owners:** `typing.Optional[bool]` — Whether only team owners can connect to Streak through MCP.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **automatically_approve_join_requests:** `typing.Optional[bool]` — Whether requests to join the team are approved automatically.
     
 </dd>
@@ -9659,7 +9691,7 @@ client.teams.update_team(
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L192-L228">get_current_user_teams</a>(...) -> TeamListResponseWithPaging</code></summary>
+<details><summary><code>client.teams.<a href="src/streak_crm/teams/client.py#L202-L238">get_current_user_teams</a>(...) -> TeamListResponseWithPaging</code></summary>
 <dl>
 <dd>
 

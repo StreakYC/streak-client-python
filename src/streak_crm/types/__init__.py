@@ -143,6 +143,7 @@ if typing.TYPE_CHECKING:
     from .shared_draft_timeline_entry import SharedDraftTimelineEntry
     from .snippet import Snippet
     from .snippet_list_response_with_paging import SnippetListResponseWithPaging
+    from .snippet_template import SnippetTemplate
     from .snippet_type import SnippetType
     from .status import Status
     from .task import Task
@@ -326,6 +327,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SharedDraftTimelineEntry": ".shared_draft_timeline_entry",
     "Snippet": ".snippet",
     "SnippetListResponseWithPaging": ".snippet_list_response_with_paging",
+    "SnippetTemplate": ".snippet_template",
     "SnippetType": ".snippet_type",
     "Status": ".status",
     "Task": ".task",
@@ -533,6 +535,7 @@ __all__ = [
     "SharedDraftTimelineEntry",
     "Snippet",
     "SnippetListResponseWithPaging",
+    "SnippetTemplate",
     "SnippetType",
     "Status",
     "Task",

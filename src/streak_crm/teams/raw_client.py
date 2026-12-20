@@ -134,6 +134,8 @@ class RawTeamsClient:
         *,
         name: typing.Optional[str] = OMIT,
         sharing_restricted_to_team: typing.Optional[bool] = OMIT,
+        api_key_creation_restricted_to_owners: typing.Optional[bool] = OMIT,
+        mcp_access_restricted_to_owners: typing.Optional[bool] = OMIT,
         automatically_approve_join_requests: typing.Optional[bool] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -158,6 +160,12 @@ class RawTeamsClient:
 
         sharing_restricted_to_team : typing.Optional[bool]
             Whether sharing outside the team is restricted.
+
+        api_key_creation_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can create API keys.
+
+        mcp_access_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can connect to Streak through MCP.
 
         automatically_approve_join_requests : typing.Optional[bool]
             Whether requests to join the team are approved automatically.
@@ -194,6 +202,8 @@ class RawTeamsClient:
             json={
                 "name": name,
                 "sharingRestrictedToTeam": sharing_restricted_to_team,
+                "apiKeyCreationRestrictedToOwners": api_key_creation_restricted_to_owners,
+                "mcpAccessRestrictedToOwners": mcp_access_restricted_to_owners,
                 "automaticallyApproveJoinRequests": automatically_approve_join_requests,
                 "automaticallySendInvoiceEmails": automatically_send_invoice_emails,
                 "emailsToSendInvoiceTo": emails_to_send_invoice_to,
@@ -407,6 +417,8 @@ class AsyncRawTeamsClient:
         *,
         name: typing.Optional[str] = OMIT,
         sharing_restricted_to_team: typing.Optional[bool] = OMIT,
+        api_key_creation_restricted_to_owners: typing.Optional[bool] = OMIT,
+        mcp_access_restricted_to_owners: typing.Optional[bool] = OMIT,
         automatically_approve_join_requests: typing.Optional[bool] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -431,6 +443,12 @@ class AsyncRawTeamsClient:
 
         sharing_restricted_to_team : typing.Optional[bool]
             Whether sharing outside the team is restricted.
+
+        api_key_creation_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can create API keys.
+
+        mcp_access_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can connect to Streak through MCP.
 
         automatically_approve_join_requests : typing.Optional[bool]
             Whether requests to join the team are approved automatically.
@@ -467,6 +485,8 @@ class AsyncRawTeamsClient:
             json={
                 "name": name,
                 "sharingRestrictedToTeam": sharing_restricted_to_team,
+                "apiKeyCreationRestrictedToOwners": api_key_creation_restricted_to_owners,
+                "mcpAccessRestrictedToOwners": mcp_access_restricted_to_owners,
                 "automaticallyApproveJoinRequests": automatically_approve_join_requests,
                 "automaticallySendInvoiceEmails": automatically_send_invoice_emails,
                 "emailsToSendInvoiceTo": emails_to_send_invoice_to,

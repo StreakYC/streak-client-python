@@ -54,6 +54,29 @@ class Team(UniversalBaseModel):
     Whether sharing outside the team is restricted.
     """
 
+    api_key_creation_restricted_to_owners: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="apiKeyCreationRestrictedToOwners"),
+        pydantic.Field(
+            alias="apiKeyCreationRestrictedToOwners", description="Whether only team owners can create API keys."
+        ),
+    ]
+    """
+    Whether only team owners can create API keys.
+    """
+
+    mcp_access_restricted_to_owners: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="mcpAccessRestrictedToOwners"),
+        pydantic.Field(
+            alias="mcpAccessRestrictedToOwners",
+            description="Whether only team owners can connect to Streak through MCP.",
+        ),
+    ]
+    """
+    Whether only team owners can connect to Streak through MCP.
+    """
+
     automatically_approve_join_requests: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="automaticallyApproveJoinRequests"),

@@ -109,6 +109,8 @@ class TeamsClient:
         *,
         name: typing.Optional[str] = OMIT,
         sharing_restricted_to_team: typing.Optional[bool] = OMIT,
+        api_key_creation_restricted_to_owners: typing.Optional[bool] = OMIT,
+        mcp_access_restricted_to_owners: typing.Optional[bool] = OMIT,
         automatically_approve_join_requests: typing.Optional[bool] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -133,6 +135,12 @@ class TeamsClient:
 
         sharing_restricted_to_team : typing.Optional[bool]
             Whether sharing outside the team is restricted.
+
+        api_key_creation_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can create API keys.
+
+        mcp_access_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can connect to Streak through MCP.
 
         automatically_approve_join_requests : typing.Optional[bool]
             Whether requests to join the team are approved automatically.
@@ -178,6 +186,8 @@ class TeamsClient:
             team_key,
             name=name,
             sharing_restricted_to_team=sharing_restricted_to_team,
+            api_key_creation_restricted_to_owners=api_key_creation_restricted_to_owners,
+            mcp_access_restricted_to_owners=mcp_access_restricted_to_owners,
             automatically_approve_join_requests=automatically_approve_join_requests,
             automatically_send_invoice_emails=automatically_send_invoice_emails,
             emails_to_send_invoice_to=emails_to_send_invoice_to,
@@ -337,6 +347,8 @@ class AsyncTeamsClient:
         *,
         name: typing.Optional[str] = OMIT,
         sharing_restricted_to_team: typing.Optional[bool] = OMIT,
+        api_key_creation_restricted_to_owners: typing.Optional[bool] = OMIT,
+        mcp_access_restricted_to_owners: typing.Optional[bool] = OMIT,
         automatically_approve_join_requests: typing.Optional[bool] = OMIT,
         automatically_send_invoice_emails: typing.Optional[bool] = OMIT,
         emails_to_send_invoice_to: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -361,6 +373,12 @@ class AsyncTeamsClient:
 
         sharing_restricted_to_team : typing.Optional[bool]
             Whether sharing outside the team is restricted.
+
+        api_key_creation_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can create API keys.
+
+        mcp_access_restricted_to_owners : typing.Optional[bool]
+            Whether only team owners can connect to Streak through MCP.
 
         automatically_approve_join_requests : typing.Optional[bool]
             Whether requests to join the team are approved automatically.
@@ -414,6 +432,8 @@ class AsyncTeamsClient:
             team_key,
             name=name,
             sharing_restricted_to_team=sharing_restricted_to_team,
+            api_key_creation_restricted_to_owners=api_key_creation_restricted_to_owners,
+            mcp_access_restricted_to_owners=mcp_access_restricted_to_owners,
             automatically_approve_join_requests=automatically_approve_join_requests,
             automatically_send_invoice_emails=automatically_send_invoice_emails,
             emails_to_send_invoice_to=emails_to_send_invoice_to,
