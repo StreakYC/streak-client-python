@@ -1,5 +1,5 @@
 # Reference
-<details><summary><code>client.<a href="src/streak_crm/client.py#L141-L201">search</a>(...) -> SearchResponse</code></summary>
+<details><summary><code>client.<a href="src/streak_crm/client.py#L139-L199">search</a>(...) -> SearchResponse</code></summary>
 <dl>
 <dd>
 
@@ -1989,984 +1989,6 @@ client.boxes.batch_update_boxes(
 <dd>
 
 **override_validator:** `typing.Optional[bool]` — Override blocking box validation rules when the current user has permission.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Pipelines
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L39-L69">list_fields</a>(...) -> typing.List[PipelineField]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the fields in a pipeline in their stored order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.list_fields(
-    pipeline_key="pipelineKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L71-L104">get_field</a>(...) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a field by its key within a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.get_field(
-    pipeline_key="pipelineKey",
-    field_key="fieldKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**field_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L106-L177">update_field</a>(...) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates a field's name, default value, options, or AI settings.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.update_field(
-    pipeline_key="pipelineKey",
-    field_key="fieldKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**field_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**add_only:** `typing.Optional[bool]` — Append dropdown or tag options while retaining existing options. Defaults to false.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `typing.Optional[str]` — New field name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**default_value:** `typing.Optional[str]` — New default value or formula.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dropdown_settings:** `typing.Optional[PipelineFieldDropdownSettingsUpdate]` — Dropdown options to apply.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**tag_settings:** `typing.Optional[PipelineFieldTagSettingsUpdate]` — Tag options to apply.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**ai_settings:** `typing.Optional[PipelineFieldAiSettingsUpdate]` — AI settings to update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L179-L212">delete_field</a>(...) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes a custom field and clears the value from all the pipeline's boxes.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.delete_field(
-    pipeline_key="pipelineKey",
-    field_key="fieldKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**field_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L214-L255">list_pipelines</a>(...) -> PipelineListResponseWithPaging</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists pipelines accessible to the current user.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.list_pipelines()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**sort_by:** `typing.Optional[str]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**limit:** `typing.Optional[int]` — Number of items to return.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `typing.Optional[int]` — Zero-based page number
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L257-L336">create_pipeline</a>(...) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a basic pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.create_pipeline(
-    name="name",
-    team_key="teamKey",
-    stages=[
-        "stages"
-    ],
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `str` — Pipeline name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**team_key:** `str` — Key for the team that will own the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stages:** `typing.List[str]` — Stage names in display order.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**icon:** `typing.Optional[str]` — Pipeline icon name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `typing.Optional[str]` — Pipeline description.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**template_type:** `typing.Optional[str]` — Template identifier associated with the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fields:** `typing.Optional[typing.List[PipelineFieldCreate]]` — Fields to create in the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**default_permission_set_name:** `typing.Optional[str]` — Default permission set for users without an explicit assignment.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sharing_restricted_to_team:** `typing.Optional[bool]` — Whether sharing is restricted to members of the owning team.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L338-L366">get_pipeline</a>(...) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a pipeline by key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.get_pipeline(
-    pipeline_key="pipelineKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L368-L454">update_pipeline</a>(...) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates the supplied Pipeline fields. Omitted fields remain unchanged.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.update_pipeline(
-    pipeline_key="pipelineKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**team_key:** `typing.Optional[str]` — New team key. Omit to keep the current team.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**icon:** `typing.Optional[str]` — New icon. Omit to keep the current icon.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `typing.Optional[str]` — New name. Omit to keep the current name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `typing.Optional[str]` — New description. Omit to keep the current description.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sharing_restricted_to_team:** `typing.Optional[bool]` — New team sharing restriction. Omit to keep the current value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stage_order:** `typing.Optional[typing.List[str]]` — Complete stage order. Omit to keep the current order; an empty list is invalid.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stage_color_theme:** `typing.Optional[str]` — New stage color theme. Omit to keep the current theme.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**custom_permission_sets:** `typing.Optional[typing.Dict[str, typing.Optional[PipelinePermissionSetInput]]]` — Replacement custom permission sets. Omit to keep existing sets.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**default_permission_set_name:** `typing.Optional[str]` — New default permission set. Omit to keep the current value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**acl_entries:** `typing.Optional[typing.List[PipelineSharingEntryInput]]` — Replacement sharing entries. Omit to keep existing sharing; an empty list is invalid.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L456-L486">delete_pipeline</a>(...) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes an empty pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.delete_pipeline(
-    pipeline_key="pipelineKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L488-L537">create_field</a>(...) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a custom field in a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipelines.create_field(
-    pipeline_key="pipelineKey",
-    name="name",
-    type="TEXT_INPUT",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `PipelineFieldCreate` 
     
 </dd>
 </dl>
@@ -7711,6 +6733,534 @@ client.organizations.update_organization_field_value(
 </dl>
 </details>
 
+## Pipelines
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L42-L83">list_pipelines</a>(...) -> PipelineListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists pipelines accessible to the current user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.list_pipelines()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L85-L164">create_pipeline</a>(...) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a basic pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.create_pipeline(
+    name="name",
+    team_key="teamKey",
+    stages=[
+        "stages"
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — Pipeline name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**team_key:** `str` — Key for the team that will own the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stages:** `typing.List[str]` — Stage names in display order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `typing.Optional[str]` — Pipeline icon name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — Pipeline description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**template_type:** `typing.Optional[str]` — Template identifier associated with the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.List[PipelineFieldCreate]]` — Fields to create in the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**default_permission_set_name:** `typing.Optional[str]` — Default permission set for users without an explicit assignment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sharing_restricted_to_team:** `typing.Optional[bool]` — Whether sharing is restricted to members of the owning team.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L166-L194">get_pipeline</a>(...) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a pipeline by key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.get_pipeline(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L196-L282">update_pipeline</a>(...) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied Pipeline fields. Omitted fields remain unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.update_pipeline(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**team_key:** `typing.Optional[str]` — New team key. Omit to keep the current team.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `typing.Optional[str]` — New icon. Omit to keep the current icon.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — New name. Omit to keep the current name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — New description. Omit to keep the current description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sharing_restricted_to_team:** `typing.Optional[bool]` — New team sharing restriction. Omit to keep the current value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_order:** `typing.Optional[typing.List[str]]` — Complete stage order. Omit to keep the current order; an empty list is invalid.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_color_theme:** `typing.Optional[str]` — New stage color theme. Omit to keep the current theme.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**custom_permission_sets:** `typing.Optional[typing.Dict[str, typing.Optional[PipelinePermissionSetInput]]]` — Replacement custom permission sets. Omit to keep existing sets.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**default_permission_set_name:** `typing.Optional[str]` — New default permission set. Omit to keep the current value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**acl_entries:** `typing.Optional[typing.List[PipelineSharingEntryInput]]` — Replacement sharing entries. Omit to keep existing sharing; an empty list is invalid.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.<a href="src/streak_crm/pipelines/client.py#L284-L314">delete_pipeline</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an empty pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.delete_pipeline(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Snippets
 <details><summary><code>client.snippets.<a href="src/streak_crm/snippets/client.py#L31-L79">list_pipeline_snippets</a>(...) -> SnippetListResponseWithPaging</code></summary>
 <dl>
@@ -8265,432 +7815,6 @@ client.snippets.delete_snippet(
 <dd>
 
 **snippet_key:** `str` — Key of the saved template to delete.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Pipeline Stages
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L31-L61">list_stages</a>(...) -> typing.Dict[str, PipelineStage]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the pipeline's stages keyed by stage key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipeline_stages.list_stages(
-    pipeline_key="pipelineKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L63-L105">create_stage</a>(...) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a stage at the end of the pipeline's stage order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipeline_stages.create_stage(
-    pipeline_key="pipelineKey",
-    name="name",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `str` — Nonempty name of the new stage.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**color:** `typing.Optional[PipelineStageColor]` — Custom stage colors. Omit or set to null to use the pipeline theme.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L107-L140">get_stage</a>(...) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a stage in a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipeline_stages.get_stage(
-    pipeline_key="pipelineKey",
-    stage_key="stageKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stage_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L142-L189">update_stage</a>(...) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates the supplied stage name or colors.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipeline_stages.update_stage(
-    pipeline_key="pipelineKey",
-    stage_key="stageKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stage_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `typing.Optional[str]` — Nonempty new stage name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**color:** `typing.Optional[PipelineStageColor]` — Custom stage colors. Set both foregroundColor and backgroundColor to empty strings to reset to the pipeline theme.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipeline_stages.<a href="src/streak_crm/pipeline_stages/client.py#L191-L224">delete_stage</a>(...) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes an empty stage. The final stage in a pipeline cannot be deleted.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from streak_crm import Streak
-from streak_crm.environment import StreakEnvironment
-
-client = Streak(
-    token="<token>",
-    environment=StreakEnvironment.DEFAULT,
-)
-
-client.pipeline_stages.delete_stage(
-    pipeline_key="pipelineKey",
-    stage_key="stageKey",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipeline_key:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stage_key:** `str` 
     
 </dd>
 </dl>
@@ -9751,6 +8875,883 @@ client.teams.get_current_user_teams()
 <dd>
 
 **page:** `typing.Optional[int]` — Zero-based page number
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pipelines Fields
+<details><summary><code>client.pipelines.fields.<a href="src/streak_crm/pipelines/fields/client.py#L34-L64">list</a>(...) -> typing.List[PipelineField]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the fields in a pipeline in their stored order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.fields.list(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.<a href="src/streak_crm/pipelines/fields/client.py#L66-L99">get</a>(...) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a field by its key within a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.fields.get(
+    pipeline_key="pipelineKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.<a href="src/streak_crm/pipelines/fields/client.py#L101-L172">update</a>(...) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a field's name, default value, options, or AI settings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.fields.update(
+    pipeline_key="pipelineKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_only:** `typing.Optional[bool]` — Append dropdown or tag options while retaining existing options. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — New field name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**default_value:** `typing.Optional[str]` — New default value or formula.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dropdown_settings:** `typing.Optional[PipelineFieldDropdownSettingsUpdate]` — Dropdown options to apply.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tag_settings:** `typing.Optional[PipelineFieldTagSettingsUpdate]` — Tag options to apply.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ai_settings:** `typing.Optional[PipelineFieldAiSettingsUpdate]` — AI settings to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.<a href="src/streak_crm/pipelines/fields/client.py#L174-L207">delete</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom field and clears the value from all the pipeline's boxes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.fields.delete(
+    pipeline_key="pipelineKey",
+    field_key="fieldKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.<a href="src/streak_crm/pipelines/fields/client.py#L209-L258">create</a>(...) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom field in a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.fields.create(
+    pipeline_key="pipelineKey",
+    name="name",
+    type="TEXT_INPUT",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PipelineFieldCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pipelines Stages
+<details><summary><code>client.pipelines.stages.<a href="src/streak_crm/pipelines/stages/client.py#L31-L61">list</a>(...) -> typing.Dict[str, PipelineStage]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the pipeline's stages keyed by stage key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.stages.list(
+    pipeline_key="pipelineKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.<a href="src/streak_crm/pipelines/stages/client.py#L63-L105">create</a>(...) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a stage at the end of the pipeline's stage order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.stages.create(
+    pipeline_key="pipelineKey",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — Nonempty name of the new stage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `typing.Optional[PipelineStageColor]` — Custom stage colors. Omit or set to null to use the pipeline theme.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.<a href="src/streak_crm/pipelines/stages/client.py#L107-L140">get</a>(...) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a stage in a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.stages.get(
+    pipeline_key="pipelineKey",
+    stage_key="stageKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.<a href="src/streak_crm/pipelines/stages/client.py#L142-L189">update</a>(...) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied stage name or colors.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.stages.update(
+    pipeline_key="pipelineKey",
+    stage_key="stageKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — Nonempty new stage name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `typing.Optional[PipelineStageColor]` — Custom stage colors. Set both foregroundColor and backgroundColor to empty strings to reset to the pipeline theme.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.<a href="src/streak_crm/pipelines/stages/client.py#L191-L224">delete</a>(...) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an empty stage. The final stage in a pipeline cannot be deleted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.pipelines.stages.delete(
+    pipeline_key="pipelineKey",
+    stage_key="stageKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipeline_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage_key:** `str` 
     
 </dd>
 </dl>

@@ -19,7 +19,6 @@ if typing.TYPE_CHECKING:
     from .contacts.client import AsyncContactsClient, ContactsClient
     from .meetings.client import AsyncMeetingsClient, MeetingsClient
     from .organizations.client import AsyncOrganizationsClient, OrganizationsClient
-    from .pipeline_stages.client import AsyncPipelineStagesClient, PipelineStagesClient
     from .pipelines.client import AsyncPipelinesClient, PipelinesClient
     from .snippets.client import AsyncSnippetsClient, SnippetsClient
     from .tasks.client import AsyncTasksClient, TasksClient
@@ -115,15 +114,14 @@ class Streak:
         self._raw_client = RawStreak(client_wrapper=self._client_wrapper)
         self._api_keys: typing.Optional[ApiKeysClient] = None
         self._boxes: typing.Optional[BoxesClient] = None
-        self._pipelines: typing.Optional[PipelinesClient] = None
         self._users: typing.Optional[UsersClient] = None
         self._comments: typing.Optional[CommentsClient] = None
         self._meetings: typing.Optional[MeetingsClient] = None
         self._tasks: typing.Optional[TasksClient] = None
         self._contacts: typing.Optional[ContactsClient] = None
         self._organizations: typing.Optional[OrganizationsClient] = None
+        self._pipelines: typing.Optional[PipelinesClient] = None
         self._snippets: typing.Optional[SnippetsClient] = None
-        self._pipeline_stages: typing.Optional[PipelineStagesClient] = None
         self._webhooks: typing.Optional[WebhooksClient] = None
         self._teams: typing.Optional[TeamsClient] = None
 
@@ -217,14 +215,6 @@ class Streak:
         return self._boxes
 
     @property
-    def pipelines(self):
-        if self._pipelines is None:
-            from .pipelines.client import PipelinesClient  # noqa: E402
-
-            self._pipelines = PipelinesClient(client_wrapper=self._client_wrapper)
-        return self._pipelines
-
-    @property
     def users(self):
         if self._users is None:
             from .users.client import UsersClient  # noqa: E402
@@ -273,20 +263,20 @@ class Streak:
         return self._organizations
 
     @property
+    def pipelines(self):
+        if self._pipelines is None:
+            from .pipelines.client import PipelinesClient  # noqa: E402
+
+            self._pipelines = PipelinesClient(client_wrapper=self._client_wrapper)
+        return self._pipelines
+
+    @property
     def snippets(self):
         if self._snippets is None:
             from .snippets.client import SnippetsClient  # noqa: E402
 
             self._snippets = SnippetsClient(client_wrapper=self._client_wrapper)
         return self._snippets
-
-    @property
-    def pipeline_stages(self):
-        if self._pipeline_stages is None:
-            from .pipeline_stages.client import PipelineStagesClient  # noqa: E402
-
-            self._pipeline_stages = PipelineStagesClient(client_wrapper=self._client_wrapper)
-        return self._pipeline_stages
 
     @property
     def webhooks(self):
@@ -413,15 +403,14 @@ class AsyncStreak:
         self._raw_client = AsyncRawStreak(client_wrapper=self._client_wrapper)
         self._api_keys: typing.Optional[AsyncApiKeysClient] = None
         self._boxes: typing.Optional[AsyncBoxesClient] = None
-        self._pipelines: typing.Optional[AsyncPipelinesClient] = None
         self._users: typing.Optional[AsyncUsersClient] = None
         self._comments: typing.Optional[AsyncCommentsClient] = None
         self._meetings: typing.Optional[AsyncMeetingsClient] = None
         self._tasks: typing.Optional[AsyncTasksClient] = None
         self._contacts: typing.Optional[AsyncContactsClient] = None
         self._organizations: typing.Optional[AsyncOrganizationsClient] = None
+        self._pipelines: typing.Optional[AsyncPipelinesClient] = None
         self._snippets: typing.Optional[AsyncSnippetsClient] = None
-        self._pipeline_stages: typing.Optional[AsyncPipelineStagesClient] = None
         self._webhooks: typing.Optional[AsyncWebhooksClient] = None
         self._teams: typing.Optional[AsyncTeamsClient] = None
 
@@ -523,14 +512,6 @@ class AsyncStreak:
         return self._boxes
 
     @property
-    def pipelines(self):
-        if self._pipelines is None:
-            from .pipelines.client import AsyncPipelinesClient  # noqa: E402
-
-            self._pipelines = AsyncPipelinesClient(client_wrapper=self._client_wrapper)
-        return self._pipelines
-
-    @property
     def users(self):
         if self._users is None:
             from .users.client import AsyncUsersClient  # noqa: E402
@@ -579,20 +560,20 @@ class AsyncStreak:
         return self._organizations
 
     @property
+    def pipelines(self):
+        if self._pipelines is None:
+            from .pipelines.client import AsyncPipelinesClient  # noqa: E402
+
+            self._pipelines = AsyncPipelinesClient(client_wrapper=self._client_wrapper)
+        return self._pipelines
+
+    @property
     def snippets(self):
         if self._snippets is None:
             from .snippets.client import AsyncSnippetsClient  # noqa: E402
 
             self._snippets = AsyncSnippetsClient(client_wrapper=self._client_wrapper)
         return self._snippets
-
-    @property
-    def pipeline_stages(self):
-        if self._pipeline_stages is None:
-            from .pipeline_stages.client import AsyncPipelineStagesClient  # noqa: E402
-
-            self._pipeline_stages = AsyncPipelineStagesClient(client_wrapper=self._client_wrapper)
-        return self._pipeline_stages
 
     @property
     def webhooks(self):

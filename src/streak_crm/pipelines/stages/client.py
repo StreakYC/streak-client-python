@@ -2,33 +2,33 @@
 
 import typing
 
-from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
-from ..core.request_options import RequestOptions
-from ..types.operation_response import OperationResponse
-from ..types.pipeline_stage import PipelineStage
-from ..types.pipeline_stage_color import PipelineStageColor
-from .raw_client import AsyncRawPipelineStagesClient, RawPipelineStagesClient
+from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ...core.request_options import RequestOptions
+from ...types.operation_response import OperationResponse
+from ...types.pipeline_stage import PipelineStage
+from ...types.pipeline_stage_color import PipelineStageColor
+from .raw_client import AsyncRawStagesClient, RawStagesClient
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
 
 
-class PipelineStagesClient:
+class StagesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
-        self._raw_client = RawPipelineStagesClient(client_wrapper=client_wrapper)
+        self._raw_client = RawStagesClient(client_wrapper=client_wrapper)
 
     @property
-    def with_raw_response(self) -> RawPipelineStagesClient:
+    def with_raw_response(self) -> RawStagesClient:
         """
         Retrieves a raw implementation of this client that returns raw responses.
 
         Returns
         -------
-        RawPipelineStagesClient
+        RawStagesClient
         """
         return self._raw_client
 
-    def list_stages(
+    def list(
         self, pipeline_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.Dict[str, PipelineStage]:
         """
@@ -53,14 +53,14 @@ class PipelineStagesClient:
         client = Streak(
             token="YOUR_TOKEN",
         )
-        client.pipeline_stages.list_stages(
+        client.pipelines.stages.list(
             pipeline_key="pipelineKey",
         )
         """
-        _response = self._raw_client.list_stages(pipeline_key, request_options=request_options)
+        _response = self._raw_client.list(pipeline_key, request_options=request_options)
         return _response.data
 
-    def create_stage(
+    def create(
         self,
         pipeline_key: str,
         *,
@@ -96,15 +96,15 @@ class PipelineStagesClient:
         client = Streak(
             token="YOUR_TOKEN",
         )
-        client.pipeline_stages.create_stage(
+        client.pipelines.stages.create(
             pipeline_key="pipelineKey",
             name="name",
         )
         """
-        _response = self._raw_client.create_stage(pipeline_key, name=name, color=color, request_options=request_options)
+        _response = self._raw_client.create(pipeline_key, name=name, color=color, request_options=request_options)
         return _response.data
 
-    def get_stage(
+    def get(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> PipelineStage:
         """
@@ -131,15 +131,15 @@ class PipelineStagesClient:
         client = Streak(
             token="YOUR_TOKEN",
         )
-        client.pipeline_stages.get_stage(
+        client.pipelines.stages.get(
             pipeline_key="pipelineKey",
             stage_key="stageKey",
         )
         """
-        _response = self._raw_client.get_stage(pipeline_key, stage_key, request_options=request_options)
+        _response = self._raw_client.get(pipeline_key, stage_key, request_options=request_options)
         return _response.data
 
-    def update_stage(
+    def update(
         self,
         pipeline_key: str,
         stage_key: str,
@@ -178,17 +178,17 @@ class PipelineStagesClient:
         client = Streak(
             token="YOUR_TOKEN",
         )
-        client.pipeline_stages.update_stage(
+        client.pipelines.stages.update(
             pipeline_key="pipelineKey",
             stage_key="stageKey",
         )
         """
-        _response = self._raw_client.update_stage(
+        _response = self._raw_client.update(
             pipeline_key, stage_key, name=name, color=color, request_options=request_options
         )
         return _response.data
 
-    def delete_stage(
+    def delete(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> OperationResponse:
         """
@@ -215,31 +215,31 @@ class PipelineStagesClient:
         client = Streak(
             token="YOUR_TOKEN",
         )
-        client.pipeline_stages.delete_stage(
+        client.pipelines.stages.delete(
             pipeline_key="pipelineKey",
             stage_key="stageKey",
         )
         """
-        _response = self._raw_client.delete_stage(pipeline_key, stage_key, request_options=request_options)
+        _response = self._raw_client.delete(pipeline_key, stage_key, request_options=request_options)
         return _response.data
 
 
-class AsyncPipelineStagesClient:
+class AsyncStagesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
-        self._raw_client = AsyncRawPipelineStagesClient(client_wrapper=client_wrapper)
+        self._raw_client = AsyncRawStagesClient(client_wrapper=client_wrapper)
 
     @property
-    def with_raw_response(self) -> AsyncRawPipelineStagesClient:
+    def with_raw_response(self) -> AsyncRawStagesClient:
         """
         Retrieves a raw implementation of this client that returns raw responses.
 
         Returns
         -------
-        AsyncRawPipelineStagesClient
+        AsyncRawStagesClient
         """
         return self._raw_client
 
-    async def list_stages(
+    async def list(
         self, pipeline_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.Dict[str, PipelineStage]:
         """
@@ -269,17 +269,17 @@ class AsyncPipelineStagesClient:
 
 
         async def main() -> None:
-            await client.pipeline_stages.list_stages(
+            await client.pipelines.stages.list(
                 pipeline_key="pipelineKey",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list_stages(pipeline_key, request_options=request_options)
+        _response = await self._raw_client.list(pipeline_key, request_options=request_options)
         return _response.data
 
-    async def create_stage(
+    async def create(
         self,
         pipeline_key: str,
         *,
@@ -320,7 +320,7 @@ class AsyncPipelineStagesClient:
 
 
         async def main() -> None:
-            await client.pipeline_stages.create_stage(
+            await client.pipelines.stages.create(
                 pipeline_key="pipelineKey",
                 name="name",
             )
@@ -328,12 +328,10 @@ class AsyncPipelineStagesClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create_stage(
-            pipeline_key, name=name, color=color, request_options=request_options
-        )
+        _response = await self._raw_client.create(pipeline_key, name=name, color=color, request_options=request_options)
         return _response.data
 
-    async def get_stage(
+    async def get(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> PipelineStage:
         """
@@ -365,7 +363,7 @@ class AsyncPipelineStagesClient:
 
 
         async def main() -> None:
-            await client.pipeline_stages.get_stage(
+            await client.pipelines.stages.get(
                 pipeline_key="pipelineKey",
                 stage_key="stageKey",
             )
@@ -373,10 +371,10 @@ class AsyncPipelineStagesClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.get_stage(pipeline_key, stage_key, request_options=request_options)
+        _response = await self._raw_client.get(pipeline_key, stage_key, request_options=request_options)
         return _response.data
 
-    async def update_stage(
+    async def update(
         self,
         pipeline_key: str,
         stage_key: str,
@@ -420,7 +418,7 @@ class AsyncPipelineStagesClient:
 
 
         async def main() -> None:
-            await client.pipeline_stages.update_stage(
+            await client.pipelines.stages.update(
                 pipeline_key="pipelineKey",
                 stage_key="stageKey",
             )
@@ -428,12 +426,12 @@ class AsyncPipelineStagesClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update_stage(
+        _response = await self._raw_client.update(
             pipeline_key, stage_key, name=name, color=color, request_options=request_options
         )
         return _response.data
 
-    async def delete_stage(
+    async def delete(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> OperationResponse:
         """
@@ -465,7 +463,7 @@ class AsyncPipelineStagesClient:
 
 
         async def main() -> None:
-            await client.pipeline_stages.delete_stage(
+            await client.pipelines.stages.delete(
                 pipeline_key="pipelineKey",
                 stage_key="stageKey",
             )
@@ -473,5 +471,5 @@ class AsyncPipelineStagesClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.delete_stage(pipeline_key, stage_key, request_options=request_options)
+        _response = await self._raw_client.delete(pipeline_key, stage_key, request_options=request_options)
         return _response.data

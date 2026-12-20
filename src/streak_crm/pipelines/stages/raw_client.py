@@ -3,28 +3,28 @@
 import typing
 from json.decoder import JSONDecodeError
 
-from ..core.api_error import ApiError
-from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
-from ..core.http_response import AsyncHttpResponse, HttpResponse
-from ..core.jsonable_encoder import encode_path_param
-from ..core.parse_error import ParsingError
-from ..core.pydantic_utilities import parse_obj_as
-from ..core.request_options import RequestOptions
-from ..core.serialization import convert_and_respect_annotation_metadata
-from ..types.operation_response import OperationResponse
-from ..types.pipeline_stage import PipelineStage
-from ..types.pipeline_stage_color import PipelineStageColor
+from ...core.api_error import ApiError
+from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ...core.http_response import AsyncHttpResponse, HttpResponse
+from ...core.jsonable_encoder import encode_path_param
+from ...core.parse_error import ParsingError
+from ...core.pydantic_utilities import parse_obj_as
+from ...core.request_options import RequestOptions
+from ...core.serialization import convert_and_respect_annotation_metadata
+from ...types.operation_response import OperationResponse
+from ...types.pipeline_stage import PipelineStage
+from ...types.pipeline_stage_color import PipelineStageColor
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
 
 
-class RawPipelineStagesClient:
+class RawStagesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def list_stages(
+    def list(
         self, pipeline_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[typing.Dict[str, PipelineStage]]:
         """
@@ -66,7 +66,7 @@ class RawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def create_stage(
+    def create(
         self,
         pipeline_key: str,
         *,
@@ -129,7 +129,7 @@ class RawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def get_stage(
+    def get(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[PipelineStage]:
         """
@@ -173,7 +173,7 @@ class RawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def update_stage(
+    def update(
         self,
         pipeline_key: str,
         stage_key: str,
@@ -239,7 +239,7 @@ class RawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def delete_stage(
+    def delete(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[OperationResponse]:
         """
@@ -284,11 +284,11 @@ class RawPipelineStagesClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
 
-class AsyncRawPipelineStagesClient:
+class AsyncRawStagesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def list_stages(
+    async def list(
         self, pipeline_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[typing.Dict[str, PipelineStage]]:
         """
@@ -330,7 +330,7 @@ class AsyncRawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def create_stage(
+    async def create(
         self,
         pipeline_key: str,
         *,
@@ -393,7 +393,7 @@ class AsyncRawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def get_stage(
+    async def get(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[PipelineStage]:
         """
@@ -437,7 +437,7 @@ class AsyncRawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def update_stage(
+    async def update(
         self,
         pipeline_key: str,
         stage_key: str,
@@ -503,7 +503,7 @@ class AsyncRawPipelineStagesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def delete_stage(
+    async def delete(
         self, pipeline_key: str, stage_key: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[OperationResponse]:
         """
