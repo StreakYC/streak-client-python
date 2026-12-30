@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.agent_trigger_body import AgentTriggerBody
 from ..types.colored_icon_body import ColoredIconBody
 from ..types.list_indicator import ListIndicator
 from ..types.notification_channel import NotificationChannel
@@ -190,6 +191,76 @@ class UsersClient:
         )
         """
         _response = self._raw_client.get_users_on_team(team_key, request_options=request_options)
+        return _response.data
+
+    def create_agent_user(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        playbook: str,
+        assignment_mode: typing.Optional[str] = OMIT,
+        status: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
+        triggers: typing.Optional[typing.Sequence[AgentTriggerBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> User:
+        """
+        Creates an agent on the team with the supplied playbook and returns its user record.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name to assign to the new agent user.
+
+        playbook : str
+            Markdown playbook that controls the new agent user's behavior.
+
+        assignment_mode : typing.Optional[str]
+            MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+
+        status : typing.Optional[str]
+            Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for the new agent user.
+
+        triggers : typing.Optional[typing.Sequence[AgentTriggerBody]]
+            What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        User
+            OK
+
+        Examples
+        --------
+        from streak_crm import Streak
+
+        client = Streak(
+            token="YOUR_TOKEN",
+        )
+        client.users.create_agent_user(
+            team_key="teamKey",
+            name="name",
+            playbook="playbook",
+        )
+        """
+        _response = self._raw_client.create_agent_user(
+            team_key,
+            name=name,
+            playbook=playbook,
+            assignment_mode=assignment_mode,
+            status=status,
+            avatar_icon=avatar_icon,
+            triggers=triggers,
+            request_options=request_options,
+        )
         return _response.data
 
     def get_user_settings(self, *, request_options: typing.Optional[RequestOptions] = None) -> UserSettings:
@@ -567,6 +638,84 @@ class AsyncUsersClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_users_on_team(team_key, request_options=request_options)
+        return _response.data
+
+    async def create_agent_user(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        playbook: str,
+        assignment_mode: typing.Optional[str] = OMIT,
+        status: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
+        triggers: typing.Optional[typing.Sequence[AgentTriggerBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> User:
+        """
+        Creates an agent on the team with the supplied playbook and returns its user record.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name to assign to the new agent user.
+
+        playbook : str
+            Markdown playbook that controls the new agent user's behavior.
+
+        assignment_mode : typing.Optional[str]
+            MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+
+        status : typing.Optional[str]
+            Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for the new agent user.
+
+        triggers : typing.Optional[typing.Sequence[AgentTriggerBody]]
+            What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        User
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from streak_crm import AsyncStreak
+
+        client = AsyncStreak(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.create_agent_user(
+                team_key="teamKey",
+                name="name",
+                playbook="playbook",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_agent_user(
+            team_key,
+            name=name,
+            playbook=playbook,
+            assignment_mode=assignment_mode,
+            status=status,
+            avatar_icon=avatar_icon,
+            triggers=triggers,
+            request_options=request_options,
+        )
         return _response.data
 
     async def get_user_settings(self, *, request_options: typing.Optional[RequestOptions] = None) -> UserSettings:

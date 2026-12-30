@@ -59,11 +59,11 @@ class Task(UniversalBaseModel):
         FieldMetadata(alias="assignedTo"),
         pydantic.Field(
             alias="assignedTo",
-            description="Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.",
+            description="Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.",
         ),
     ]
     """
-    Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.
+    Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.
     """
 
     creation_date: typing_extensions.Annotated[

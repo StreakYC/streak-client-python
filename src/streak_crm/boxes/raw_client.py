@@ -86,7 +86,7 @@ class RawBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -114,8 +114,8 @@ class RawBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -157,10 +157,8 @@ class RawBoxesClient:
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]],
                     direction="write",
                 ),
-                "assignedToSharingEntries": convert_and_respect_annotation_metadata(
-                    object_=assigned_to_sharing_entries,
-                    annotation=typing.Optional[typing.Sequence[AssigneeInput]],
-                    direction="write",
+                "assignedTo": convert_and_respect_annotation_metadata(
+                    object_=assigned_to, annotation=typing.Optional[typing.Sequence[AssigneeInput]], direction="write"
                 ),
                 "linkedBoxKeys": linked_box_keys,
                 "followerKeys": follower_keys,
@@ -847,7 +845,7 @@ class RawBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -876,8 +874,8 @@ class RawBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -913,10 +911,8 @@ class RawBoxesClient:
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]],
                     direction="write",
                 ),
-                "assignedToSharingEntries": convert_and_respect_annotation_metadata(
-                    object_=assigned_to_sharing_entries,
-                    annotation=typing.Optional[typing.Sequence[AssigneeInput]],
-                    direction="write",
+                "assignedTo": convert_and_respect_annotation_metadata(
+                    object_=assigned_to, annotation=typing.Optional[typing.Sequence[AssigneeInput]], direction="write"
                 ),
                 "linkedBoxKeys": linked_box_keys,
                 "followerKeys": follower_keys,
@@ -1178,7 +1174,7 @@ class AsyncRawBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -1206,8 +1202,8 @@ class AsyncRawBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -1249,10 +1245,8 @@ class AsyncRawBoxesClient:
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]],
                     direction="write",
                 ),
-                "assignedToSharingEntries": convert_and_respect_annotation_metadata(
-                    object_=assigned_to_sharing_entries,
-                    annotation=typing.Optional[typing.Sequence[AssigneeInput]],
-                    direction="write",
+                "assignedTo": convert_and_respect_annotation_metadata(
+                    object_=assigned_to, annotation=typing.Optional[typing.Sequence[AssigneeInput]], direction="write"
                 ),
                 "linkedBoxKeys": linked_box_keys,
                 "followerKeys": follower_keys,
@@ -1939,7 +1933,7 @@ class AsyncRawBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -1968,8 +1962,8 @@ class AsyncRawBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -2005,10 +1999,8 @@ class AsyncRawBoxesClient:
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]],
                     direction="write",
                 ),
-                "assignedToSharingEntries": convert_and_respect_annotation_metadata(
-                    object_=assigned_to_sharing_entries,
-                    annotation=typing.Optional[typing.Sequence[AssigneeInput]],
-                    direction="write",
+                "assignedTo": convert_and_respect_annotation_metadata(
+                    object_=assigned_to, annotation=typing.Optional[typing.Sequence[AssigneeInput]], direction="write"
                 ),
                 "linkedBoxKeys": linked_box_keys,
                 "followerKeys": follower_keys,

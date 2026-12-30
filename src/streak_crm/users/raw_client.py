@@ -11,6 +11,7 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
+from ..types.agent_trigger_body import AgentTriggerBody
 from ..types.colored_icon_body import ColoredIconBody
 from ..types.list_indicator import ListIndicator
 from ..types.notification_channel import NotificationChannel
@@ -222,6 +223,91 @@ class RawUsersClient:
                     UserListResponseWithPaging,
                     parse_obj_as(
                         type_=UserListResponseWithPaging,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_agent_user(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        playbook: str,
+        assignment_mode: typing.Optional[str] = OMIT,
+        status: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
+        triggers: typing.Optional[typing.Sequence[AgentTriggerBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[User]:
+        """
+        Creates an agent on the team with the supplied playbook and returns its user record.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name to assign to the new agent user.
+
+        playbook : str
+            Markdown playbook that controls the new agent user's behavior.
+
+        assignment_mode : typing.Optional[str]
+            MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+
+        status : typing.Optional[str]
+            Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for the new agent user.
+
+        triggers : typing.Optional[typing.Sequence[AgentTriggerBody]]
+            What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[User]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v2/teams/{encode_path_param(team_key)}/users",
+            method="POST",
+            json={
+                "name": name,
+                "playbook": playbook,
+                "assignmentMode": assignment_mode,
+                "status": status,
+                "avatarIcon": convert_and_respect_annotation_metadata(
+                    object_=avatar_icon, annotation=typing.Optional[ColoredIconBody], direction="write"
+                ),
+                "triggers": convert_and_respect_annotation_metadata(
+                    object_=triggers, annotation=typing.Optional[typing.Sequence[AgentTriggerBody]], direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    User,
+                    parse_obj_as(
+                        type_=User,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -637,6 +723,91 @@ class AsyncRawUsersClient:
                     UserListResponseWithPaging,
                     parse_obj_as(
                         type_=UserListResponseWithPaging,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_agent_user(
+        self,
+        team_key: str,
+        *,
+        name: str,
+        playbook: str,
+        assignment_mode: typing.Optional[str] = OMIT,
+        status: typing.Optional[str] = OMIT,
+        avatar_icon: typing.Optional[ColoredIconBody] = OMIT,
+        triggers: typing.Optional[typing.Sequence[AgentTriggerBody]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[User]:
+        """
+        Creates an agent on the team with the supplied playbook and returns its user record.
+
+        Parameters
+        ----------
+        team_key : str
+
+        name : str
+            Display name to assign to the new agent user.
+
+        playbook : str
+            Markdown playbook that controls the new agent user's behavior.
+
+        assignment_mode : typing.Optional[str]
+            MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+
+        status : typing.Optional[str]
+            Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+
+        avatar_icon : typing.Optional[ColoredIconBody]
+            Avatar icon for the new agent user.
+
+        triggers : typing.Optional[typing.Sequence[AgentTriggerBody]]
+            What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[User]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v2/teams/{encode_path_param(team_key)}/users",
+            method="POST",
+            json={
+                "name": name,
+                "playbook": playbook,
+                "assignmentMode": assignment_mode,
+                "status": status,
+                "avatarIcon": convert_and_respect_annotation_metadata(
+                    object_=avatar_icon, annotation=typing.Optional[ColoredIconBody], direction="write"
+                ),
+                "triggers": convert_and_respect_annotation_metadata(
+                    object_=triggers, annotation=typing.Optional[typing.Sequence[AgentTriggerBody]], direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    User,
+                    parse_obj_as(
+                        type_=User,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

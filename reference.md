@@ -1,5 +1,5 @@
 # Reference
-<details><summary><code>client.<a href="src/streak_crm/client.py#L139-L199">search</a>(...) -> SearchResponse</code></summary>
+<details><summary><code>client.<a href="src/streak_crm/client.py#L141-L201">search</a>(...) -> SearchResponse</code></summary>
 <dl>
 <dd>
 
@@ -501,7 +501,7 @@ client.boxes.update_box(
 <dl>
 <dd>
 
-**assigned_to_sharing_entries:** `typing.Optional[typing.List[AssigneeInput]]` — Users assigned to the box. An empty list removes all assignments.
+**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
     
 </dd>
 </dl>
@@ -1694,7 +1694,7 @@ client.boxes.create_box(
 <dl>
 <dd>
 
-**assigned_to_sharing_entries:** `typing.Optional[typing.List[AssigneeInput]]` — Users assigned to the box. An empty list removes all assignments.
+**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
     
 </dd>
 </dl>
@@ -2009,7 +2009,7 @@ client.boxes.batch_update_boxes(
 </details>
 
 ## Users
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L34-L58">get_current_user</a>() -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L35-L59">get_current_user</a>() -> User</code></summary>
 <dl>
 <dd>
 
@@ -2072,7 +2072,7 @@ client.users.get_current_user()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L60-L88">get_user</a>(...) -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L61-L89">get_user</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -2145,7 +2145,7 @@ client.users.get_user(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L90-L161">update_user</a>(...) -> User</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L91-L162">update_user</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -2274,7 +2274,7 @@ client.users.update_user(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L163-L193">get_users_on_team</a>(...) -> UserListResponseWithPaging</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L164-L194">get_users_on_team</a>(...) -> UserListResponseWithPaging</code></summary>
 <dl>
 <dd>
 
@@ -2347,7 +2347,130 @@ client.users.get_users_on_team(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L195-L219">get_user_settings</a>() -> UserSettings</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L196-L264">create_agent_user</a>(...) -> User</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an agent on the team with the supplied playbook and returns its user record.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.users.create_agent_user(
+    team_key="teamKey",
+    name="name",
+    playbook="playbook",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — Display name to assign to the new agent user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**playbook:** `str` — Markdown playbook that controls the new agent user's behavior.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignment_mode:** `typing.Optional[str]` — MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[str]` — Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**avatar_icon:** `typing.Optional[ColoredIconBody]` — Avatar icon for the new agent user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triggers:** `typing.Optional[typing.List[AgentTriggerBody]]` — What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L266-L290">get_user_settings</a>() -> UserSettings</code></summary>
 <dl>
 <dd>
 
@@ -2410,7 +2533,7 @@ client.users.get_user_settings()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L221-L361">update_user_settings</a>(...) -> UserSettings</code></summary>
+<details><summary><code>client.users.<a href="src/streak_crm/users/client.py#L292-L432">update_user_settings</a>(...) -> UserSettings</code></summary>
 <dl>
 <dd>
 
@@ -2630,6 +2753,267 @@ client.users.update_user_settings()
 <dd>
 
 **first_tracked_thread_click:** `typing.Optional[typing.List[NotificationChannel]]` — Notify the first time a tracked email is clicked.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Agents
+<details><summary><code>client.agents.<a href="src/streak_crm/agents/client.py#L29-L91">get_agent_sessions</a>(...) -> AgentSessionList</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the agent's sessions a page at a time. Pass the returned nextCursor or previousCursor as cursor to get the next or previous page with the same direction and trigger kinds. A cursor can't be combined with start, direction, or triggerKinds.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.agents.get_agent_sessions(
+    agent_user_key="agentUserKey",
+    start=1646870400000,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_user_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `typing.Optional[GetAgentSessionsRequestDirection]` — older lists newest first. newer lists oldest first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `typing.Optional[int]` — Where the first page starts, in epoch milliseconds: sessions that started before it when paging older, at or after it when paging newer. Without it, paging older starts at the newest session and paging newer at the oldest.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_kinds:** `typing.Optional[str]` — Lists sessions with at least one invocation matching any of the supplied trigger kinds. Pass a comma-separated list such as SCHEDULE,WEBHOOK or a JSON array such as ["SCHEDULE","WEBHOOK"].
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Maximum number of results to return. Defaults to 100. Values above 500 are capped.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.<a href="src/streak_crm/agents/client.py#L93-L123">get_session</a>(...) -> AgentSessionDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the session summary, changes, invocation inputs and transcript. Requires read access to the agent and every box referenced by its invocations.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.agents.get_session(
+    session_id="sessionId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**session_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.<a href="src/streak_crm/agents/client.py#L125-L155">get_team_agent_stats</a>(...) -> AgentStatsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns each agent's assigned box count, session counts for the past seven days and latest session start across all time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from streak_crm import Streak
+from streak_crm.environment import StreakEnvironment
+
+client = Streak(
+    token="<token>",
+    environment=StreakEnvironment.DEFAULT,
+)
+
+client.agents.get_team_agent_stats(
+    team_key="teamKey",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**team_key:** `str` 
     
 </dd>
 </dl>
@@ -3884,7 +4268,7 @@ client.tasks.create_task(
 <dl>
 <dd>
 
-**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Users to assign to this task. Omit to assign the task to the creator.
+**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.
     
 </dd>
 </dl>
@@ -4205,7 +4589,7 @@ client.tasks.update_task(
 <dl>
 <dd>
 
-**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.
+**assigned_to:** `typing.Optional[typing.List[AssigneeInput]]` — Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.
     
 </dd>
 </dl>

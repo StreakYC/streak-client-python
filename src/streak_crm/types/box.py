@@ -264,13 +264,16 @@ class Box(UniversalBaseModel):
     Generated summary snippet for the box.
     """
 
-    assigned_to_sharing_entries: typing_extensions.Annotated[
+    assigned_to: typing_extensions.Annotated[
         typing.List[UserBrief],
-        FieldMetadata(alias="assignedToSharingEntries"),
-        pydantic.Field(alias="assignedToSharingEntries", description="Assigned to sharing entries for this box."),
+        FieldMetadata(alias="assignedTo"),
+        pydantic.Field(
+            alias="assignedTo",
+            description="Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.",
+        ),
     ]
     """
-    Assigned to sharing entries for this box.
+    Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.
     """
 
     creator_sharing_entry: typing_extensions.Annotated[
@@ -389,10 +392,13 @@ class Box(UniversalBaseModel):
     task_assignee_key_set: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="taskAssigneeKeySet"),
-        pydantic.Field(alias="taskAssigneeKeySet", description="Task assignee key set for this box."),
+        pydantic.Field(
+            alias="taskAssigneeKeySet",
+            description="User keys for everyone assigned to a task on this box, including completed tasks.",
+        ),
     ] = None
     """
-    Task assignee key set for this box.
+    User keys for everyone assigned to a task on this box, including completed tasks.
     """
 
     soonest_task_due_date: typing_extensions.Annotated[
@@ -421,32 +427,37 @@ class Box(UniversalBaseModel):
     overdue_task_assignee_key_set: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="overdueTaskAssigneeKeySet"),
-        pydantic.Field(alias="overdueTaskAssigneeKeySet", description="Overdue task assignee key set for this box."),
+        pydantic.Field(
+            alias="overdueTaskAssigneeKeySet",
+            description="User keys for everyone assigned to an overdue task on this box.",
+        ),
     ] = None
     """
-    Overdue task assignee key set for this box.
+    User keys for everyone assigned to an overdue task on this box.
     """
 
     incomplete_task_assignee_key_set: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="incompleteTaskAssigneeKeySet"),
         pydantic.Field(
-            alias="incompleteTaskAssigneeKeySet", description="Incomplete task assignee key set for this box."
+            alias="incompleteTaskAssigneeKeySet",
+            description="User keys for everyone assigned to an incomplete task on this box.",
         ),
     ] = None
     """
-    Incomplete task assignee key set for this box.
+    User keys for everyone assigned to an incomplete task on this box.
     """
 
     task_assignee_sharing_entry_set: typing_extensions.Annotated[
         typing.List[UserBrief],
         FieldMetadata(alias="taskAssigneeSharingEntrySet"),
         pydantic.Field(
-            alias="taskAssigneeSharingEntrySet", description="Task assignee sharing entry set for this box."
+            alias="taskAssigneeSharingEntrySet",
+            description="Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.",
         ),
     ]
     """
-    Task assignee sharing entry set for this box.
+    Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.
     """
 
     overdue_task_assignee_sharing_entry_set: typing_extensions.Annotated[
@@ -454,11 +465,11 @@ class Box(UniversalBaseModel):
         FieldMetadata(alias="overdueTaskAssigneeSharingEntrySet"),
         pydantic.Field(
             alias="overdueTaskAssigneeSharingEntrySet",
-            description="Overdue task assignee sharing entry set for this box.",
+            description="Users assigned to one or more overdue tasks on this box.",
         ),
     ]
     """
-    Overdue task assignee sharing entry set for this box.
+    Users assigned to one or more overdue tasks on this box.
     """
 
     incomplete_task_assignee_sharing_entry_set: typing_extensions.Annotated[
@@ -466,11 +477,11 @@ class Box(UniversalBaseModel):
         FieldMetadata(alias="incompleteTaskAssigneeSharingEntrySet"),
         pydantic.Field(
             alias="incompleteTaskAssigneeSharingEntrySet",
-            description="Incomplete task assignee sharing entry set for this box.",
+            description="Users assigned to one or more incomplete tasks on this box.",
         ),
     ]
     """
-    Incomplete task assignee sharing entry set for this box.
+    Users assigned to one or more incomplete tasks on this box.
     """
 
     task_percentage_complete: typing_extensions.Annotated[

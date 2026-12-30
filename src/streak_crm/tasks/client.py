@@ -101,7 +101,7 @@ class TasksClient:
             Task due date, in epoch milliseconds. Use -1 to create a task with no due date.
 
         assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users to assign to this task. Omit to assign the task to the creator.
+            Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.
 
         meeting_key : typing.Optional[str]
             Key for the meeting this task belongs to, when any.
@@ -271,7 +271,7 @@ class TasksClient:
             New task completion status. Omit this field to keep existing status unchanged.
 
         assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
-            Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.
+            Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.
 
         meeting_key : typing.Optional[str]
             Key for the meeting this task belongs to. Omit this field to keep existing meeting unchanged.
@@ -444,7 +444,7 @@ class AsyncTasksClient:
             Task due date, in epoch milliseconds. Use -1 to create a task with no due date.
 
         assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users to assign to this task. Omit to assign the task to the creator.
+            Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.
 
         meeting_key : typing.Optional[str]
             Key for the meeting this task belongs to, when any.
@@ -638,7 +638,7 @@ class AsyncTasksClient:
             New task completion status. Omit this field to keep existing status unchanged.
 
         assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
-            Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.
+            Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.
 
         meeting_key : typing.Optional[str]
             Key for the meeting this task belongs to. Omit this field to keep existing meeting unchanged.

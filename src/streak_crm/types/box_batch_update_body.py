@@ -38,16 +38,16 @@ class BoxBatchUpdateBody(UniversalBaseModel):
     Custom field values keyed by field key. Null entries leave fields unchanged.
     """
 
-    assigned_to_sharing_entries: typing_extensions.Annotated[
+    assigned_to: typing_extensions.Annotated[
         typing.Optional[typing.List[AssigneeInput]],
-        FieldMetadata(alias="assignedToSharingEntries"),
+        FieldMetadata(alias="assignedTo"),
         pydantic.Field(
-            alias="assignedToSharingEntries",
-            description="Users assigned to the box. An empty list removes all assignments.",
+            alias="assignedTo",
+            description="Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.",
         ),
     ] = None
     """
-    Users assigned to the box. An empty list removes all assignments.
+    Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
     """
 
     linked_box_keys: typing_extensions.Annotated[

@@ -8,12 +8,12 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel, update_forward_refs
 from ..core.serialization import FieldMetadata
-from .agent_run_brief import AgentRunBrief
+from .agent_session import AgentSession
 
 
 class AgentRunTimelineEntry(UniversalBaseModel):
     """
-    An agent run on a box timeline.
+    An agent session on a box timeline.
     """
 
     key: str = pydantic.Field()
@@ -33,9 +33,9 @@ class AgentRunTimelineEntry(UniversalBaseModel):
     Time used to order this item, including activity in its children, in epoch milliseconds.
     """
 
-    obj: AgentRunBrief = pydantic.Field()
+    obj: AgentSession = pydantic.Field()
     """
-    The agent run represented by this entry.
+    The agent session represented by this entry.
     """
 
     children: typing.List["BoxTimelineEntry"] = pydantic.Field()

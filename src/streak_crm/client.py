@@ -13,6 +13,7 @@ from .raw_client import AsyncRawStreak, RawStreak
 from .types.search_response import SearchResponse
 
 if typing.TYPE_CHECKING:
+    from .agents.client import AgentsClient, AsyncAgentsClient
     from .api_keys.client import ApiKeysClient, AsyncApiKeysClient
     from .boxes.client import AsyncBoxesClient, BoxesClient
     from .comments.client import AsyncCommentsClient, CommentsClient
@@ -115,6 +116,7 @@ class Streak:
         self._api_keys: typing.Optional[ApiKeysClient] = None
         self._boxes: typing.Optional[BoxesClient] = None
         self._users: typing.Optional[UsersClient] = None
+        self._agents: typing.Optional[AgentsClient] = None
         self._comments: typing.Optional[CommentsClient] = None
         self._meetings: typing.Optional[MeetingsClient] = None
         self._tasks: typing.Optional[TasksClient] = None
@@ -221,6 +223,14 @@ class Streak:
 
             self._users = UsersClient(client_wrapper=self._client_wrapper)
         return self._users
+
+    @property
+    def agents(self):
+        if self._agents is None:
+            from .agents.client import AgentsClient  # noqa: E402
+
+            self._agents = AgentsClient(client_wrapper=self._client_wrapper)
+        return self._agents
 
     @property
     def comments(self):
@@ -404,6 +414,7 @@ class AsyncStreak:
         self._api_keys: typing.Optional[AsyncApiKeysClient] = None
         self._boxes: typing.Optional[AsyncBoxesClient] = None
         self._users: typing.Optional[AsyncUsersClient] = None
+        self._agents: typing.Optional[AsyncAgentsClient] = None
         self._comments: typing.Optional[AsyncCommentsClient] = None
         self._meetings: typing.Optional[AsyncMeetingsClient] = None
         self._tasks: typing.Optional[AsyncTasksClient] = None
@@ -518,6 +529,14 @@ class AsyncStreak:
 
             self._users = AsyncUsersClient(client_wrapper=self._client_wrapper)
         return self._users
+
+    @property
+    def agents(self):
+        if self._agents is None:
+            from .agents.client import AsyncAgentsClient  # noqa: E402
+
+            self._agents = AsyncAgentsClient(client_wrapper=self._client_wrapper)
+        return self._agents
 
     @property
     def comments(self):

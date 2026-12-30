@@ -10,7 +10,7 @@ from ..core.serialization import FieldMetadata
 
 class AssigneeInput(UniversalBaseModel):
     """
-    Assignee identified by user key or email address. At least one must be provided. If both are specified, userKey takes precedence.
+    One user to assign to a box or task. The user must have access to the pipeline. Provide userKey or email. If you provide both, userKey takes precedence.
     """
 
     user_key: typing_extensions.Annotated[

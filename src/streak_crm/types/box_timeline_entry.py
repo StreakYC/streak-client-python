@@ -8,7 +8,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel, update_forward_refs
 from ..core.serialization import FieldMetadata
-from .agent_run_brief import AgentRunBrief
+from .agent_session import AgentSession
 from .calendar_event_timeline import CalendarEventTimeline
 from .comment import Comment
 from .file import File
@@ -185,7 +185,7 @@ class BoxTimelineEntry_AgentRun(Base):
     """
 
     type: typing.Literal["AGENT_RUN"] = "AGENT_RUN"
-    obj: AgentRunBrief
+    obj: AgentSession
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

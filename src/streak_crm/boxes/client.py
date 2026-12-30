@@ -80,7 +80,7 @@ class BoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -108,8 +108,8 @@ class BoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -154,7 +154,7 @@ class BoxesClient:
             notes=notes,
             stage_key=stage_key,
             fields=fields,
-            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            assigned_to=assigned_to,
             linked_box_keys=linked_box_keys,
             follower_keys=follower_keys,
             contacts=contacts,
@@ -671,7 +671,7 @@ class BoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -700,8 +700,8 @@ class BoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -742,7 +742,7 @@ class BoxesClient:
             notes=notes,
             stage_key=stage_key,
             fields=fields,
-            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            assigned_to=assigned_to,
             linked_box_keys=linked_box_keys,
             follower_keys=follower_keys,
             contacts=contacts,
@@ -940,7 +940,7 @@ class AsyncBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -968,8 +968,8 @@ class AsyncBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -1022,7 +1022,7 @@ class AsyncBoxesClient:
             notes=notes,
             stage_key=stage_key,
             fields=fields,
-            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            assigned_to=assigned_to,
             linked_box_keys=linked_box_keys,
             follower_keys=follower_keys,
             contacts=contacts,
@@ -1641,7 +1641,7 @@ class AsyncBoxesClient:
         notes: typing.Optional[str] = OMIT,
         stage_key: typing.Optional[str] = OMIT,
         fields: typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]] = OMIT,
-        assigned_to_sharing_entries: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
+        assigned_to: typing.Optional[typing.Sequence[AssigneeInput]] = OMIT,
         linked_box_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         follower_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         contacts: typing.Optional[typing.Sequence[BoxContactLinkBody]] = OMIT,
@@ -1670,8 +1670,8 @@ class AsyncBoxesClient:
         fields : typing.Optional[typing.Dict[str, typing.Optional[BoxFieldInput]]]
             Custom field values keyed by field key. Null entries leave fields unchanged.
 
-        assigned_to_sharing_entries : typing.Optional[typing.Sequence[AssigneeInput]]
-            Users assigned to the box. An empty list removes all assignments.
+        assigned_to : typing.Optional[typing.Sequence[AssigneeInput]]
+            Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
 
         linked_box_keys : typing.Optional[typing.Sequence[str]]
             Linked boxes. An empty list removes all links.
@@ -1720,7 +1720,7 @@ class AsyncBoxesClient:
             notes=notes,
             stage_key=stage_key,
             fields=fields,
-            assigned_to_sharing_entries=assigned_to_sharing_entries,
+            assigned_to=assigned_to,
             linked_box_keys=linked_box_keys,
             follower_keys=follower_keys,
             contacts=contacts,

@@ -9,9 +9,41 @@ if typing.TYPE_CHECKING:
     from .action import Action
     from .action_type import ActionType
     from .activity_source_type import ActivitySourceType
-    from .agent_run_brief import AgentRunBrief
-    from .agent_run_output import AgentRunOutput
+    from .agent_assignment_mode import AgentAssignmentMode
+    from .agent_daily_session_count import AgentDailySessionCount
+    from .agent_invocation import AgentInvocation
+    from .agent_invocation_detail import AgentInvocationDetail
     from .agent_run_timeline_entry import AgentRunTimelineEntry
+    from .agent_session import AgentSession
+    from .agent_session_detail import AgentSessionDetail
+    from .agent_session_list import AgentSessionList
+    from .agent_session_transcript_entry import (
+        AgentSessionTranscriptEntry,
+        AgentSessionTranscriptEntry_AgentMessage,
+        AgentSessionTranscriptEntry_Reasoning,
+        AgentSessionTranscriptEntry_ToolCall,
+    )
+    from .agent_session_transcript_message import AgentSessionTranscriptMessage
+    from .agent_session_transcript_reasoning import AgentSessionTranscriptReasoning
+    from .agent_session_transcript_tool_call import AgentSessionTranscriptToolCall
+    from .agent_stats import AgentStats
+    from .agent_stats_response import AgentStatsResponse
+    from .agent_status import AgentStatus
+    from .agent_trigger_body import (
+        AgentTriggerBody,
+        AgentTriggerBody_BoxAssignmentChanged,
+        AgentTriggerBody_BoxCreated,
+        AgentTriggerBody_BoxStageChanged,
+        AgentTriggerBody_BoxUpdated,
+        AgentTriggerBody_IncomingMessage,
+        AgentTriggerBody_MentionedInComment,
+        AgentTriggerBody_Schedule,
+        AgentTriggerBody_Webhook,
+    )
+    from .agent_trigger_box_scope import AgentTriggerBoxScope
+    from .agent_trigger_inbox_scope import AgentTriggerInboxScope
+    from .agent_trigger_kind import AgentTriggerKind
+    from .agent_trigger_message_scope import AgentTriggerMessageScope
     from .api_key import ApiKey
     from .api_key_type import ApiKeyType
     from .assignee_input import AssigneeInput
@@ -20,10 +52,12 @@ if typing.TYPE_CHECKING:
     from .autofill_source import AutofillSource
     from .autofill_status_type import AutofillStatusType
     from .box import Box
+    from .box_assignment_changed_agent_trigger_body import BoxAssignmentChangedAgentTriggerBody
     from .box_autofill_status import BoxAutofillStatus
     from .box_batch_update_body import BoxBatchUpdateBody
     from .box_contact_link_body import BoxContactLinkBody
     from .box_contacts_item import BoxContactsItem
+    from .box_created_agent_trigger_body import BoxCreatedAgentTriggerBody
     from .box_field import BoxField
     from .box_field_batch_update_body import BoxFieldBatchUpdateBody
     from .box_field_batch_update_body_value import BoxFieldBatchUpdateBodyValue
@@ -35,6 +69,7 @@ if typing.TYPE_CHECKING:
     from .box_list_response_with_paging import BoxListResponseWithPaging
     from .box_organization_link_body import BoxOrganizationLinkBody
     from .box_organizations_item import BoxOrganizationsItem
+    from .box_stage_changed_agent_trigger_body import BoxStageChangedAgentTriggerBody
     from .box_stage_history_entry import BoxStageHistoryEntry
     from .box_timeline import BoxTimeline
     from .box_timeline_entry import (
@@ -50,6 +85,7 @@ if typing.TYPE_CHECKING:
         BoxTimelineEntry_SharedDraft,
         BoxTimelineEntry_Thread,
     )
+    from .box_updated_agent_trigger_body import BoxUpdatedAgentTriggerBody
     from .box_violation import BoxViolation
     from .calculation_status import CalculationStatus
     from .calendar_event_attachment import CalendarEventAttachment
@@ -90,6 +126,7 @@ if typing.TYPE_CHECKING:
     from .google_calendar_event import GoogleCalendarEvent
     from .hangouts_chat_conversation import HangoutsChatConversation
     from .hangouts_chat_timeline_entry import HangoutsChatTimelineEntry
+    from .incoming_message_agent_trigger_body import IncomingMessageAgentTriggerBody
     from .invalidation_type import InvalidationType
     from .invite_status import InviteStatus
     from .list_indicator import ListIndicator
@@ -97,6 +134,7 @@ if typing.TYPE_CHECKING:
     from .meeting_list_response_with_paging import MeetingListResponseWithPaging
     from .meeting_timeline_entry import MeetingTimelineEntry
     from .meeting_type import MeetingType
+    from .mentioned_in_comment_agent_trigger_body import MentionedInCommentAgentTriggerBody
     from .newsfeed_entry import NewsfeedEntry
     from .newsfeed_timeline_entry import NewsfeedTimelineEntry
     from .notification_channel import NotificationChannel
@@ -132,6 +170,7 @@ if typing.TYPE_CHECKING:
     from .pipeline_tag_settings import PipelineTagSettings
     from .reminder_status import ReminderStatus
     from .role import Role
+    from .schedule_agent_trigger_body import ScheduleAgentTriggerBody
     from .search_box_result import SearchBoxResult
     from .search_contact_result import SearchContactResult
     from .search_organization_result import SearchOrganizationResult
@@ -175,6 +214,7 @@ if typing.TYPE_CHECKING:
     from .thread_participant import ThreadParticipant
     from .thread_sender_timestamp import ThreadSenderTimestamp
     from .thread_timeline_entry import ThreadTimelineEntry
+    from .tool_call_status import ToolCallStatus
     from .touch_point_type import TouchPointType
     from .trending_box import TrendingBox
     from .trending_box_list_response import TrendingBoxListResponse
@@ -190,14 +230,43 @@ if typing.TYPE_CHECKING:
     from .web_hook_create_body import WebHookCreateBody
     from .web_hook_event import WebHookEvent
     from .web_hook_list_response import WebHookListResponse
+    from .webhook_agent_trigger_body import WebhookAgentTriggerBody
     from .workflow_theme import WorkflowTheme
 _dynamic_imports: typing.Dict[str, str] = {
     "Action": ".action",
     "ActionType": ".action_type",
     "ActivitySourceType": ".activity_source_type",
-    "AgentRunBrief": ".agent_run_brief",
-    "AgentRunOutput": ".agent_run_output",
+    "AgentAssignmentMode": ".agent_assignment_mode",
+    "AgentDailySessionCount": ".agent_daily_session_count",
+    "AgentInvocation": ".agent_invocation",
+    "AgentInvocationDetail": ".agent_invocation_detail",
     "AgentRunTimelineEntry": ".agent_run_timeline_entry",
+    "AgentSession": ".agent_session",
+    "AgentSessionDetail": ".agent_session_detail",
+    "AgentSessionList": ".agent_session_list",
+    "AgentSessionTranscriptEntry": ".agent_session_transcript_entry",
+    "AgentSessionTranscriptEntry_AgentMessage": ".agent_session_transcript_entry",
+    "AgentSessionTranscriptEntry_Reasoning": ".agent_session_transcript_entry",
+    "AgentSessionTranscriptEntry_ToolCall": ".agent_session_transcript_entry",
+    "AgentSessionTranscriptMessage": ".agent_session_transcript_message",
+    "AgentSessionTranscriptReasoning": ".agent_session_transcript_reasoning",
+    "AgentSessionTranscriptToolCall": ".agent_session_transcript_tool_call",
+    "AgentStats": ".agent_stats",
+    "AgentStatsResponse": ".agent_stats_response",
+    "AgentStatus": ".agent_status",
+    "AgentTriggerBody": ".agent_trigger_body",
+    "AgentTriggerBody_BoxAssignmentChanged": ".agent_trigger_body",
+    "AgentTriggerBody_BoxCreated": ".agent_trigger_body",
+    "AgentTriggerBody_BoxStageChanged": ".agent_trigger_body",
+    "AgentTriggerBody_BoxUpdated": ".agent_trigger_body",
+    "AgentTriggerBody_IncomingMessage": ".agent_trigger_body",
+    "AgentTriggerBody_MentionedInComment": ".agent_trigger_body",
+    "AgentTriggerBody_Schedule": ".agent_trigger_body",
+    "AgentTriggerBody_Webhook": ".agent_trigger_body",
+    "AgentTriggerBoxScope": ".agent_trigger_box_scope",
+    "AgentTriggerInboxScope": ".agent_trigger_inbox_scope",
+    "AgentTriggerKind": ".agent_trigger_kind",
+    "AgentTriggerMessageScope": ".agent_trigger_message_scope",
     "ApiKey": ".api_key",
     "ApiKeyType": ".api_key_type",
     "AssigneeInput": ".assignee_input",
@@ -206,10 +275,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AutofillSource": ".autofill_source",
     "AutofillStatusType": ".autofill_status_type",
     "Box": ".box",
+    "BoxAssignmentChangedAgentTriggerBody": ".box_assignment_changed_agent_trigger_body",
     "BoxAutofillStatus": ".box_autofill_status",
     "BoxBatchUpdateBody": ".box_batch_update_body",
     "BoxContactLinkBody": ".box_contact_link_body",
     "BoxContactsItem": ".box_contacts_item",
+    "BoxCreatedAgentTriggerBody": ".box_created_agent_trigger_body",
     "BoxField": ".box_field",
     "BoxFieldBatchUpdateBody": ".box_field_batch_update_body",
     "BoxFieldBatchUpdateBodyValue": ".box_field_batch_update_body_value",
@@ -221,6 +292,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BoxListResponseWithPaging": ".box_list_response_with_paging",
     "BoxOrganizationLinkBody": ".box_organization_link_body",
     "BoxOrganizationsItem": ".box_organizations_item",
+    "BoxStageChangedAgentTriggerBody": ".box_stage_changed_agent_trigger_body",
     "BoxStageHistoryEntry": ".box_stage_history_entry",
     "BoxTimeline": ".box_timeline",
     "BoxTimelineEntry": ".box_timeline_entry",
@@ -234,6 +306,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BoxTimelineEntry_SharedCalendarEvent": ".box_timeline_entry",
     "BoxTimelineEntry_SharedDraft": ".box_timeline_entry",
     "BoxTimelineEntry_Thread": ".box_timeline_entry",
+    "BoxUpdatedAgentTriggerBody": ".box_updated_agent_trigger_body",
     "BoxViolation": ".box_violation",
     "CalculationStatus": ".calculation_status",
     "CalendarEventAttachment": ".calendar_event_attachment",
@@ -274,6 +347,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GoogleCalendarEvent": ".google_calendar_event",
     "HangoutsChatConversation": ".hangouts_chat_conversation",
     "HangoutsChatTimelineEntry": ".hangouts_chat_timeline_entry",
+    "IncomingMessageAgentTriggerBody": ".incoming_message_agent_trigger_body",
     "InvalidationType": ".invalidation_type",
     "InviteStatus": ".invite_status",
     "ListIndicator": ".list_indicator",
@@ -281,6 +355,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MeetingListResponseWithPaging": ".meeting_list_response_with_paging",
     "MeetingTimelineEntry": ".meeting_timeline_entry",
     "MeetingType": ".meeting_type",
+    "MentionedInCommentAgentTriggerBody": ".mentioned_in_comment_agent_trigger_body",
     "NewsfeedEntry": ".newsfeed_entry",
     "NewsfeedTimelineEntry": ".newsfeed_timeline_entry",
     "NotificationChannel": ".notification_channel",
@@ -316,6 +391,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PipelineTagSettings": ".pipeline_tag_settings",
     "ReminderStatus": ".reminder_status",
     "Role": ".role",
+    "ScheduleAgentTriggerBody": ".schedule_agent_trigger_body",
     "SearchBoxResult": ".search_box_result",
     "SearchContactResult": ".search_contact_result",
     "SearchOrganizationResult": ".search_organization_result",
@@ -359,6 +435,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ThreadParticipant": ".thread_participant",
     "ThreadSenderTimestamp": ".thread_sender_timestamp",
     "ThreadTimelineEntry": ".thread_timeline_entry",
+    "ToolCallStatus": ".tool_call_status",
     "TouchPointType": ".touch_point_type",
     "TrendingBox": ".trending_box",
     "TrendingBoxListResponse": ".trending_box_list_response",
@@ -374,6 +451,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebHookCreateBody": ".web_hook_create_body",
     "WebHookEvent": ".web_hook_event",
     "WebHookListResponse": ".web_hook_list_response",
+    "WebhookAgentTriggerBody": ".webhook_agent_trigger_body",
     "WorkflowTheme": ".workflow_theme",
 }
 
@@ -403,9 +481,37 @@ __all__ = [
     "Action",
     "ActionType",
     "ActivitySourceType",
-    "AgentRunBrief",
-    "AgentRunOutput",
+    "AgentAssignmentMode",
+    "AgentDailySessionCount",
+    "AgentInvocation",
+    "AgentInvocationDetail",
     "AgentRunTimelineEntry",
+    "AgentSession",
+    "AgentSessionDetail",
+    "AgentSessionList",
+    "AgentSessionTranscriptEntry",
+    "AgentSessionTranscriptEntry_AgentMessage",
+    "AgentSessionTranscriptEntry_Reasoning",
+    "AgentSessionTranscriptEntry_ToolCall",
+    "AgentSessionTranscriptMessage",
+    "AgentSessionTranscriptReasoning",
+    "AgentSessionTranscriptToolCall",
+    "AgentStats",
+    "AgentStatsResponse",
+    "AgentStatus",
+    "AgentTriggerBody",
+    "AgentTriggerBody_BoxAssignmentChanged",
+    "AgentTriggerBody_BoxCreated",
+    "AgentTriggerBody_BoxStageChanged",
+    "AgentTriggerBody_BoxUpdated",
+    "AgentTriggerBody_IncomingMessage",
+    "AgentTriggerBody_MentionedInComment",
+    "AgentTriggerBody_Schedule",
+    "AgentTriggerBody_Webhook",
+    "AgentTriggerBoxScope",
+    "AgentTriggerInboxScope",
+    "AgentTriggerKind",
+    "AgentTriggerMessageScope",
     "ApiKey",
     "ApiKeyType",
     "AssigneeInput",
@@ -414,10 +520,12 @@ __all__ = [
     "AutofillSource",
     "AutofillStatusType",
     "Box",
+    "BoxAssignmentChangedAgentTriggerBody",
     "BoxAutofillStatus",
     "BoxBatchUpdateBody",
     "BoxContactLinkBody",
     "BoxContactsItem",
+    "BoxCreatedAgentTriggerBody",
     "BoxField",
     "BoxFieldBatchUpdateBody",
     "BoxFieldBatchUpdateBodyValue",
@@ -429,6 +537,7 @@ __all__ = [
     "BoxListResponseWithPaging",
     "BoxOrganizationLinkBody",
     "BoxOrganizationsItem",
+    "BoxStageChangedAgentTriggerBody",
     "BoxStageHistoryEntry",
     "BoxTimeline",
     "BoxTimelineEntry",
@@ -442,6 +551,7 @@ __all__ = [
     "BoxTimelineEntry_SharedCalendarEvent",
     "BoxTimelineEntry_SharedDraft",
     "BoxTimelineEntry_Thread",
+    "BoxUpdatedAgentTriggerBody",
     "BoxViolation",
     "CalculationStatus",
     "CalendarEventAttachment",
@@ -482,6 +592,7 @@ __all__ = [
     "GoogleCalendarEvent",
     "HangoutsChatConversation",
     "HangoutsChatTimelineEntry",
+    "IncomingMessageAgentTriggerBody",
     "InvalidationType",
     "InviteStatus",
     "ListIndicator",
@@ -489,6 +600,7 @@ __all__ = [
     "MeetingListResponseWithPaging",
     "MeetingTimelineEntry",
     "MeetingType",
+    "MentionedInCommentAgentTriggerBody",
     "NewsfeedEntry",
     "NewsfeedTimelineEntry",
     "NotificationChannel",
@@ -524,6 +636,7 @@ __all__ = [
     "PipelineTagSettings",
     "ReminderStatus",
     "Role",
+    "ScheduleAgentTriggerBody",
     "SearchBoxResult",
     "SearchContactResult",
     "SearchOrganizationResult",
@@ -567,6 +680,7 @@ __all__ = [
     "ThreadParticipant",
     "ThreadSenderTimestamp",
     "ThreadTimelineEntry",
+    "ToolCallStatus",
     "TouchPointType",
     "TrendingBox",
     "TrendingBoxListResponse",
@@ -582,5 +696,6 @@ __all__ = [
     "WebHookCreateBody",
     "WebHookEvent",
     "WebHookListResponse",
+    "WebhookAgentTriggerBody",
     "WorkflowTheme",
 ]
